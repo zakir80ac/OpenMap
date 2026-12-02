@@ -29,9 +29,14 @@ describe('buildCiWhere', () => {
   it('ignores empty lists and blank text', () => {
     expect(buildCiWhere(tenantId, { types: [], layers: [], tags: [], text: '   ' }, null, null).AND).toEqual([{ validTo: null }]);
   });
-  it('searches name, display name and tags case-insensitively', () => {
+  it('searches name, display name, tags and the whole short code case-insensitively', () => {
     expect(textClause('ledger')).toEqual({
-      OR: [{ name: { contains: 'ledger', mode: Prisma.QueryMode.insensitive } }, { displayName: { contains: 'ledger', mode: Prisma.QueryMode.insensitive } }, { tags: { has: 'ledger' } }],
+      OR: [
+        { name: { contains: 'ledger', mode: Prisma.QueryMode.insensitive } },
+        { displayName: { contains: 'ledger', mode: Prisma.QueryMode.insensitive } },
+        { tags: { has: 'ledger' } },
+        { code: { equals: 'ledger', mode: Prisma.QueryMode.insensitive } },
+      ],
     });
     const where = buildCiWhere(tenantId, { text: ' pg-core ' }, null, null);
     expect(where.AND).toContainEqual(textClause('pg-core'));

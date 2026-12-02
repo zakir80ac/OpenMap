@@ -91,7 +91,60 @@
     {
       "clientId": "openmap-automation",
       "name": "OpenMap automation (API tokens)",
-      "description": "Client-credentials service account for scripts, CI and integrations. One client per tenant; the secret is read once from the admin console and kept in OpenBao, never in this repository.",
+      "description": "Client-credentials account for scripts, CI and integrations (operator). One per tenant; its service account carries the tenant. The secret is kept in OpenBao, never in this repository.",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "900"
+      },
+      "protocolMappers": [
+        {
+          "name": "api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "openmap-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "tenant",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "tenant",
+            "claim.name": "tenant",
+            "jsonType.label": "String",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "openmap-automation-admin",
+      "name": "OpenMap automation, administrator (API tokens)",
+      "description": "REQ-INT-013 (ADR-081): client-credentials account for pipelines managing tenant configuration (sites, links, custom fields). Administrator; one per tenant. The secret is kept in OpenBao.",
       "enabled": true,
       "publicClient": false,
       "bearerOnly": false,
@@ -193,7 +246,25 @@
       "serviceAccountClientId": "openmap-automation",
       "realmRoles": [
         "openmap-operator"
-      ]
+      ],
+      "attributes": {
+        "tenant": [
+          "default"
+        ]
+      }
+    },
+    {
+      "username": "service-account-openmap-automation-admin",
+      "enabled": true,
+      "serviceAccountClientId": "openmap-automation-admin",
+      "realmRoles": [
+        "openmap-admin"
+      ],
+      "attributes": {
+        "tenant": [
+          "default"
+        ]
+      }
     }
   ],
   "components": {

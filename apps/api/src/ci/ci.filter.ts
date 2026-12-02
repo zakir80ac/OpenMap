@@ -10,7 +10,8 @@ export const LOCATED_IN = 'located_in';
 
 export function textClause(text: string): Prisma.CiWhereInput {
   const contains = { contains: text, mode: Prisma.QueryMode.insensitive } as const;
-  return { OR: [{ name: contains }, { displayName: contains }, { tags: { has: text } }] };
+  // REQ-INT-013: a CI's short code, typed whole, finds it too (the provider's openmap_ci lookup, the CMDB search box).
+  return { OR: [{ name: contains }, { displayName: contains }, { tags: { has: text } }, { code: { equals: text, mode: Prisma.QueryMode.insensitive } }] };
 }
 
 export function attributeClause(key: string, value: string | number | boolean | null): Prisma.CiWhereInput {

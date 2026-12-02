@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 reports, REQ-UI-022 DOQL, REQ-UI-023 Insights+, REQ-DCIM-010 Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010 and INT-013 Done)
 
 ### What changed
 
@@ -71,6 +71,31 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - **Tests.** T-676 unit, T-677 integration.
   - **Dev note.** The dispatcher's exactly-once suite counts every outbox row: stop the compose reconciler before
     running it on a dev stack, as CI does.
+- **REQ-INT-013 (Done, ADR-081): infrastructure as code. An OpenTofu/Terraform provider, used by Pulumi through its
+  Terraform bridge.**
+  - **Code.** `apps/terraform-provider` (Go, terraform-plugin-framework, MPL-2.0; in go.work). Source address
+    `registry.opentofu.org/openmap/openmap`.
+  - **Resources:**
+    - site, site link, custom field (administrator);
+    - SLA, SLA assignment, relationship, CI annotations (tags, `lifecycle_state`, custom fields);
+    - saved DOQL query, report schedule.
+  - **Data sources:** `openmap_ci` (id or code), `openmap_cis`, `openmap_doql`. Everything goes through GraphQL.
+  - **Auth.** A bearer token, or client credentials with the tenant's automation client.
+    - The realm export now has `openmap-automation-admin` (administrator) beside `openmap-automation` (operator).
+    - Both service accounts carry `tenant`; the operator one lacked it, so its tokens were refused.
+    - **Dev Keycloak.** Both accounts point at `synth-ac9a6a65`, like the console admin; the realm file keeps
+      `default`.
+    - **Secrets.** Kept in `.local/iac-acceptance.env` (gitignored).
+  - **API change.** The CMDB text filter also matches a whole short code (case-insensitive).
+  - **Tests.**
+    - T-678: client unit tests, now in CI (`go test ./apps/terraform-provider/...`).
+    - T-679: OpenTofu 1.13.11 acceptance (create, update, import, destroy; operator refused on sites).
+    - T-680: Pulumi 3.278 acceptance through the bridge (SDK generated, up, verified, destroyed).
+  - **Tools.** OpenTofu and Pulumi live under `.local/tools`, both checksum-verified.
+    - Pulumi's `package add` runs pnpm in the nearest workspace, so a Pulumi project must live outside the repository.
+      It wrote to the root `package.json` once; that was reverted.
+  - **CI gap (pre-existing).** CI installs Go but ran no Go tests at all; the collectors' and node's suites are still
+    not in CI.
 - **Dev host.**
   - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
     work. The compose build therefore fails at corepack's pnpm download.
@@ -93,8 +118,8 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Next three
 
-1. REQ-INT-013: Terraform provider and Pulumi. Buildable locally; use OpenTofu (MPL), since Terraform is BSL.
-2. REQ-PERF-006: telemetry fleet p95 at the scale-1 estate (needs a scale-1 replay; watch E: free space).
+1. REQ-PERF-006: telemetry fleet p95 at the scale-1 estate (needs a scale-1 replay; watch E: free space).
+2. Put the Go suites (collectors, node, simulator) in CI beside the provider's.
 3. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
    instances, so likely Blocked like the other vendor rows.
 4. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
@@ -102,8 +127,9 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Questions for Syed
 
-- None open. When convenient, restart Docker Desktop (quit and start it, not "Reset to factory defaults") to bring
-  its DNS back.
+- When convenient, restart Docker Desktop (quit and start it, not "Reset to factory defaults") to bring its DNS back.
+- **Publishing the provider** (ADR-081) needs a registry namespace (`openmap` on registry.opentofu.org, and on the
+  Terraform registry if wanted) and a GPG signing key for releases. Which namespace, and who holds the key?
 
 ## Previous session · 2026-11-15 (checkpoint 49: Lighthouse off the edge in CI; the twin renders in a worker)
 

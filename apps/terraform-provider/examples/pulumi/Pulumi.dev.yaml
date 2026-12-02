@@ -1,0 +1,5 @@
+config:
+  openmap-example:availabilityTargetPercent: 99.95
+  openmap-example:staleDays: 14
+  openmap-example:exportHourUtc: 4
+  openmap-example:exportWeekday: 1

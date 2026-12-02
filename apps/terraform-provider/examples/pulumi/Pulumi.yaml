@@ -1,0 +1,3 @@
+name: openmap-example
+runtime: nodejs
+description: OpenMap configuration as code with Pulumi (REQ-INT-013)

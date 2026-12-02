@@ -33,6 +33,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      # REQ-INT-013 (ADR-081): the OpenTofu/Terraform provider's vet and unit tests (its acceptance tests need a stack,
+      # OpenTofu and the tenant's automation clients; README).
+      - run: go vet ./apps/terraform-provider/... && go test ./apps/terraform-provider/...
       - run: pnpm guard
       - run: pnpm tracker verify
       - run: pnpm tracker report

@@ -3,5 +3,6 @@ go 1.26.0
 use (
 	./apps/collectors
 	./apps/node
+	./apps/terraform-provider
 	./tools/simulator
 )
