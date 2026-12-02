@@ -1,8 +1,8 @@
 {
   "deploy/compose/keycloak/realm-openmap.json": {
-    "mtime": 1793988982.6503472,
-    "ast_hash": "f2290cee9836ff14ab4216f99e5197f4",
-    "semantic_hash": "f2290cee9836ff14ab4216f99e5197f4"
+    "mtime": 1796208496.9417133,
+    "ast_hash": "e7d6219aac992834669ed47bfe556e5e",
+    "semantic_hash": ""
   },
   "deploy/compose/superset/bootstrap.sh": {
     "mtime": 1792647990.263703,
@@ -20,7 +20,7 @@
     "semantic_hash": "4229357fb34e0b47af71766a9940684c"
   },
   "package.json": {
-    "mtime": 1792679554.00354,
+    "mtime": 1796209255.660933,
     "ast_hash": "ccb49ccd4ca4cce3627cad614fd28ae6",
     "semantic_hash": "ccb49ccd4ca4cce3627cad614fd28ae6"
   },
@@ -325,8 +325,8 @@
     "semantic_hash": "8e9ad8bef9d8e8fdf091c8cf1a6ece3e"
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1794671151.6596603,
-    "ast_hash": "feb4cc2a4778323ff1d487c4da1fd8e3",
+    "mtime": 1796209738.6614928,
+    "ast_hash": "110bb106678604c3d9647ca56b640cce",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/STATE.md": {
-    "mtime": 1796206672.7435322,
-    "ast_hash": "3dce02a7e98a36996ae9fa43a9e58420",
+    "mtime": 1796209837.6690176,
+    "ast_hash": "1eff41f0a3f2eecdbbc3641ae4e137cd",
     "semantic_hash": ""
   },
   "docs/adr/ADR-001-monorepo-tooling.md": {
@@ -395,8 +395,8 @@
     "semantic_hash": "03302e16c34b747e0c05ce2fe7322a02"
   },
   "graphify-out/converted/OpenMap-Tracker_d0198e2e.md": {
-    "mtime": 1796206719.1799564,
-    "ast_hash": "722358ee44534eb5064d6561cfb42a57",
+    "mtime": 1796209884.0902224,
+    "ast_hash": "853fe62218c6e4327683fa16bb93ec66",
     "semantic_hash": ""
   },
   "lefthook.yml": {
@@ -405,7 +405,7 @@
     "semantic_hash": "b75e0aa21fad3d59255fc8cb77490375"
   },
   "pnpm-workspace.yaml": {
-    "mtime": 1792643207.7300975,
+    "mtime": 1796209255.662855,
     "ast_hash": "542a7c376aaea17b16a01edac9cb0a52",
     "semantic_hash": "542a7c376aaea17b16a01edac9cb0a52"
   },
@@ -530,14 +530,14 @@
     "semantic_hash": "91bc47ac3e77629b560759c4de65395f"
   },
   "apps/api/src/ci/ci.filter.test.ts": {
-    "mtime": 1793541621.0515962,
-    "ast_hash": "9c5d969120201a7e9c6c89d41e7bc354",
-    "semantic_hash": "9c5d969120201a7e9c6c89d41e7bc354"
+    "mtime": 1796209104.3187418,
+    "ast_hash": "8fb657265763a48fd879fed0560e191a",
+    "semantic_hash": ""
   },
   "apps/api/src/ci/ci.filter.ts": {
-    "mtime": 1793892770.4734366,
-    "ast_hash": "656a5ddbb84c5707ced022a49d064bae",
-    "semantic_hash": "656a5ddbb84c5707ced022a49d064bae"
+    "mtime": 1796209104.317679,
+    "ast_hash": "dcb6a75a220682c9a935957b63d26bec",
+    "semantic_hash": ""
   },
   "apps/api/src/ci/ci.loaders.ts": {
     "mtime": 1794313365.9397738,
@@ -2045,8 +2045,8 @@
     "semantic_hash": "6e9a52b478a6597295424e0f137808e2"
   },
   "docs/TRACKER-SUMMARY.md": {
-    "mtime": 1796206686.9199145,
-    "ast_hash": "575323b19945049cae25ec517b44e449",
+    "mtime": 1796209841.4565766,
+    "ast_hash": "a4bb5e9b21c0693873201eabbaf0ab86",
     "semantic_hash": ""
   },
   "packages/db/clickhouse/README.md": {
@@ -11087,6 +11087,116 @@
   "packages/db/clickhouse/0005_power_by_rack_backfill.sql": {
     "mtime": 1796206321.7868729,
     "ast_hash": "08fe81455f4e778c90f69dd77eccff43",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/examples/opentofu/main.tf": {
+    "mtime": 1796209380.5321977,
+    "ast_hash": "eaa49043910de6c3d3608f2a306e69c7",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/examples/pulumi/index.ts": {
+    "mtime": 1796209419.6615875,
+    "ast_hash": "3cc18a340a067ae2beff68f27db11b2e",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/go.mod": {
+    "mtime": 1796208988.989276,
+    "ast_hash": "dded72fce022c8120618b398eccb28b6",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/client/client.go": {
+    "mtime": 1796209573.6029472,
+    "ast_hash": "4fef3d9343540ac22ff5a2dd356ef632",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/client/client_test.go": {
+    "mtime": 1796208911.0332794,
+    "ast_hash": "3ebadcec0954f7c056e679b346641a15",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/ci_annotations_resource.go": {
+    "mtime": 1796209033.6109593,
+    "ast_hash": "fb7f7e5213adf07e9344017938f8d6b4",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/custom_field_resource.go": {
+    "mtime": 1796208866.8663738,
+    "ast_hash": "c35ed61bfa586891a877298d4610861d",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/data_sources.go": {
+    "mtime": 1796209033.615332,
+    "ast_hash": "b759f0183d37eb22b72e10923889c37c",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/doql_query_resource.go": {
+    "mtime": 1796208525.7058864,
+    "ast_hash": "b93c2ad38ce0fe173d1bbb31d44ab26e",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/helpers.go": {
+    "mtime": 1796208527.1260154,
+    "ast_hash": "251985c84344116da38568a449c80b42",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/provider.go": {
+    "mtime": 1796208383.714879,
+    "ast_hash": "3a6eeaccd982b7ddc6bd21a0323bbc3f",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/provider_acc_test.go": {
+    "mtime": 1796209735.2000687,
+    "ast_hash": "f63de7f04a9e257916b85ec9ac88bc7f",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/pulumi_acc_test.go": {
+    "mtime": 1796209667.7429984,
+    "ast_hash": "b7016d9ba2bb8ba8286069b15bcec412",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/relationship_resource.go": {
+    "mtime": 1796208866.8428388,
+    "ast_hash": "30cc9585fa1eb743a244b75305844520",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/report_schedule_resource.go": {
+    "mtime": 1796208553.3873162,
+    "ast_hash": "883817bc1f753b2df45aa77154757c22",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/site_resource.go": {
+    "mtime": 1796209484.4206555,
+    "ast_hash": "e36f92be385ec2a79acf51d26195b248",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/internal/provider/sla_resource.go": {
+    "mtime": 1796208583.7716415,
+    "ast_hash": "d6fad7ef16657f1efd9447b7d578bc45",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/main.go": {
+    "mtime": 1796208779.8022487,
+    "ast_hash": "fec0235f78c3ec085ae5a35d856d15ca",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/README.md": {
+    "mtime": 1796209368.0559287,
+    "ast_hash": "959fa4febe79a9e1311880503b5b4838",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/examples/pulumi/Pulumi.dev.yaml": {
+    "mtime": 1796209419.7097745,
+    "ast_hash": "9a246537e1ceb655dae3efcd8cec4b70",
+    "semantic_hash": ""
+  },
+  "apps/terraform-provider/examples/pulumi/Pulumi.yaml": {
+    "mtime": 1796209380.6168354,
+    "ast_hash": "8562a14958245752b5859297ea50438e",
+    "semantic_hash": ""
+  },
+  "docs/adr/ADR-081-iac-provider-opentofu-pulumi.md": {
+    "mtime": 1796209804.8259952,
+    "ast_hash": "06b9e5241ae50ca57aefb6fa0c48ead3",
     "semantic_hash": ""
   }
 }

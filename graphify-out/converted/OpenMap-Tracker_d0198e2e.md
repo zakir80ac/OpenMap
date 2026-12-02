@@ -168,7 +168,7 @@
 | REQ-INT-010 | INT | Integrations | ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell | OpenMap: CMDB sync adapters and incident links (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P2 | Not started |  |  | CAPABILITY-MAP.md §8. Integrations |  |  | 2026-10-22 | 2026-10-22 |  |
 | REQ-INT-011 | INT | Integrations | Configuration management: Ansible, Puppet, Chef, SaltStack dynamic inventory | OpenMap: inventory endpoints and plugins (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §8. Integrations | T-620, T-621, T-622, T-623, T-624, T-625, T-626, T-627 | efdc98e, merge 5073b6e; docs/evidence/int-config-management.md; ADR-072; docs/evidence/console/inventory-{en,ar}.png | 2026-10-22 | 2026-11-10 |  |
 | REQ-INT-012 | INT | Integrations | Monitoring: Zabbix, Nagios, Prometheus, Datadog, SolarWinds, Splunk | OpenMap: event ingest and CI enrichment (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §8. Integrations | T-630, T-631, T-632, T-633, T-634, T-635, T-636 | 5a2417c, merge 82ac6f7; docs/evidence/int-monitoring-ingest.md; ADR-073; docs/evidence/console/monitoring-events-{en,ar}.png | 2026-10-22 | 2026-11-10 |  |
-| REQ-INT-013 | INT | Integrations | Infrastructure as code: Terraform provider, Pulumi | OpenMap: Terraform provider against GraphQL (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P2 | Not started |  |  | CAPABILITY-MAP.md §8. Integrations |  |  | 2026-10-22 | 2026-10-22 |  |
+| REQ-INT-013 | INT | Integrations | Infrastructure as code: Terraform provider, Pulumi | OpenMap: Terraform provider against GraphQL (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P2 | Done |  |  | CAPABILITY-MAP.md §8. Integrations | T-678, T-679, T-680 | ADR-081; apps/terraform-provider (Go, terraform-plugin-framework); T-678 client unit (go test, in CI), T-679 OpenTofu 1.13.11 acceptance on the dev stack (sites, link, custom field, SLA + assignment, relationship, CI annotations, DOQL query, report schedule: create, update, import, destroy; data sources; operator refused on sites), T-680 Pulumi 3.278 acceptance via the terraform-provider bridge (SDK generated, up, listed via API, destroy); CMDB text filter matches short codes (ci.filter.test) | 2026-10-22 | 2026-12-02 |  |
 | REQ-INT-014 | INT | Integrations | Warranty/EoX APIs: Dell, HPE, Lenovo, Cisco, IBM | OpenMap: asset enrichment jobs (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Blocked | Claude |  | CAPABILITY-MAP.md §8. Integrations |  | Built under REQ-CMDB-024 (ADR-043): apps/collectors/internal/warranty (Dell TechDirect v5, Lenovo v2.5, Cisco SN2INFO v2 + EoX v5), apps/scheduler warranty-plan; exercised in simulated mode | 2026-10-22 | 2026-11-10 | Blocked 2026-11-10 on vendor access, like REQ-CMDB-024 (parked by Syed 2026-11-07): Done needs recorded responses from Dell, Lenovo and Cisco API accounts. HPE and IBM publish no open warranty API; adapters need their partner/support API access and documentation, which an implementation must not guess. |
 | REQ-INT-015 | INT | Integrations | Finance/procurement: SAP, Oracle, Coupa, QuickBooks | OpenMap: PO and cost import adapters (parity + vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P2 | Not started |  |  | CAPABILITY-MAP.md §8. Integrations |  |  | 2026-10-22 | 2026-10-22 |  |
 | REQ-INT-016 | INT | Integrations | Identity: Active Directory, Entra ID, Okta | OpenMap: Keycloak federation (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §8. Integrations | T-640, T-641, T-642, T-643, T-644, T-645, T-646, T-647 | 1400881, merge c3484e7; docs/evidence/int-identity-federation.md; ADR-074; docs/evidence/console/settings-identity-sources-{en,ar}.png | 2026-10-22 | 2026-11-10 |  |
@@ -228,7 +228,7 @@
 | BSM | Business service management | Application dependency mapping and business services, Runbooks, BSM, Added |  | 8 | 8 | 100 |
 | UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 37 | 100 |
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
-| INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 13 | 68 |
+| INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 14 | 74 |
 | QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 4 | 80 |
 | PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 6 | 86 |
 | SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts |  | 13 | 12 | 92 |
@@ -257,6 +257,10 @@
 | Playwright | E2E tests | 1.x | Apache-2.0 | library | Y |  |
 | graphify | Knowledge graph of the repo | 0.9.x | MIT | subprocess | Y |  |
 | @peculiar/x509 | Node PKI (scheduler) | 1.12.3 | MIT | library | Y | OpenBao PKI engine |
+| terraform-plugin-framework (+ plugin-go, framework-validators) | Integrations (IaC provider) | 1.19.0 | MPL-2.0 | library | Y | none (the plugin protocol's reference implementation) |
+| terraform-plugin-testing | Integrations | 1.16.0 | MPL-2.0 | library | Y | none |
+| OpenTofu | Integrations | 1.13.11 | MPL-2.0 | subprocess | Y | Terraform (BSL; the customer's choice) |
+| Pulumi CLI (terraform-provider bridge) | Integrations | 3.278.0 | Apache-2.0 | subprocess | N | OpenTofu |
 ## Sheet: Contracts
 | Name | File | Version | Frozen on | Last ADR |
 | --- | --- | --- | --- | --- |
@@ -308,6 +312,7 @@
 | ADR-078 | Standard reports and scheduled exports | Accepted | 2026-12-02 | docs/adr/ADR-078-standard-reports-scheduled-exports.md |
 | ADR-079 | DOQL: read-only SQL over the tenant's data, isolated by ClickHouse | Accepted | 2026-12-02 | docs/adr/ADR-079-doql-sql-over-tenant-data.md |
 | ADR-080 | Insights+: a library of tenant-scoped BI dashboards in the embedded Superset | Accepted | 2026-12-02 | docs/adr/ADR-080-insights-plus-bi-dashboards.md |
+| ADR-081 | Infrastructure as code: an OpenTofu/Terraform provider, used by Pulumi through its bridge | Accepted | 2026-12-02 | docs/adr/ADR-081-iac-provider-opentofu-pulumi.md |
 ## Sheet: Risks
 | ID | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -821,6 +826,9 @@
 | T-675 | unit | REQ-UI-023 | 2026-12-02 | Pass | 0 |
 | T-676 | unit | REQ-DCIM-010 | 2026-12-02 | Pass | 0 |
 | T-677 | unit | REQ-DCIM-010 | 2026-12-02 | Pass | 0 |
+| T-678 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
+| T-679 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
+| T-680 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -874,11 +882,12 @@
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-022 DOQL Done (ADR-079; per-tenant ClickHouse database of definer views and read-only user; GraphQL 1.50.0, REST 1.3.0, migration 0054; T-668..T-671). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-023 Insights+ Done (ADR-080; inventory, capacity and service-health dashboards beside the estate one, tenant row filter on every dataset; GraphQL 1.51.0; T-672..T-675). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-DCIM-010 added and Done: the dispatcher resolves power samples' rack names to rack ids so power_by_rack_hourly fills; ClickHouse migration 0005 backfilled history (T-676, T-677). |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-INT-013 Done (ADR-081): OpenTofu/Terraform provider in Go (9 resources, 3 data sources) used by Pulumi through its bridge; automation clients carry the tenant, admin automation client added; CMDB text filter matches short codes; T-678..T-680. |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T10:18:10.193Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T11:10:44.722Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 4 | 0 | 31 | 2 | 176 |  |  |
+| All | 3 | 0 | 31 | 2 | 177 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -889,14 +898,14 @@
 | BSM | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | UI | 0 | 0 | 0 | 0 | 37 | 37 | 100 |
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
-| INT | 3 | 0 | 2 | 1 | 13 | 19 | 68 |
+| INT | 2 | 0 | 2 | 1 | 14 | 19 | 74 |
 | QA | 0 | 0 | 1 | 0 | 4 | 5 | 80 |
 | PERF | 1 | 0 | 0 | 0 | 6 | 7 | 86 |
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
 | P1 | 0 | 0 | 4 | 2 | 78 | 84 |  |
-| P2 | 4 | 0 | 0 | 0 | 0 | 4 |  |
+| P2 | 3 | 0 | 0 | 0 | 1 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
 | 2026-11-01 | 82 |  |  |  |  |  |  |
@@ -910,7 +919,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 176 |  |  |  |  |  |  |
+| 2026-12-02 | 177 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |
