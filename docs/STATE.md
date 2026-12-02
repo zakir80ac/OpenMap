@@ -100,8 +100,11 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - The console image builds with no access to Google's font hosts. T-685 checks in en and ar that every font comes
     from the console's origin.
   - Console image builds now need only the npm registry (and deb/prisma hosts for the API) while Docker's DNS is down.
-  - **Not re-measured:** Lighthouse, since the variable fonts differ slightly in size from Google's subsets. CI's
-    Lighthouse job will report it.
+  - **Lighthouse, after a real Docker Desktop restart:** every screen is at or above its floor, accessibility and
+    best practices 1 everywhere.
+    - Performance: dashboard 0.92, DCIM and assistant 0.96, sign-in and settings 0.97, assets 0.98, IPAM and
+      vulnerabilities 0.99, every other screen 1.
+    - `analytics+embedded` 0.67 is reported only (ADR-076).
 - **REQ-INT-010 and REQ-INT-015 are Blocked on vendor access** (tracker notes).
   - ServiceNow and Jira incident creation already exist (REQ-INT-005).
   - Freshservice, Zendesk, BMC and Cherwell, and SAP, Oracle, Coupa and QuickBooks, need vendor sandboxes to record
@@ -177,15 +180,14 @@ Start Port    End Port
 
 ### Next three
 
-1. Restart Docker Desktop, then run the Lighthouse sweep (`pnpm --filter @openmap/perf lighthouse`, kind stopped).
-   Both attempts today failed at the Keycloak sign-in, with connections through Docker's port proxy reset. The
-   bundled fonts are therefore not yet measured; CI's Lighthouse job also covers them.
-2. Rebuild the four app images with the plain compose build once Docker's DNS works (today's used `buildx --add-host`).
-3. Vendor rows: whichever sandboxes Syed provides (questions below) unblock the matching DISC, INT and CMDB rows.
+1. Vendor rows: whichever sandboxes Syed provides (questions below) unblock the matching DISC, INT and CMDB rows.
+2. Rebuild the app images with the plain compose build now that Docker's DNS works again (today's were built with
+   `buildx --add-host`; the images are equivalent).
+3. Start the kind cluster again only for a Helm check. It was stopped for the Lighthouse sweep, since it starts with
+   Docker Desktop.
 
 ### Questions for Syed
 
-- When convenient, restart Docker Desktop (quit and start it, not "Reset to factory defaults") to bring its DNS back.
 - **Publishing the provider** (ADR-081) needs a registry namespace (`openmap` on registry.opentofu.org, and on the
   Terraform registry if wanted) and a GPG signing key for releases. Which namespace, and who holds the key?
 - **Vendor sandboxes for the last open rows.**
