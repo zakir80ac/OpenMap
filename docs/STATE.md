@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 standard reports and scheduled exports Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 standard reports and REQ-UI-022 DOQL Done)
 
 ### What changed
 
@@ -24,6 +24,28 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - **Contracts.** GraphQL 1.49.0, event 0.13.0, migration 0053, the compose `reports` volume, and a Helm
     `<release>-reports` claim (ReadWriteMany by default; `api.reportsStorage`, `api.reportsAccessMode`).
   - **Tests.** T-664 contracts unit, T-665 integration, T-666 view (en, ar), T-667 e2e (en, ar).
+- **REQ-UI-022 (Done, ADR-079): DOQL, read-only SQL over the tenant's data.**
+  - **Isolation is ClickHouse's.** Each tenant has a database `doql_<tenant hex>` of `SQL SECURITY DEFINER` views
+    pinned to its id, and a user of the same name.
+    - The user can only `SELECT` there, under the `openmap_doql` profile.
+    - `readonly = 1` also forbids raising its own limits. The other limits are time, memory, rows (break at
+      10,000) and concurrency.
+    - The SQL is not parsed.
+    - A spike showed the base tables, another tenant's database, `url()`/`file()`, the query log and DDL are all
+      refused.
+  - **Provisioning** (`packages/db/src/doql.ts`) is idempotent, run by the API on a tenant's first query per process.
+    The password is an HMAC of the tenant id under `CLICKHOUSE_PASSWORD`, never stored.
+  - **Views** (contract `packages/contracts/src/doql.ts`; the integration test compares them with DESCRIBE):
+    - `cis`, `ci_history`, `relationships`;
+    - `metrics`, `metrics_latest`, `events`, `discovery_runs`, `service_health`;
+    - the three rollups.
+  - **Surfaces.**
+    - The `/doql` screen (Insight): views and columns, editor (Ctrl+Enter), virtualised grid, CSV, saved queries.
+    - GraphQL 1.50.0 (`doqlSchema`, `runDoql`, `doqlQueries`, `saveDoqlQuery`, `deleteDoqlQuery`).
+    - REST 1.3.0 `POST /api/v1/doql` (SQL or a saved query's name).
+    - Saved queries are in Postgres (migration 0054) and audited.
+  - **Why not Superset SQL Lab:** guest tokens cannot open it, and its row-level security does not apply to raw SQL.
+  - **Tests.** T-668 contracts unit, T-669 integration, T-670 view (en, ar), T-671 e2e (en, ar, with REST).
 - **Dev host.**
   - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
     work. The compose build therefore fails at corepack's pnpm download.
@@ -37,11 +59,17 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
     (from apps/console) restored them. Use `pnpm exec`, not `npx`, which resolves a newer Playwright.
   - The `openmap_reports` volume was first created from an image without the directory (root-owned); it was empty,
     so it was removed and re-created owned by `node`.
+  - **API integration tests on the host need the TLS endpoints.** Use:
+    - `CLICKHOUSE_URL=https://localhost:8443` with `SERVICE_CA_PATH=E:/OpenMap/.local/services-ca.crt`;
+    - `POSTGRES_URL=...?sslmode=require&sslaccept=accept_invalid_certs`;
+    - `MEMGRAPH_URL=bolt+ssc://localhost:7687`.
+    The defaults are plaintext, which the stack refuses. Postgres from the host is unreliable while an image build
+    loads the engine.
 
 ### Next three
 
-1. REQ-UI-022: DOQL-style saved queries over the CMDB.
-2. REQ-UI-023: Insights+ BI.
+1. REQ-UI-023: Insights+ BI.
+2. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell).
 3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
    time, and it is why this build needed two more host entries).
 

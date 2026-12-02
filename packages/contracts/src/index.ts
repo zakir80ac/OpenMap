@@ -40,3 +40,4 @@ export * from './identity-source.js';
 export { CONTRACT_VERSIONS, CONTRACT_NAMES } from '@openmap/constants';
 export type { ContractName } from '@openmap/constants';
 export * from './reports.js';
+export * from './doql.js';

@@ -13,6 +13,7 @@ import { CloudAdviceModule } from './cloud-advice/cloud-advice.module.js';
 import { DnsSyncModule } from './dns-sync/dns-sync.module.js';
 import { CablingModule } from './cabling/cabling.module.js';
 import { ReportsModule } from './reports/reports.module.js';
+import { DoqlModule } from './doql/doql.module.js';
 import { ClassificationModule } from './classification/classification.module.js';
 import { TelemetryModule } from './telemetry/telemetry.module.js';
 import { UtilisationModule } from './utilisation/utilisation.module.js';
@@ -103,6 +104,7 @@ import { TenantModule } from './tenant/tenant.module.js';
     DnsSyncModule,
     CablingModule,
     ReportsModule,
+    DoqlModule,
     LifecycleModule,
     SaasModule,
     GraphQLModule.forRootAsync<MercuriusDriverConfig>({

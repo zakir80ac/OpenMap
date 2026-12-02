@@ -41,6 +41,7 @@ const ROUTE_KEY = {
   puppetNodes: 'settings.api.op.puppetNodes',
   puppetNode: 'settings.api.op.puppetNode',
   chefExport: 'settings.api.op.chefExport',
+  runDoql: 'settings.api.op.runDoql',
 } as const satisfies Record<RestRouteId, string>;
 
 /** The REST base of this deployment: the API origin GraphQL is served on, plus REST_BASE_PATH. */

@@ -1,6 +1,7 @@
 // REQ-CORE-019 (ADR-049) — the REST API's route table, the one source for the API's validation, the OpenAPI 3.1
 // document and the SDK's types. Every route lives under /api/v1 and returns the contract's own shapes (ciSchema with
 // custom fields, relationshipSchema). Version: CONTRACT_VERSIONS.rest.
+import { doqlRequestSchema, doqlResultSchema } from './doql.js';
 import { z } from 'zod';
 import { ciLayerSchema, ciSchema, ciTypeSchema, healthStateSchema, lifecycleSchema, relationshipSchema, relationshipTypeSchema } from './ci.js';
 import { PREDICTED_STATES } from './impact.js';
@@ -299,6 +300,18 @@ export const REST_ROUTES = {
     query: z.object({ ...inventoryFilter, environment: z.string().min(1).optional() }),
     body: null,
     response: chefExportSchema,
+    status: 200,
+  }),
+  // REST 1.3.0 (REQ-UI-022, ADR-079): DOQL. A read, though POSTed (the SQL can be long); analysts and above.
+  runDoql: route({
+    method: 'POST',
+    path: '/doql',
+    summary: 'Runs a DOQL query, read-only SQL over the views of the tenant of the caller, given as SQL or as the name of a saved query. At most DOQL.maxRows rows; truncated says when more matched.',
+    write: false,
+    params: null,
+    query: null,
+    body: doqlRequestSchema,
+    response: doqlResultSchema,
     status: 200,
   }),
 } as const;

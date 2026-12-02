@@ -65,6 +65,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { key: 'nav.analytics', href: '/analytics', icon: 'analytics' },
       // REQ-UI-021: standard reports and scheduled exports.
       { key: 'nav.reports', href: '/reports', icon: 'contract' },
+      // REQ-UI-022: DOQL, read-only SQL over the tenant's data.
+      { key: 'nav.doql', href: '/doql', icon: 'search' },
       { key: 'nav.anomalies', href: '/anomalies', icon: 'shield' },
       { key: 'nav.assistant', href: '/assistant', icon: 'assistant' },
     ],

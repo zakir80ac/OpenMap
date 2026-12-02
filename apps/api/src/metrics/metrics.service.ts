@@ -149,6 +149,8 @@ export class MetricsService {
   readonly importRows: Counter<'outcome'>;
   /** REQ-UI-021 (ADR-078): report exports stored, by report, trigger (schedule, manual, download) and status. */
   readonly reportRuns: Counter<'report' | 'trigger' | 'status'>;
+  /** REQ-UI-022 (ADR-079): DOQL queries by where they came from (graphql, rest) and outcome (ok, rejected, error). */
+  readonly doqlQueries: Counter<'source' | 'status'>;
   readonly exportRows: Counter<'format'>;
   readonly inventoryExports: Counter<'tool'>;
   readonly inventoryNodes: Counter<'tool'>;
@@ -211,6 +213,7 @@ export class MetricsService {
       labelNames: ['outcome'],
       registers: [this.registry],
     });
+    this.doqlQueries = new Counter({ name: 'openmap_doql_queries_total', help: 'DOQL queries by source and outcome (REQ-UI-022)', labelNames: ['source', 'status'], registers: [this.registry] });
     this.reportRuns = new Counter({ name: 'openmap_report_runs_total', help: 'Report exports by report, trigger and status (REQ-UI-021)', labelNames: ['report', 'trigger', 'status'], registers: [this.registry] });
     this.exportRows = new Counter({
       name: EXPORT_ROWS_METRIC,

@@ -46,6 +46,21 @@ export class ClickHouseService implements OnModuleDestroy {
     }
   }
 
+  /** Runs a named statement that returns no rows (REQ-UI-022: provisioning a tenant's DOQL views and user). */
+  async command(name: string, sql: string): Promise<void> {
+    let status: RequestStatus = 'ok';
+    try {
+      await withSpan(TRACER_NAME, 'clickhouse.' + name, { 'db.system': 'clickhouse', 'db.name': this.database, 'db.operation': name }, async () => {
+        await this.client.command({ query: sql });
+      });
+    } catch (error) {
+      status = 'error';
+      throw error;
+    } finally {
+      this.metrics.clickhouseQueries.inc({ query: name, status });
+    }
+  }
+
   /** Inserts rows; used by integration tests and maintenance commands, never by request handlers. */
   async insert(table: string, values: readonly Record<string, unknown>[]): Promise<void> {
     await this.client.insert({ table: this.database + '.' + table, values: [...values], format: 'JSONEachRow' });

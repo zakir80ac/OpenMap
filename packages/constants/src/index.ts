@@ -532,6 +532,39 @@ export const REPORTS = {
   hourDigits: 2,
 } as const;
 
+/**
+ * REQ-UI-022 (ADR-079) — DOQL, SQL over the tenant's data. Each tenant's queries run in ClickHouse as its own
+ * read-only user, which can read only its own database of views pinned to its tenant; these are that user's limits.
+ */
+export const DOQL = {
+  /** Rows a query returns; a longer result is cut here and flagged as truncated. */
+  maxRows: 10_000,
+  /** Seconds a query may run before ClickHouse stops it. */
+  maxExecutionSeconds: 30,
+  /** Memory one query may use, in bytes (2 GiB). */
+  maxMemoryBytes: 2_147_483_648,
+  /** Queries one tenant may run at once. */
+  maxConcurrentQueries: 4,
+  /** Longest SQL text accepted, in characters. */
+  maxSqlLength: 20_000,
+  maxNameLength: 120,
+  maxDescriptionLength: 500,
+  /** Prefix of the per-tenant ClickHouse database and user (`doql_<tenant id without dashes>`). */
+  prefix: 'doql_',
+  /** The settings profile every DOQL user carries. */
+  profile: 'openmap_doql',
+  /** Message the HMAC deriving a tenant's DOQL password signs, before the tenant id. */
+  passwordContext: 'openmap-doql:',
+  savedQueriesLimit: 200,
+  /** The query the DOQL editor opens with: the tenant's CIs counted by layer and type. */
+  starterQuery: 'SELECT layer, type, count() AS cis\nFROM cis\nGROUP BY layer, type\nORDER BY cis DESC',
+  /** The CSV a DOQL result downloads as. */
+  csvMediaType: 'text/csv;charset=utf-8',
+  csvFileName: 'doql.csv',
+  /** Text rows the DOQL editor shows before it scrolls. */
+  editorRows: 10,
+} as const;
+
 export const ENVIRONMENT = {
   recommendedC: { min: 18, max: 27 },
   allowableC: { min: 15, max: 32 },
@@ -2459,8 +2492,10 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * `ReportTrigger`, `ReportColumn`, `ReportDays`, `ReportDefinition`, `ReportResult`, `ReportSchedule`, `ReportRun`,
    * `ReportScheduleInput`; queries `reportCatalogue`, `runReport`, `reportSchedules`, `reportRuns`; mutations
    * `upsertReportSchedule`, `deleteReportSchedule`, `runReportSchedule`.
+   * 1.50.0 (REQ-UI-022, ADR-079): `DoqlColumn`, `DoqlView`, `DoqlResult`, `DoqlQuery`, `DoqlQueryInput`; queries
+   * `doqlSchema`, `runDoql`, `doqlQueries`; mutations `saveDoqlQuery`, `deleteDoqlQuery`.
    */
-  graphql: '1.49.0',
+  graphql: '1.50.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.
@@ -2473,6 +2508,7 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
   event: '0.13.0',
   /** 1.0.0 (REQ-CORE-019, ADR-049): REST v1 from the route table (packages/contracts/src/rest.ts) and its OpenAPI 3.1 document.
    * 1.2.0 (REQ-INT-011, ADR-072): `/inventory/ansible`, `/inventory/salt`, `/inventory/puppet`,
-   * `/inventory/puppet/nodes/{certname}`, `/inventory/chef`; a route may produce YAML (`produces`). */
-  rest: '1.2.0',
+   * `/inventory/puppet/nodes/{certname}`, `/inventory/chef`; a route may produce YAML (`produces`).
+   * 1.3.0 (REQ-UI-022, ADR-079): `POST /doql`, a DOQL query (SQL or a saved query's name) and its rows. */
+  rest: '1.3.0',
 };
