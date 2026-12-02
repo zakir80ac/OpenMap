@@ -1,4 +1,4 @@
-// REQ-AI-007 REQ-AI-008 (ADR-028) — the assistant contract (0.4.0): the intents a question is classified into, the
+// REQ-AI-007 REQ-AI-008 (ADR-028) — the assistant contract (0.5.0): the intents a question is classified into, the
 // retrieval skills a plan is made of, the stores they read and the aggregate functions an attribute or
 // measurement question may ask for. The GraphQL enums mirror these lists; the console labels them through i18n.
 import { z } from 'zod';
@@ -21,6 +21,12 @@ export const ASSISTANT_INTENTS = [
   'scenario',
   /** ADR-082: the live health of named CIs, or of a type's CIs by state ("which services are down?"). */
   'health',
+  /** ADR-084: end of life and end of support, from the lifecycle catalogue and the asset register. */
+  'end_of_life',
+  /** ADR-084: vulnerabilities (CVEs), their severity and the CIs they affect. */
+  'vulnerabilities',
+  /** ADR-084: warranty cover and expiry, from the asset register. */
+  'warranty',
   'unknown',
 ] as const;
 export type AssistantIntent = (typeof ASSISTANT_INTENTS)[number];
@@ -42,6 +48,14 @@ export const ASSISTANT_SKILLS = [
   'impact.scenario',
   /** ADR-082: live health from the graph, the state the Services screen shows. */
   'health',
+  /** ADR-084: a named CI's record (type, code, layer, lifecycle, health, key attributes), read without the model. */
+  'cmdb.lookup',
+  /** ADR-084: release end of support (lifecycle catalogue) and hardware end of support (asset register). */
+  'lifecycle.support',
+  /** ADR-084: vulnerability counts by severity, the worst CVEs, one CVE's reach, or the CVEs affecting one CI. */
+  'security.vulnerabilities',
+  /** ADR-084: warranties expired and expiring, or one CI's warranty. */
+  'assets.warranty',
 ] as const;
 export type AssistantSkill = (typeof ASSISTANT_SKILLS)[number];
 export const assistantSkillSchema = z.enum(ASSISTANT_SKILLS);

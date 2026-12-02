@@ -2,7 +2,7 @@
 // properties the model may use, derived from the contract so the prompt can never drift from the graph.
 // The prompt shows complete worked examples instead of fragments: small models copy what they see, and a
 // fragment such as `WHERE n.tenantId = ...` used to come back verbatim with `n` bound nowhere.
-import { ASSISTANT, GRAPH } from '@openmap/constants';
+import { GRAPH } from '@openmap/constants';
 import { CI_LAYERS, CI_TYPES, HEALTH_STATES, RELATIONSHIP_TYPES } from '@openmap/contracts';
 import { typeLabel } from '@openmap/graph';
 
@@ -13,41 +13,43 @@ export interface WorkedExample {
   cypher: string;
 }
 
-const SCOPE = (alias: string): string => alias + '.tenantId = $tenantId AND ' + alias + '.validTo IS NULL';
-const LIMIT = 'LIMIT ' + String(ASSISTANT.maxRowsReturned);
 const IMPACT_EDGES = GRAPH.impactEdgeTypes.map((r) => r.toUpperCase()).join('|');
 
-/** Question → query pairs the prompt teaches from; every one runs against the contract graph as written. */
+/**
+ * Question → query pairs the prompt teaches from. ADR-084: they carry no tenant or validity filter and no LIMIT, because
+ * `prepareCypher` adds all three to every query deterministically; the model writes about 40% fewer tokens, and
+ * generation, not the (cached) prompt, is what a CPU model spends its seconds on. Each runs as written once prepared.
+ */
 export function workedExamples(): WorkedExample[] {
   return [
     {
       question: 'How many hosts are there?',
-      cypher: 'MATCH (h:Host) WHERE ' + SCOPE('h') + ' RETURN count(h) AS hosts',
+      cypher: 'MATCH (h:Host) RETURN count(h) AS hosts',
     },
     {
       question: 'Which business services are down?',
-      cypher: 'MATCH (s:BusinessService) WHERE ' + SCOPE('s') + " AND s.health = 'down' RETURN s.id AS id, s.name AS name, s.tier AS tier ORDER BY s.tier " + LIMIT,
+      cypher: "MATCH (s:BusinessService) WHERE s.health = 'down' RETURN s.id AS id, s.name AS name, s.tier AS tier ORDER BY s.tier",
     },
     {
       question: 'How many hosts run each operating system?',
-      cypher: 'MATCH (o:OperatingSystem)-[:INSTALLED_ON]->(h:Host) WHERE ' + SCOPE('o') + ' AND ' + SCOPE('h') + ' RETURN o.name AS operatingSystem, count(h) AS hosts ORDER BY hosts DESC ' + LIMIT,
+      cypher: 'MATCH (o:OperatingSystem)-[:INSTALLED_ON]->(h:Host) RETURN o.name AS operatingSystem, count(h) AS hosts ORDER BY hosts DESC',
     },
     {
       question: 'Which business services depend on the host named ledger-db?',
-      cypher: "MATCH (h:Host {name: 'ledger-db'})<-[:" + IMPACT_EDGES + '*1..' + String(GRAPH.defaultImpactDepth) + ']-(x)-[:PART_OF_SERVICE]->(s:BusinessService) WHERE ' + SCOPE('h') + ' AND ' + SCOPE('x') + ' AND ' + SCOPE('s') + ' RETURN DISTINCT s.id AS id, s.name AS name ' + LIMIT,
+      cypher: "MATCH (h:Host {name: 'ledger-db'})<-[:" + IMPACT_EDGES + '*1..' + String(GRAPH.defaultImpactDepth) + ']-(x)-[:PART_OF_SERVICE]->(s:BusinessService) RETURN DISTINCT s.id AS id, s.name AS name',
     },
     {
       // A Vm runs on a Hypervisor (which is HOSTED_ON a Host); the small model otherwise reaches for :Host.
       question: 'Which hypervisor carries each VM?',
-      cypher: 'MATCH (vm:Vm)-[:RUNS_ON]->(hv:Hypervisor) WHERE ' + SCOPE('vm') + ' AND ' + SCOPE('hv') + ' RETURN vm.id AS id, vm.name AS vm, hv.name AS hypervisor ' + LIMIT,
+      cypher: 'MATCH (vm:Vm)-[:RUNS_ON]->(hv:Hypervisor) RETURN vm.id AS id, vm.name AS vm, hv.name AS hypervisor',
     },
     {
       question: 'Which racks hold the most hosts?',
-      cypher: 'MATCH (h:Host)-[:LOCATED_IN]->(r:Rack) WHERE ' + SCOPE('h') + ' AND ' + SCOPE('r') + ' RETURN r.id AS id, r.name AS rack, count(h) AS hosts ORDER BY hosts DESC ' + LIMIT,
+      cypher: 'MATCH (h:Host)-[:LOCATED_IN]->(r:Rack) RETURN r.id AS id, r.name AS rack, count(h) AS hosts ORDER BY hosts DESC',
     },
     {
       question: 'Which software is affected by a vulnerability, and on how many hosts is it installed?',
-      cypher: 'MATCH (v:Vulnerability)<-[:AFFECTED_BY]-(sw:Software)<-[:MEMBER_OF]-(i:SoftwareInstance)-[:INSTALLED_ON]->(h:Host) WHERE ' + SCOPE('v') + ' AND ' + SCOPE('sw') + ' AND ' + SCOPE('i') + ' AND ' + SCOPE('h') + ' RETURN sw.id AS id, sw.name AS software, v.name AS vulnerability, count(DISTINCT h) AS hosts ORDER BY hosts DESC ' + LIMIT,
+      cypher: 'MATCH (v:Vulnerability)<-[:AFFECTED_BY]-(sw:Software)<-[:MEMBER_OF]-(i:SoftwareInstance)-[:INSTALLED_ON]->(h:Host) RETURN sw.id AS id, sw.name AS software, v.name AS vulnerability, count(DISTINCT h) AS hosts ORDER BY hosts DESC',
     },
   ];
 }
@@ -128,7 +130,7 @@ export function schemaGrounding(): string {
     'Relationship types (direction from dependant to dependency unless named otherwise): ' + rels + '.',
     'Directions as stored: ' + KNOWN_DIRECTIONS.map(([from, rel, to]) => '(' + from + ')-[:' + rel + ']->(' + to + ')').join('; ') + '.',
     'Nodes carry only the properties listed above: utilisation, power draw, CPU, memory and other measurements are not in the graph, so a question about them cannot be answered here.',
-    'Current rows have validTo IS NULL; add that filter unless the question asks about the past.',
+    'Only current rows are read unless the query itself filters on validFrom, validTo or $now (a question about the past).',
   ].join('\n');
 }
 
@@ -139,9 +141,10 @@ export function systemPrompt(): string {
   return [
     'You translate questions about an IT estate into a single read-only Cypher query.',
     'Rules: output only Cypher, no prose, no code fences. Never use CREATE, MERGE, SET, DELETE, REMOVE, DROP, CALL procedures that write, or LOAD CSV.',
-    'The only parameters that exist are $tenantId and $now. Write every other value, such as a name, inline as a quoted literal. Never inline a tenant id.',
-    'Every variable you use must be introduced in a MATCH pattern of the same query. Filter every node variable with its own tenantId = $tenantId.',
-    'Finish with a RETURN clause that returns properties (id, name, type, layer, health) and aliases, not whole nodes. Limit results with LIMIT unless the question asks for a count. Aggregations such as count() belong only in WITH or RETURN.',
+    'Write every value, such as a name, inline as a quoted literal. The only parameter that exists is $now.',
+    'Do not filter by tenant or validity and do not add a LIMIT: those filters and the limit are added to every query for you.',
+    'Every variable you use must be introduced in a MATCH pattern of the same query.',
+    'Finish with a RETURN clause that returns properties (id, name, type, layer, health) and aliases, not whole nodes. Aggregations such as count() belong only in WITH or RETURN.',
     schemaGrounding(),
     'Examples:',
     examples,

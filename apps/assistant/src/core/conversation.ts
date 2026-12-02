@@ -100,6 +100,10 @@ const MARKER_INTENTS: ReadonlySet<AssistantIntent> = new Set([
   'anomalies',
   'availability',
   'history',
+  // ADR-084: "and for network devices?" after an end-of-life question asks about their end of life.
+  'end_of_life',
+  'vulnerabilities',
+  'warranty',
 ]);
 
 function wordCount(normalised: string): number {

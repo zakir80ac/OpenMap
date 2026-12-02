@@ -646,6 +646,61 @@ export const INTENT_TERMS: Record<
       'النسخة السابقة',
     ],
   },
+  // ADR-084: end of support, vulnerabilities and warranties have skills of their own; "lifecycle" alone is a CI's
+  // lifecycle stage (discovered, managed), not the support calendar, and is left out.
+  end_of_life: {
+    en: [
+      'end of life',
+      'end-of-life',
+      'eol',
+      'end of support',
+      'end-of-support',
+      'eos',
+      'out of support',
+      'unsupported',
+      'support end',
+      'support ends',
+      'support ended',
+      'support expire',
+      'still supported',
+      'extended support',
+      'end of sale',
+    ],
+    ar: [
+      'نهاية العمر',
+      'نهاية الدعم',
+      'انتهاء الدعم',
+      'انتهى دعمه',
+      'انتهى دعمها',
+      'ينتهي دعمه',
+      'ينتهي دعمها',
+      'خارج الدعم',
+      'غير مدعوم',
+      'غير مدعومة',
+      'نهاية البيع',
+      'دورة حياة الإصدار',
+    ],
+  },
+  vulnerabilities: {
+    en: [
+      'vulnerability',
+      'vulnerabilities',
+      'vulnerable',
+      'cve',
+      'cves',
+      'exploit',
+      'exploited',
+      'exploitable',
+      'security flaw',
+      'security flaws',
+      'kev',
+    ],
+    ar: ['ثغرة', 'ثغرات', 'الثغرات', 'ثغرة أمنية', 'ثغرات أمنية', 'معرض للخطر', 'استغلال', 'مستغلة', 'cve'],
+  },
+  warranty: {
+    en: ['warranty', 'warranties', 'under warranty', 'out of warranty', 'warranty cover'],
+    ar: ['ضمان', 'الضمان', 'ضمانات', 'الضمانات', 'تحت الضمان', 'خارج الضمان'],
+  },
   howto: {
     en: [
       'how do i',
@@ -931,3 +986,80 @@ export function startsWithContinuation(normalisedText: string): boolean {
   }
   return isArabic(first) && first.startsWith('و') && first.length > 1;
 }
+
+/** ADR-084: words asking for a named CI's record ("show me X", "what is X"); they make a named lookup confident. */
+export const LOOKUP_TERMS: Terms = {
+  en: ['show me', 'show', 'what is', 'who is', 'tell me about', 'details of', 'details for', 'details on', 'describe', 'information about', 'info on', 'look up', 'lookup', 'find'],
+  ar: ['اعرض', 'أعرض', 'أظهر', 'اظهر', 'ما هو', 'ما هي', 'أخبرني عن', 'اخبرني عن', 'تفاصيل', 'معلومات عن', 'ابحث عن', 'صف'],
+};
+
+/** ADR-084: severity words of a vulnerability question, worst first so "critical and high" reads as critical. */
+export const SEVERITY_TERMS: Record<'critical' | 'high' | 'medium' | 'low', Terms> = {
+  critical: { en: ['critical'], ar: ['حرجة', 'حرج', 'الحرجة', 'خطيرة جدا'] },
+  high: { en: ['high', 'high severity', 'severe'], ar: ['عالية', 'عالي', 'العالية', 'خطيرة'] },
+  medium: { en: ['medium', 'moderate'], ar: ['متوسطة', 'متوسط', 'المتوسطة'] },
+  low: { en: ['low', 'low severity', 'minor'], ar: ['منخفضة', 'منخفض', 'المنخفضة'] },
+};
+
+/** ADR-084: a vulnerability question about the exploited ones (known exploited, in the wild, on the KEV list). */
+export const EXPLOITED_TERMS: Terms = {
+  en: ['exploited', 'exploitable', 'in the wild', 'kev', 'known exploited', 'actively exploited'],
+  ar: ['مستغلة', 'مستغل', 'تم استغلالها', 'قيد الاستغلال', 'معروفة الاستغلال', 'استغلال', 'مستغلة فعليا'],
+};
+
+/** ADR-084: end-of-support state words: already past it, or reaching it soon. */
+export const SUPPORT_STATE_TERMS: Record<'ended' | 'ending', Terms> = {
+  ended: {
+    en: ['already', 'ended', 'past end', 'out of support', 'unsupported', 'expired', 'are end of life', 'is end of life', 'no longer supported'],
+    ar: ['انتهى', 'انتهت', 'منتهية', 'خارج الدعم', 'غير مدعوم', 'غير مدعومة', 'لم يعد مدعوما'],
+  },
+  ending: {
+    en: ['ending', 'soon', 'upcoming', 'approaching', 'next', 'within', 'will reach', 'reach end', 'reaching', 'this year', 'coming'],
+    ar: ['قريبا', 'قريباً', 'القادمة', 'القادم', 'ستنتهي', 'سينتهي', 'خلال', 'هذا العام', 'تقترب'],
+  },
+};
+
+/** ADR-084: warranty state words. */
+export const WARRANTY_STATE_TERMS: Record<'expired' | 'expiring', Terms> = {
+  expired: {
+    en: ['expired', 'out of warranty', 'lapsed', 'no longer under warranty', 'ended'],
+    ar: ['منتهية', 'انتهى', 'انتهت', 'خارج الضمان', 'المنتهية'],
+  },
+  expiring: {
+    en: ['expiring', 'expire', 'expires', 'ending', 'ends', 'due', 'next', 'soon', 'within', 'upcoming', 'coming'],
+    ar: ['تنتهي', 'ستنتهي', 'ينتهي', 'سينتهي', 'قريبا', 'القادمة', 'خلال'],
+  },
+};
+
+const HORIZON_UNIT_DAYS: ReadonlyArray<{ terms: readonly string[]; days: number }> = [
+  { terms: ['day', 'days', 'يوم', 'ايام', 'يوما', 'يومين'], days: 1 },
+  { terms: ['week', 'weeks', 'اسبوع', 'اسابيع', 'اسبوعين'], days: ASSISTANT.weekDays },
+  { terms: ['month', 'months', 'شهر', 'اشهر', 'شهور', 'شهرين'], days: ASSISTANT.rollingDays.month },
+  { terms: ['year', 'years', 'سنه', 'سنوات', 'عام', 'اعوام'], days: ASSISTANT.rollingDays.year },
+];
+const HORIZON_NUMBERED = new RegExp(
+  '(?:^|\\s)(?:in the next|over the next|within the next|within|next|in|خلال|في غضون|في)\\s+([0-9]+)\\s+(' +
+    HORIZON_UNIT_DAYS.flatMap((u) => u.terms).join('|') +
+    ')(?=\\s|$)',
+);
+
+/**
+ * ADR-084: a forward horizon in days ("in the next 30 days", "within 6 months", "خلال 90 يوما"), or a calendar period
+ * read as its length ("this year": 365 days), or null when the question names none.
+ */
+export function horizonDaysOf(normalisedText: string): number | null {
+  const m = HORIZON_NUMBERED.exec(normalisedText);
+  if (m !== null) {
+    const [, countText, unitText] = m;
+    const count = Number(countText);
+    const unit = HORIZON_UNIT_DAYS.find((u) => u.terms.includes(unitText ?? ''));
+    if (unit !== undefined && Number.isFinite(count) && count > 0) return count * unit.days;
+  }
+  for (const spec of Object.values(PERIODS))
+    if (spec.back === 0 && matchTerms(normalisedText, spec.terms) !== null)
+      return ASSISTANT.rollingDays[spec.granularity];
+  return null;
+}
+
+/** ADR-084: a CVE id in a question ("CVE-2026-1486", normalised lower case). */
+export const CVE_ID = new RegExp('^cve-[0-9]{4}-[0-9]{4,}$');

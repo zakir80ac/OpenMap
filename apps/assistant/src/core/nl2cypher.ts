@@ -301,7 +301,7 @@ function summarise(question: string, rows: Array<Record<string, unknown>>): stri
   return String(rows.length) + ' row' + (rows.length === 1 ? '' : 's') + ' with columns ' + columns.join(', ') + '.';
 }
 
-const REPAIR_RULES = 'Rewrite it following the rules: read-only; every variable introduced in a MATCH pattern of this query; every node variable filtered by its own tenantId = $tenantId; no parameters other than $tenantId and $now (write names and other values inline as quoted literals); aggregations only in WITH or RETURN; end with a RETURN clause. Reply with only the Cypher query.';
+const REPAIR_RULES = 'Rewrite it following the rules: read-only; every variable introduced in a MATCH pattern of this query; no parameter other than $now (write names and other values inline as quoted literals); no tenant or validity filter and no LIMIT (they are added for you); aggregations only in WITH or RETURN; end with a RETURN clause. Reply with only the Cypher query.';
 
 /**
  * Asks the model for a query, validates it and runs it. When the validator or the graph engine rejects the query,
@@ -317,7 +317,7 @@ export async function ask(question: string, tenantId: string, llm: LlmClient, re
   ];
   let lastError: AssistantError | null = null;
   for (let attempt = 0; attempt <= ASSISTANT.repairAttempts; attempt++) {
-    const completion = await llm.complete(messages);
+    const completion = await llm.complete(messages, { maxTokens: ASSISTANT.cypherMaxTokens });
     const cypher = prepareCypher(completion.text);
     try {
       validateCypher(cypher);

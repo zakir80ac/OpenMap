@@ -295,6 +295,109 @@ export const EVAL_QUESTIONS: readonly EvalQuestion[] = [
     nameOf: null,
     expect: { intent: 'count', skill: 'cmdb.attributes', figure: true, queryMentions: 'osName' },
   },
+  // ADR-084 — end of support, vulnerabilities, warranties, a CI's record and container power: deterministic skills,
+  // in both locales, each read where its screen reads it.
+  {
+    id: 'eol-ending',
+    locale: 'en',
+    question: 'Which releases reach end of support soon?',
+    nameOf: null,
+    expect: { intent: 'end_of_life', skill: 'lifecycle.support', figure: true, queryMentions: 'LifecycleService', mentions: ['"state":"ending"'] },
+  },
+  {
+    id: 'eol-os-ended',
+    locale: 'en',
+    question: 'Which operating systems are past end of support?',
+    nameOf: null,
+    expect: { intent: 'end_of_life', skill: 'lifecycle.support', figure: true, queryMentions: 'LifecycleService', mentions: ['"os"'] },
+  },
+  {
+    id: 'ar-eol-ending',
+    locale: 'ar',
+    question: 'ما الإصدارات التي تقترب من نهاية الدعم؟',
+    nameOf: null,
+    expect: { intent: 'end_of_life', skill: 'lifecycle.support', figure: true, queryMentions: 'LifecycleService' },
+  },
+  {
+    id: 'eol-of-host',
+    locale: 'en',
+    question: 'When does support end for host {name}?',
+    nameOf: 'host',
+    // The first host may run no release the catalogue knows: the answer says so, with no figure.
+    expect: { intent: 'end_of_life', skill: 'lifecycle.support', figure: false, queryMentions: 'installed_on' },
+  },
+  {
+    id: 'cves-critical',
+    locale: 'en',
+    question: 'Which critical vulnerabilities are open?',
+    nameOf: null,
+    expect: { intent: 'vulnerabilities', skill: 'security.vulnerabilities', figure: true, queryMentions: 'vulnerabilityCounts', mentions: ['"severity":"critical"'] },
+  },
+  {
+    id: 'ar-cves-exploited',
+    locale: 'ar',
+    question: 'ما الثغرات المعروفة الاستغلال؟',
+    nameOf: null,
+    expect: { intent: 'vulnerabilities', skill: 'security.vulnerabilities', figure: true, queryMentions: 'vulnerabilityCounts', mentions: ['"exploited":true'] },
+  },
+  {
+    id: 'cve-detail',
+    locale: 'en',
+    question: 'What do we know about vulnerability {name}?',
+    nameOf: 'vulnerability',
+    expect: { intent: 'vulnerabilities', skill: 'security.vulnerabilities', figure: true, queryMentions: 'servicesReached' },
+  },
+  {
+    id: 'warranty-expiring',
+    locale: 'en',
+    question: 'Which warranties expire in the next 30 days?',
+    nameOf: null,
+    expect: { intent: 'warranty', skill: 'assets.warranty', figure: true, queryMentions: 'asset_records', mentions: ['"days":30'] },
+  },
+  {
+    id: 'ar-warranty-expired',
+    locale: 'ar',
+    question: 'ما الضمانات المنتهية؟',
+    nameOf: null,
+    expect: { intent: 'warranty', skill: 'assets.warranty', figure: true, queryMentions: 'asset_records', mentions: ['"state":"expired"'] },
+  },
+  {
+    id: 'warranty-of-host',
+    locale: 'en',
+    question: 'When does the warranty of host {name} end?',
+    nameOf: 'host',
+    expect: { intent: 'warranty', skill: 'assets.warranty', figure: true, queryMentions: 'asset_records' },
+  },
+  {
+    id: 'show-host',
+    locale: 'en',
+    question: 'Show me host {name}',
+    nameOf: 'host',
+    // ADR-084: the CI's record from the CMDB, not a query written by the model.
+    expect: { intent: 'lookup', skill: 'cmdb.lookup', figure: true, queryMentions: 'relationships' },
+  },
+  {
+    id: 'ar-what-is-service',
+    locale: 'ar',
+    question: 'ما هي {name}؟',
+    nameOf: 'business_service',
+    expect: { intent: 'lookup', skill: 'cmdb.lookup', figure: true, queryMentions: 'relationships' },
+  },
+  {
+    id: 'power-of-rack',
+    locale: 'en',
+    question: 'What is the power of rack {name}?',
+    nameOf: 'rack',
+    // ADR-084: the sum of the PDUs located in the rack.
+    expect: { intent: 'measurement', skill: 'metrics.latest', figure: true, queryMentions: 'located_in' },
+  },
+  {
+    id: 'ar-racks-most-power',
+    locale: 'ar',
+    question: 'أي الرفوف تستهلك أكثر طاقة؟',
+    nameOf: null,
+    expect: { intent: 'measurement', skill: 'metrics.latest', figure: true, queryMentions: 'located_in' },
+  },
 ];
 
 /**

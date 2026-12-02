@@ -12,6 +12,7 @@ import {
   GROUP_TERMS,
   HEALTH_TERMS,
   INTENT_TERMS,
+  LOOKUP_TERMS,
   MEASUREMENTS,
   NAME_MARKERS,
   PERIODS,
@@ -175,6 +176,21 @@ function rankingOf(
   return null;
 }
 
+/** Words of the type terms themselves ("hyper-v", "k8s"), which look like codes but are vocabulary. */
+const TYPE_WORDS: ReadonlySet<string> = new Set(
+  Object.values(TYPE_TERMS).flatMap((terms) => [...terms.en, ...terms.ar].flatMap((term) => normalise(term).split(' '))),
+);
+
+/** The text with every code-like token blanked to spaces of the same length, so offsets are kept. */
+function maskCodes(text: string): string {
+  return text
+    .split(' ')
+    .map((t) =>
+      CODE_LIKE.test(t) && HAS_LETTER.test(t) && HAS_DIGIT.test(t) && !TYPE_WORDS.has(t) ? ' '.repeat(t.length) : t,
+    )
+    .join(' ');
+}
+
 function tokensOf(text: string): string[] {
   return text.split(' ').filter((t) => t.length > 0);
 }
@@ -285,6 +301,11 @@ export function intentMarker(text: string): { intent: AssistantIntent; term: str
     'howto',
     'report',
     'anomalies',
+    // ADR-084: before impact and history: "hosts affected by CVE-…" is a vulnerability question, "متى ينتهي دعم" (when
+    // does support end) an end-of-life one; "vulnerability" outranks "end of life" for "CVEs on unsupported hosts".
+    'vulnerabilities',
+    'end_of_life',
+    'warranty',
     'impact',
     'incidents',
     'availability',
@@ -352,7 +373,8 @@ export function classify(question: string): Classification {
   const marker = intentMarker(normalised);
   remember(marker?.term ?? null);
 
-  const typed = typesInOrder(normalised);
+  // ADR-084: a type word inside a code-like name ("app" in "ryd-app-01") is part of the name, not a second subject.
+  const typed = typesInOrder(maskCodes(normalised));
   typed.matched.forEach(remember);
   let types = typed.types;
   const ranking = rankingOf(normalised, typed.found);
@@ -412,6 +434,12 @@ export function classify(question: string): Classification {
     rank: ranking !== null,
   };
   const derived = deriveIntent(entities, ranking === null ? (marker?.intent ?? null) : null);
+  // ADR-084: "show me X", "what is X" about a named CI is as plain as a marked question; the model is not asked.
+  const lookup = derived.intent === 'lookup' && names.length > 0 ? matchTerms(normalised, LOOKUP_TERMS) : null;
+  if (lookup !== null) {
+    matched.push(lookup.term);
+    return { intent: 'lookup', confidence: clamp(derived.confidence + CONFIDENCE.marker), locale, entities, matched, normalised };
+  }
   return { intent: derived.intent, confidence: derived.confidence, locale, entities, matched, normalised };
 }
 

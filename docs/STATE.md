@@ -2,6 +2,47 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Side session · 2026-12-02 (ADR-084: assistant skills for end of support, CVEs, warranties, records; rack power)
+
+Closes the assistant gaps ADR-082 §7 left open (REQ-AI-007).
+
+### What changed
+
+- **Four deterministic skills** (assistant contract 0.5.0; GraphQL 1.54.0 `AssistantIntent.end_of_life`,
+  `vulnerabilities`, `warranty`). Each reads where its screen reads, in en and ar:
+  - `lifecycle.support` (LifecycleService): end of support of releases (`lifecycle_entries`) and hardware
+    (`asset_records.endOfLife`); a named CI answers with its own release (a host's OS) and date.
+  - `security.vulnerabilities`: counts by severity, the exploited ones, the worst first; one CVE with its software, hosts
+    and the business services its hosts reach; the CVEs affecting a named CI.
+  - `assets.warranty`: covered, expired and ending within the horizon named ("next 30 days", "خلال 90 يوما"); a named
+    CI's warranty. A name a host and its hypervisor share settles on the one with a warranty.
+  - `cmdb.lookup`: "show me X", "what is X" answer with the CI's record (type, code, layer, lifecycle, health, attributes,
+    relationships) without the model. Unmarked names ("What is AML Monitoring?") are found by `namesIn`.
+- **Rack and site power** is the sum of the PDUs located in them (facility tree via `located_in`); racks rank by it.
+- **Latency:**
+  - The NL→Cypher prompt is scope-free: the model no longer writes the tenant and validity filters or a LIMIT, which
+    `prepareCypher` adds. On the golden set, the 11 warm questions take 41.9 s together instead of 78.5 s.
+  - Every model call has `max_tokens`.
+  - Records, power, end of support, CVEs and warranties are never reworded by the model.
+- **Scale fixes:**
+  - `findByIds` and `relationshipsOfMany` read in batches of 10,000. 61,895 software instances broke the
+    Vulnerabilities service at scale 1.
+  - The assistant's CVE reads are Postgres aggregates: 2 s, down from 17–20 s.
+- **Reading:** a type word inside a code-like name ("app" in `ryd-app-01`) is part of the name.
+- **Tests:**
+  - T-142: assistant `estate-skills.test.ts`; api `estate-skills.test.ts`; `vulnerability-counts.integration.test.ts`
+    (same figures as the screen);
+  - T-113: the golden set, 12/12;
+  - T-143: the eval, 55/55 on the scale-1 tenant, with 14 new questions (6 in Arabic);
+  - T-148: e2e, five question types in one conversation, en and ar.
+
+### Follow-ups found, not done here
+
+- The Vulnerabilities screen's own summary (`SoftwareService.vulnerabilitySummaries`) still loads every instance and host
+  as a record: it works at scale 1 now, but takes about 17 s. `vulnerabilityCounts` gives the same figures in about 1 s.
+- A container's power over a window (`metrics.series` for a rack or site) still reads samples on the container.
+- The 1.5B CPU model ignores "leave out null fields" in the intent verdict; the verdict path gains only the token cap.
+
 ## Side session · 2026-12-02 (impact panel on the What-if engine, ADR-083; REQ-DEP-001, REQ-PERF-002)
 
 - **What changed** (commit d9241e3):
@@ -95,10 +136,11 @@ audited against the live estate; ADR-082 records every defect and fix.
 
 - The Dependencies screen's impact panel still assumes everything upstream fails (`GraphQueryService.impact`). Moving
   it to the What-if engine needs the 100k-node impact budget re-measured.
-- The assistant has no skill for end of life, vulnerabilities or warranties.
-- "Show me X" still goes to the model's Cypher.
-- A rack's or site's power is not the sum of its PDUs.
-- The model-backed paths (NL→Cypher, English prose) take seconds on the CPU profile.
+- ~~The assistant has no skill for end of life, vulnerabilities or warranties.~~ Done in ADR-084.
+- ~~"Show me X" still goes to the model's Cypher.~~ Done in ADR-084.
+- ~~A rack's or site's power is not the sum of its PDUs.~~ Done in ADR-084.
+- The model-backed paths (NL→Cypher, English prose) take seconds on the CPU profile. Shortened in ADR-084 (scope-free
+  Cypher, token caps, fewer paths reach the model); the remaining ones are bounded, not removed.
 
 ## Previous session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006, QA-006, SEC-014 Done)
 

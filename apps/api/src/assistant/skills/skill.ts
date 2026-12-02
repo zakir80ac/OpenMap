@@ -1,11 +1,11 @@
 // REQ-AI-007 (ADR-028) — what every skill receives and returns. A skill runs one plan step against a store and
 // hands back the structured result (query, parameters, rows, duration, typed summary) or a clarification when a
 // name in the question is ambiguous or unknown; it never words the answer and never throws for an empty estate.
-import { ASSISTANT, type Locale } from '@openmap/constants';
+import { ASSISTANT, TIME, type Locale } from '@openmap/constants';
 import type { Clarification, SkillResult, Summary } from '@openmap/assistant';
 import type { AssistantStore, CiType } from '@openmap/contracts';
 import type { CiRecord } from '../../ci/ci.types.js';
-import type { NameResolution } from '../entity.resolver.js';
+import type { EntityResolver, NameResolution } from '../entity.resolver.js';
 
 export interface SkillContext {
   tenantId: string;
@@ -88,4 +88,55 @@ export function replaceName(question: string, name: string, code: string): strin
 /** The one CI a name settles on, or null when the person has to choose. */
 export function settled(resolution: NameResolution): CiRecord | null {
   return resolution.exact.length === 1 ? (resolution.exact[0] ?? null) : null;
+}
+
+/** What resolving a question's names gives a skill: every name's CI, or the clarification for the first that needs one. */
+export type Named = { cis: CiRecord[]; clarification: null } | { cis: null; clarification: Clarification };
+
+/**
+ * ADR-084 — names resolved as every named skill resolves them: across every type, narrowed to `types` (the question's,
+ * or the skill's subjects) only when a name is ambiguous; a name that settles on nothing is asked back.
+ */
+export async function resolveNames(
+  resolver: Pick<EntityResolver, 'resolve'>,
+  context: SkillContext,
+  names: readonly string[],
+  types: readonly CiType[] = context.types,
+  /** Among several exact matches, the ones the skill has something on (an asset with a warranty); one of them settles. */
+  prefer: ((cis: CiRecord[]) => Promise<CiRecord[]>) | null = null,
+): Promise<Named> {
+  const resolutions = await Promise.all(
+    names.map(async (name) => {
+      const all = await resolver.resolve(context.tenantId, name);
+      if (all.exact.length <= 1) return all;
+      const narrowed = types.length === 0 ? all : await resolver.resolve(context.tenantId, name, types);
+      const candidates = narrowed.exact.length > 0 ? narrowed : all;
+      if (candidates.exact.length <= 1 || prefer === null) return candidates;
+      const preferred = await prefer(candidates.exact);
+      return preferred.length === 1 ? { ...candidates, exact: preferred } : candidates;
+    }),
+  );
+  const unsettled = resolutions.find((r) => settled(r) === null);
+  if (unsettled !== undefined) return { cis: null, clarification: nameClarification(unsettled, context.question) };
+  return { cis: resolutions.map((r) => settled(r)).filter((c): c is CiRecord => c !== null), clarification: null };
+}
+
+/** A failed step's outcome, with the error's message as the reason the evidence shows. */
+export function failure(
+  step: SkillResult['step'],
+  store: AssistantStore,
+  query: string,
+  params: Record<string, unknown>,
+  durationMs: number,
+  err: unknown,
+): SkillOutcome {
+  return {
+    results: [failed(step, store, query, params, durationMs, err instanceof Error ? err.message : String(err))],
+    clarification: null,
+  };
+}
+
+/** Whole days from now to an ISO day or instant: negative when it has passed. */
+export function daysUntil(iso: string, now: Date): number {
+  return Math.ceil((Date.parse(iso) - now.getTime()) / TIME.msPerDay);
 }

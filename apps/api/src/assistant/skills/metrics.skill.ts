@@ -7,7 +7,8 @@
 // one bound parameter; each batch returns partials that combine exactly (count, sum, min, max, top N).
 import { Inject, Injectable } from '@nestjs/common';
 import { ASSISTANT, BSM, TIME } from '@openmap/constants';
-import { MEASUREMENTS, type RankedCi, type SkillParams, type Summary } from '@openmap/assistant';
+import { MEASUREMENTS, POWER_CONTAINER_TYPES, type RankedCi, type SkillParams, type Summary } from '@openmap/assistant';
+import { POWER_METRICS, SITE_FACILITY_CI_TYPES, type CiType } from '@openmap/contracts';
 import { Prisma } from '@openmap/db';
 import { CI_REPOSITORY, type CiRepository } from '../../ci/ci.repository.js';
 import type { CiRecord } from '../../ci/ci.types.js';
@@ -110,6 +111,12 @@ export class MetricsSkill {
       const scoped = await this.scopeOf(step, context);
       if (scoped.scope === null) return { results: [], clarification: scoped.clarification };
       const { ids, filterTerms, notes } = scoped.scope;
+      // ADR-084: power is sampled on PDUs; a rack's or a site's is the sum over the PDUs inside it.
+      if (step.metric === POWER_METRICS.pdu) {
+        const named = scoped.scope.named;
+        if (named !== null && POWER_CONTAINER_TYPES.includes(named.type)) return await this.power(step, context, [named.id], named, named.type, elapsed);
+        if (named === null && POWER_CONTAINER_TYPES.includes(step.type)) return await this.power(step, context, ids, null, step.type, elapsed);
+      }
       const idClause = ids === null ? '' : ' AND ci_id IN ({ids:Array(UUID)})';
       const latest = 'SELECT ci_id, argMax(value, ts) AS v, max(ts) AS t FROM ' + db + '.metrics_latest WHERE tenant_id = {tenantId:UUID} AND metric = {metric:String}' + idClause + ' GROUP BY ci_id';
       const base: QueryParams = { tenantId: context.tenantId, metric: step.metric };
@@ -159,6 +166,80 @@ export class MetricsSkill {
     } catch (err) {
       return { results: [failed(step, 'clickhouse', 'metrics.latest', paramsOf([step.metric, step.type]), elapsed(), err instanceof Error ? err.message : String(err))], clarification: null };
     }
+  }
+
+  /**
+   * ADR-084 — power of containers (racks, rows, rooms, buildings, sites): the PDUs inside each are found by walking
+   * `located_in` down the facility tree (never through the hosts racks hold), their latest samples are read in
+   * batches and summed per container. A named container answers with its sum; a type ranks its containers.
+   */
+  private async power(
+    step: Params,
+    context: SkillContext,
+    containerIds: string[] | null,
+    named: CiRecord | null,
+    type: CiType,
+    elapsed: () => number,
+  ): Promise<SkillOutcome> {
+    const walkTypes: string[] = [...SITE_FACILITY_CI_TYPES, 'pdu'];
+    const roots = containerIds === null ? Prisma.sql`c.type::text = ${type}` : Prisma.sql`c.id = ANY(${containerIds}::uuid[])`;
+    const tree = Prisma.sql`
+      WITH RECURSIVE tree(container, ci, depth) AS (
+        SELECT c.id, c.id, 0 FROM cis c WHERE c."tenantId" = ${context.tenantId}::uuid AND c."validTo" IS NULL AND ${roots}
+        UNION ALL
+        SELECT tree.container, k.id, tree.depth + 1 FROM tree
+        JOIN relationships r ON r."toCiId" = tree.ci AND r."tenantId" = ${context.tenantId}::uuid AND r.type = 'located_in' AND r."validTo" IS NULL
+        JOIN cis k ON k.id = r."fromCiId" AND k."validTo" IS NULL AND k.type::text = ANY(${walkTypes}::text[])
+        WHERE tree.depth < ${walkTypes.length}
+      )
+      SELECT DISTINCT t.container::text AS container, t.ci::text AS pdu FROM tree t JOIN cis p ON p.id = t.ci AND p.type = 'pdu'`;
+    const pairs = await this.prisma.client.$queryRaw<Array<{ container: string; pdu: string }>>(tree);
+    const pduIds = [...new Set(pairs.map((p) => p.pdu))];
+    const sql =
+      'SELECT ci_id, argMax(value, ts) AS v, toUnixTimestamp64Milli(max(ts)) AS ts_ms FROM ' +
+      this.clickhouse.database +
+      '.metrics_latest WHERE tenant_id = {tenantId:UUID} AND metric = {metric:String} AND ci_id IN ({ids:Array(UUID)}) GROUP BY ci_id';
+    const base: QueryParams = { tenantId: context.tenantId, metric: step.metric };
+    const samples = pduIds.length === 0 ? [] : (await inBatches(pduIds, (binding) => this.clickhouse.query<{ ci_id: string; v: number; ts_ms: string | number }>('assistant_power', sql, { ...base, ...binding }))).flat();
+    const watts = new Map(samples.map((r) => [r.ci_id, r.v]));
+    const asOf = latestTs(samples.map((r) => r.ts_ms));
+    const sums = new Map<string, { value: number; sampled: number; pdus: number }>();
+    for (const { container, pdu } of pairs) {
+      const sum = sums.get(container) ?? { value: 0, sampled: 0, pdus: 0 };
+      sum.pdus += 1;
+      const v = watts.get(pdu);
+      if (v !== undefined) {
+        sum.value += v;
+        sum.sampled += 1;
+      }
+      sums.set(container, sum);
+    }
+    const unit = MEASUREMENTS[step.metric].unit;
+    const evidence = { ...base, containerType: type, containers: containerIds?.length ?? null, pdus: pduIds.length };
+    const query = tree.sql + '\n' + sql;
+    if (named !== null) {
+      const sum = sums.get(named.id) ?? { value: 0, sampled: 0, pdus: 0 };
+      const summary: Summary = { kind: 'power', metric: step.metric, type, ci: { ciId: named.id, name: named.displayName }, value: sum.sampled === 0 ? null : sum.value, sampled: sum.sampled, pdus: sum.pdus, ranked: [], aggregate: 'sum', asOf, unit };
+      return { results: [result(step, 'clickhouse', query, evidence, [{ ci: named.displayName, watts: sum.value, sampled: sum.sampled, pdus: sum.pdus }], elapsed(), summary, [named.id])], clarification: null };
+    }
+    const measured = [...sums.entries()].filter(([, s]) => s.sampled > 0);
+    const ascending = step.aggregate === 'min';
+    measured.sort((a, b) => (ascending ? a[1].value - b[1].value : b[1].value - a[1].value));
+    const top = measured.slice(0, step.topN);
+    const names = new Map((await this.cis.findByIds(context.tenantId, top.map(([id]) => id))).map((c) => [c.id, c.displayName]));
+    const ranked: RankedCi[] = top.map(([id, s]) => ({ ciId: id, name: names.get(id) ?? id, value: s.value }));
+    const total = measured.reduce((n, [, s]) => n + s.value, 0);
+    const value =
+      measured.length === 0
+        ? null
+        : step.aggregate === 'sum'
+          ? total
+          : step.aggregate === 'max' || step.aggregate === 'min'
+            ? (ranked[0]?.value ?? null)
+            : total / measured.length;
+    const aggregate = step.aggregate === 'sum' || step.aggregate === 'max' || step.aggregate === 'min' ? step.aggregate : 'avg';
+    const summary: Summary = { kind: 'power', metric: step.metric, type, ci: null, value, sampled: measured.reduce((n, [, s]) => n + s.sampled, 0), pdus: pduIds.length, ranked, aggregate, asOf, unit };
+    return { results: [result(step, 'clickhouse', query, evidence, ranked.map((r) => ({ ci: r.name, watts: r.value })), elapsed(), summary, ranked.map((r) => r.ciId))], clarification: null };
   }
 
   /** The measurement over a rolling window, averaged into buckets; the window ends `offsetHours` ago. */

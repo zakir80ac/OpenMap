@@ -118,3 +118,64 @@ test('Assistant: health is read from the live state and dependants walk upstream
   await expect(dependants).not.toContainText('(down)');
   await page.screenshot({ path: screenshotsDir + 'assistant-health-impact-' + locale + '.png', fullPage: true });
 });
+
+// T-148 REQ-AI-007 (ADR-084) — the questions the live audit found without a skill, answered on the real stack without
+// the model: end of support from the lifecycle catalogue, vulnerabilities as the Vulnerabilities screen counts them,
+// warranties from the asset register, a CI's record from the CMDB and a rack's power as the sum of its PDUs. Each is
+// asked in one conversation; the understood intent and the evidence name what was read.
+const ESTATE_QUESTIONS: ReadonlyArray<{ intent: string; evidence: string; question: Record<Locale, string> }> = [
+  {
+    intent: 'assistant.intent.end_of_life',
+    evidence: 'LifecycleService',
+    question: { en: 'Which releases reach end of support soon?', ar: 'ما الإصدارات التي تقترب من نهاية الدعم؟' },
+  },
+  {
+    intent: 'assistant.intent.vulnerabilities',
+    evidence: 'vulnerabilityCounts',
+    question: { en: 'Which critical vulnerabilities are open?', ar: 'ما الثغرات الحرجة؟' },
+  },
+  {
+    intent: 'assistant.intent.warranty',
+    evidence: 'asset_records',
+    question: { en: 'Which warranties expire in the next 90 days?', ar: 'ما الضمانات التي تنتهي خلال 90 يوما القادمة؟' },
+  },
+  {
+    intent: 'assistant.intent.lookup',
+    evidence: 'relationships',
+    question: { en: 'Show me host db-dmm-ora-cards-01', ar: 'اعرض المضيف db-dmm-ora-cards-01' },
+  },
+  {
+    intent: 'assistant.intent.measurement',
+    evidence: 'located_in',
+    question: {
+      en: 'What is the power of rack DMM-COLO-DH01-A-01?',
+      ar: 'ما استهلاك الطاقة في الرف DMM-COLO-DH01-A-01؟',
+    },
+  },
+];
+
+test('Assistant: end of support, vulnerabilities, warranties, a record and rack power (ADR-084)', async ({ page }, testInfo) => {
+  const locale = localeOf(testInfo.project.name);
+  test.setTimeout(ANSWER_TIMEOUT_MS * ESTATE_QUESTIONS.length);
+  await page.goto('/' + locale + '/assistant');
+  await signIn(page, locale);
+  const conversation = page.getByRole('list', { name: translate(locale, 'assistant.conversation'), exact: true });
+
+  for (const [index, q] of ESTATE_QUESTIONS.entries()) {
+    await askTyped(page, locale, q.question[locale]);
+    await expect(conversation.getByTestId('assistant-evidence')).toHaveCount(index + 1, { timeout: ANSWER_TIMEOUT_MS });
+    const turn = conversation.locator(':scope > li').nth(index);
+    await expect(turn.getByTestId('assistant-understood')).toContainText(translate(locale, q.intent));
+    await turn.getByTestId('assistant-evidence').locator('summary').click();
+    await expect(turn.getByTestId('assistant-evidence')).toContainText(q.evidence);
+    // A figure the store holds, and no step failed.
+    await expect(turn.getByRole('group', { name: translate(locale, 'assistant.figures') })).toBeVisible();
+    await expect(turn).not.toContainText(translate(locale, 'assistant.answer.failed'));
+  }
+  await page.screenshot({ path: screenshotsDir + 'assistant-estate-skills-' + locale + '.png', fullPage: true });
+
+  // The conversation is evidence on screen only; it is removed so the run leaves the tenant as it found it.
+  const list = page.getByRole('list', { name: translate(locale, 'assistant.conversationList'), exact: true });
+  await list.locator(':scope > li').first().getByRole('button', { name: translate(locale, 'assistant.deleteConversation') }).click();
+  await expect(page).not.toHaveURL(/[?&]c=/);
+});

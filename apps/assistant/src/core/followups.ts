@@ -41,6 +41,10 @@ function firstName(summaries: ReadonlyArray<Summary | null>): string | null {
     if (s.kind === 'availability' && s.lines.length === 1) return s.lines[0]?.name ?? null;
     if (s.kind === 'measurement' && s.ranked.length > 0) return s.ranked[0]?.name ?? null;
     if (s.kind === 'series' && s.ci !== null) return s.ci.name;
+    if (s.kind === 'record') return s.name;
+    if (s.kind === 'power' && s.ci !== null) return s.ci.name;
+    if ((s.kind === 'lifecycle' || s.kind === 'vulnerabilities') && s.ci !== null) return s.ci.name;
+    if (s.kind === 'warranty' && s.named && s.lines.length === 1) return s.lines[0]?.name ?? null;
   }
   return null;
 }
@@ -54,26 +58,42 @@ export function suggestFollowUps(
   const subject = typeLabel(t, subjectType);
   const name = firstName(summaries);
   const out: Suggestion[] = [];
+  const record = summaries.find((s) => s?.kind === 'record');
+  const aboutType = (): void => {
+    if (ATTRIBUTED_TYPES.has(subjectType))
+      out.push(
+        { key: 'assistant.followup.perSite', params: { subject } },
+        { key: 'assistant.followup.osSplit', params: { subject } },
+      );
+    if (measured(subjectType, CPU)) out.push({ key: 'assistant.followup.cpu', params: { subject } });
+    out.push({ key: 'assistant.followup.down', params: { subject } });
+  };
   switch (c.intent) {
+    case 'lookup':
+      // ADR-084: after a CI's record, what one usually asks next about that CI; a lookup without one, about its type.
+      if (record !== undefined && name !== null)
+        out.push(
+          { key: 'assistant.followup.impactOf', params: { ci: name } },
+          { key: 'assistant.followup.history', params: { ci: name } },
+          { key: 'assistant.followup.vulnerabilitiesOf', params: { ci: name } },
+          { key: 'assistant.followup.warrantyOf', params: { ci: name } },
+        );
+      else aboutType();
+      break;
     case 'count':
     case 'attribute_stats':
-    case 'lookup':
-      if (ATTRIBUTED_TYPES.has(subjectType))
-        out.push(
-          { key: 'assistant.followup.perSite', params: { subject } },
-          { key: 'assistant.followup.osSplit', params: { subject } },
-        );
-      if (measured(subjectType, CPU)) out.push({ key: 'assistant.followup.cpu', params: { subject } });
-      out.push({ key: 'assistant.followup.down', params: { subject } });
+      aboutType();
       break;
     case 'measurement': {
       // REQ-AI-008: a latest-sample answer leads to its series; a series leads to a longer window.
       const series = summaries.some((s) => s?.kind === 'series');
-      out.push(
-        series
-          ? { key: 'assistant.followup.seriesMonth', params: {} }
-          : { key: 'assistant.followup.series', params: {} },
-      );
+      // ADR-084: a container's power is a sum over its PDUs' latest samples; its series is not summed, so not offered.
+      if (!summaries.some((s) => s?.kind === 'power'))
+        out.push(
+          series
+            ? { key: 'assistant.followup.seriesMonth', params: {} }
+            : { key: 'assistant.followup.series', params: {} },
+        );
       if (measured(subjectType, CPU)) out.push({ key: 'assistant.followup.topCpu', params: { subject } });
       if (ATTRIBUTED_TYPES.has(subjectType))
         out.push(
@@ -138,6 +158,30 @@ export function suggestFollowUps(
           { key: 'assistant.followup.history', params: { ci: name } },
         );
       out.push({ key: 'assistant.followup.incidents', params: {} });
+      break;
+    case 'end_of_life':
+      if (name !== null) out.push({ key: 'assistant.followup.vulnerabilitiesOf', params: { ci: name } });
+      out.push(
+        { key: 'assistant.followup.eolEnding', params: {} },
+        { key: 'assistant.followup.criticalCves', params: {} },
+        { key: 'assistant.followup.warrantyExpiring', params: {} },
+      );
+      break;
+    case 'vulnerabilities':
+      if (name !== null) out.push({ key: 'assistant.followup.impactOf', params: { ci: name } });
+      out.push(
+        { key: 'assistant.followup.exploitedCves', params: {} },
+        { key: 'assistant.followup.criticalCves', params: {} },
+        { key: 'assistant.followup.eolEnded', params: {} },
+      );
+      break;
+    case 'warranty':
+      if (name !== null) out.push({ key: 'assistant.followup.eolOf', params: { ci: name } });
+      out.push(
+        { key: 'assistant.followup.warrantyExpired', params: {} },
+        { key: 'assistant.followup.warrantyExpiring', params: {} },
+        { key: 'assistant.followup.eolEnding', params: {} },
+      );
       break;
     case 'howto':
     case 'unknown':

@@ -275,6 +275,14 @@ export const GRAPH = {
  * Reconciliation precedence. Discovery observations outrank imported seeds; a user label outranks
  * everything. Equal confidence is broken by the newer observation.
  */
+/**
+ * ADR-084 — CI reads by id. Postgres refuses a statement with more than 32,767 bind variables, and Prisma binds every id
+ * of an `in` list (and again for each included relation), so a scale-1 read of every host is split into batches.
+ */
+export const CI_READS = {
+  idBatch: 10_000,
+} as const;
+
 export const RECONCILIATION = {
   discoveryDefaultConfidence: 0.9,
   importSeedConfidence: 0.6,
@@ -1683,6 +1691,17 @@ export const ASSISTANT = {
    */
   clickhouseIdBatch: 2_000,
   clickhouseBatchConcurrency: 4,
+  /**
+   * ADR-084 — tokens the model may write per call. Prompt evaluation is cached by the model server (the system prompts
+   * are fixed prefixes), so generation is the cost: about 15–25 tokens a second on the CPU profile. A verdict is one
+   * short JSON line, a query one statement, prose five short sentences; a reply cut at the cap fails its parser and the
+   * deterministic answer stands.
+   */
+  intentMaxTokens: 96,
+  cypherMaxTokens: 320,
+  proseMaxTokens: 220,
+  /** ADR-084 — attributes a CI record answer ("show me X") lists, in the attribute families' order. */
+  lookupAttributes: 8,
 } as const;
 
 /**
@@ -2613,8 +2632,9 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * 1.52.0 (REQ-BSM-003, REQ-AI-004, REQ-AI-007, ADR-082): `ImpactAccuracy.withoutServiceImpact`,
    * `AssistantIntent.scenario` and `health`, the optional `askAssistant(simulationId)`, `ImpactSimulation.pathCis`,
    * enum `RecommendationKind` and `Recommendation.kind`/`subject`.
+   * 1.54.0 (REQ-AI-007, ADR-084): `AssistantIntent.end_of_life`, `vulnerabilities` and `warranty`.
    */
-  graphql: '1.53.0',
+  graphql: '1.54.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.

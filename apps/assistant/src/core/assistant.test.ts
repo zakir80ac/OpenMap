@@ -20,8 +20,10 @@ describe('grounding', () => {
     expect(prompt).not.toMatch(/WHERE n\./);
     for (const e of workedExamples()) {
       expect(prompt).toContain(e.cypher);
-      expect(() => validateCypher(e.cypher)).not.toThrow();
-      expect(scopeToTenant(e.cypher)).toBe(e.cypher);
+      // ADR-084: the examples leave tenant scoping and the limit to prepareCypher, and pass the validator once prepared.
+      expect(e.cypher).not.toMatch(/tenantId|LIMIT/);
+      expect(() => validateCypher(prepareCypher(e.cypher))).not.toThrow();
+      expect(scopeToTenant(e.cypher)).toMatch(/\.tenantId = \$tenantId/);
     }
   });
 });

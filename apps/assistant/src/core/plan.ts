@@ -2,25 +2,83 @@
 // parameters, or a clarifying question when the plan would otherwise have to guess (an impact question with no
 // CI named, an intent nothing in the catalogue explains). Every rule here is deterministic and unit-tested; the
 // skills themselves run in the API against the stores.
-import { ASSISTANT, TIME } from '@openmap/constants';
-import { ANOMALY_RULES, type AnomalyRule, type CiType } from '@openmap/contracts';
+import { ASSETS, ASSISTANT, TIME } from '@openmap/constants';
+import {
+  ANOMALY_RULES,
+  POWER_METRICS,
+  type AnomalyRule,
+  type CiType,
+  type LifecycleKind,
+} from '@openmap/contracts';
 import type { Classification } from './intent.js';
 import {
   HOWTO_TOPICS,
+  VULNERABILITY_SEVERITIES,
   type Clarification,
   type HowtoTopic,
   type ImpactDirection,
   type Plan,
   type PlanStep,
+  type VulnerabilitySeverity,
+  type WarrantyState,
 } from './types.js';
 import {
   ATTRIBUTE_FAMILIES,
+  EXPLOITED_TERMS,
   INTENT_TERMS,
   MEASUREMENTS,
+  SEVERITY_TERMS,
+  SUPPORT_STATE_TERMS,
+  WARRANTY_STATE_TERMS,
   containsTerm,
+  horizonDaysOf,
   matchTerms,
   type Terms,
 } from './vocabulary.js';
+
+/**
+ * ADR-084 — the release kinds of the lifecycle catalogue a CI type runs: an operating system is its own release, a
+ * host runs one, a hypervisor or a network device runs its platform's.
+ */
+const RELEASE_KINDS: Partial<Record<CiType, LifecycleKind[]>> = {
+  operating_system: ['os'],
+  host: ['os'],
+  vm: ['os'],
+  hypervisor: ['hypervisor'],
+  vm_cluster: ['hypervisor'],
+  network_device: ['network_os'],
+  load_balancer: ['network_os'],
+  database: ['database'],
+};
+
+/** ADR-084 — hardware the asset register records end of support for (LifecycleService's hardware view). */
+export const LIFECYCLE_HARDWARE_TYPES: readonly CiType[] = [
+  'host',
+  'chassis',
+  'blade',
+  'network_device',
+  'load_balancer',
+  'storage_array',
+  'fc_switch',
+  'pdu',
+  'ups',
+  'cooling_unit',
+];
+
+/** ADR-084 — what holds PDUs: a rack's power is its PDUs' sum, a site's the sum of every PDU in its facility tree. */
+export const POWER_CONTAINER_TYPES: readonly CiType[] = ['rack', 'row', 'room', 'building', 'site'];
+
+/** One state of two named by its words, or null when the question names neither or both. */
+function stateOf<S extends string>(text: string, terms: Record<S, Terms>, order: readonly [S, S]): S | null {
+  const [first, second] = order;
+  const a = matchTerms(text, terms[first]) !== null;
+  const b = matchTerms(text, terms[second]) !== null;
+  return a === b ? null : a ? first : second;
+}
+
+function severityOf(text: string): VulnerabilitySeverity | null {
+  return VULNERABILITY_SEVERITIES.find((s) => matchTerms(text, SEVERITY_TERMS[s]) !== null) ?? null;
+}
 
 /** Which screen a how-to question is about, by the words it uses. */
 export const HOWTO_TERMS: Record<HowtoTopic, Terms> = {
@@ -290,7 +348,10 @@ export function plan(c: Classification, question: string): Plan {
       return steps({ skill: 'history', names: e.names, period: e.period });
     case 'measurement': {
       if (e.measurement === null) return graph(question);
-      const type: CiType = subject ?? MEASUREMENTS[e.measurement].subjects[0];
+      // ADR-084: "power of site X" is measured on the PDUs inside it; the container stays the subject so the skill sums.
+      const container =
+        e.measurement === POWER_METRICS.pdu ? e.types.find((t) => POWER_CONTAINER_TYPES.includes(t)) : undefined;
+      const type: CiType = container ?? subject ?? MEASUREMENTS[e.measurement].subjects[0];
       // REQ-AI-008: a window ("over the last 7 days") or a calendar period ("last month", read as a rolling window
       // of the same length) asks for the series; otherwise the latest sample answers.
       const window = windowOf(e);
@@ -363,7 +424,42 @@ export function plan(c: Classification, question: string): Plan {
       });
     }
     case 'lookup':
+      // ADR-084: "show me X", "what is X": the CI's record, read without the model. A question naming a second type
+      // ("hosts in rack X") lists other CIs and stays with the graph query.
+      if (e.names.length > 0 && e.types.length <= 1)
+        return steps({ skill: 'cmdb.lookup', names: e.names, type: subject });
       return graph(question);
+    case 'end_of_life': {
+      const kinds = [...new Set(e.types.flatMap((t) => RELEASE_KINDS[t] ?? []))];
+      const types = e.types.filter((t) => LIFECYCLE_HARDWARE_TYPES.includes(t));
+      return steps({
+        skill: 'lifecycle.support',
+        names: e.names,
+        kinds,
+        // Hardware is asked about by its type, or by naming no type at all; "operating systems" is releases only.
+        hardware: types.length > 0 || e.types.length === 0,
+        types,
+        state: stateOf<'ending' | 'ended'>(c.normalised, SUPPORT_STATE_TERMS, ['ending', 'ended']),
+        topN,
+      });
+    }
+    case 'vulnerabilities':
+      return steps({
+        skill: 'security.vulnerabilities',
+        names: e.names,
+        severity: severityOf(c.normalised),
+        exploited: matchTerms(c.normalised, EXPLOITED_TERMS) !== null,
+        topN,
+      });
+    case 'warranty':
+      return steps({
+        skill: 'assets.warranty',
+        names: e.names,
+        type: subject,
+        state: stateOf<WarrantyState>(c.normalised, WARRANTY_STATE_TERMS, ['expired', 'expiring']),
+        days: horizonDaysOf(c.normalised) ?? ASSETS.defaultWarrantyHorizonDays,
+        topN,
+      });
     case 'unknown':
       return clarify(unknownClarification());
   }

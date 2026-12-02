@@ -1,10 +1,10 @@
 {
- "capturedAt": "2026-12-02T16:43:13.096Z",
+ "capturedAt": "2026-12-02T18:24:34.790Z",
  "tenantId": "570b1953-2893-4976-955e-7e6bb7e9e2cc",
- "model": "Qwen/Qwen2.5-7B-Instruct",
+ "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
  "prose": true,
- "passed": 41,
- "total": 41,
+ "passed": 55,
+ "total": 55,
  "outcomes": [
   {
    "id": "count-hosts",
@@ -12,7 +12,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 1,
-   "text": "There are 40,000 hosts.",
+   "text": "There are 40,000 hosts in the IT estate.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:1"
@@ -124,7 +124,7 @@
    "intent": "measurement",
    "skill": "metrics.latest",
    "figures": 10,
-   "text": "The hosts with the highest CPU utilisation are srv-ryd-sql-5373, srv-ryd-file-3482, srv-ryd-hadoop-2654, srv-ryd-gpu-6598, srv-ryd-file-18189, srv-jed-hadoop-1120, srv-jed-oracle-0635, srv-jed-file-6207, srv-jed-file-5145, and srv-jed-backup-5218, with an average CPU utilisation of 94%.",
+   "text": "The hosts with the highest CPU utilisation are srv-ryd-sql-5373, srv-ryd-hadoop-2654, srv-ryd-file-3482, srv-ryd-gpu-6598, srv-ryd-file-18189, srv-jed-hadoop-1120, srv-jed-oracle-0635, srv-jed-file-5145, srv-jed-file-6207, and srv-jed-backup-5218, with a CPU utilisation of 94%.",
    "grounded": true,
    "evidence": [
     "metrics.latest:clickhouse:10"
@@ -138,7 +138,7 @@
    "intent": "measurement",
    "skill": "metrics.latest",
    "figures": 10,
-   "text": "power draw across 3,710 PDUs, highest first (as of Oct 1, 2026): RYD-DH01-H-10 PDU-B 4,200 W; JED-DH01-D-11 PDU-B 4,200 W; JED-DH03-A-13 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-B 4,200 W; DMM-COLO-DH01-G-18 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-A 4,200 W; RYD-DH01-F-02 PDU-A 4,190 W; RYD-DH03-H-12 PDU-A 4,190 W; RYD-DH06-C-18 PDU-A 4,190 W; RYD-DH06-F-07 PDU-B 4,190 W.",
+   "text": "power draw across 3,710 PDUs, highest first (as of Oct 1, 2026): RYD-DH01-H-10 PDU-B 4,200 W; JED-DH01-D-11 PDU-B 4,200 W; JED-DH03-A-13 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-B 4,200 W; DMM-COLO-DH01-G-18 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-A 4,200 W; RYD-DH03-H-12 PDU-A 4,190 W; RYD-DH06-C-18 PDU-A 4,190 W; RYD-DH01-F-02 PDU-A 4,190 W; RYD-DH06-F-07 PDU-B 4,190 W.",
    "grounded": false,
    "evidence": [
     "metrics.latest:clickhouse:10"
@@ -180,7 +180,7 @@
    "intent": "anomalies",
    "skill": "anomalies",
    "figures": 1,
-   "text": "19 anomalies are open: the unidentified device video_conference-b7fd in Riyadh Primary Data Centre; the unidentified device bms-0e68 in Riyadh Primary Data Centre; the unidentified device printer-88e2 in Riyadh Primary Data Centre; the unidentified device wifi_ap-060b in Riyadh Primary Data Centre; the unidentified device badge_printer-a87e in Riyadh Primary Data Centre; the unidentified device iot_sensor-ae5f in Riyadh Primary Data Centre; the unidentified device signage-a3d6 in Riyadh Primary Data Centre; the unidentified device camera-ed15 in Riyadh Primary Data Centre; the unidentified device badge_printer-b2cc in Riyadh Primary Data Centre; the unidentified device bms-3d25 in Riyadh Primary Data Centre; and 9 more.",
+   "text": "19 anomalies are open: the unidentified device wifi_ap-060b in Riyadh Primary Data Centre; the unidentified device video_conference-b7fd in Riyadh Primary Data Centre; the unidentified device bms-0e68 in Riyadh Primary Data Centre; the unidentified device printer-88e2 in Riyadh Primary Data Centre; the unidentified device badge_printer-a87e in Riyadh Primary Data Centre; the unidentified device badge_printer-b2cc in Riyadh Primary Data Centre; the unidentified device iot_sensor-ae5f in Riyadh Primary Data Centre; the unidentified device signage-a3d6 in Riyadh Primary Data Centre; the unidentified device camera-ed15 in Riyadh Primary Data Centre; the unidentified device bms-3d25 in Riyadh Primary Data Centre; and 9 more.",
    "grounded": true,
    "evidence": [
     "anomalies:postgres:19"
@@ -386,7 +386,7 @@
    "intent": "anomalies",
    "skill": "anomalies",
    "figures": 1,
-   "text": "توجد 19 حالات شاذة مفتوحة: الجهاز المجهول video_conference-b7fd في Riyadh Primary Data Centre؛ الجهاز المجهول bms-0e68 في Riyadh Primary Data Centre؛ الجهاز المجهول printer-88e2 في Riyadh Primary Data Centre؛ الجهاز المجهول wifi_ap-060b في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-a87e في Riyadh Primary Data Centre؛ الجهاز المجهول iot_sensor-ae5f في Riyadh Primary Data Centre؛ الجهاز المجهول signage-a3d6 في Riyadh Primary Data Centre؛ الجهاز المجهول camera-ed15 في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-b2cc في Riyadh Primary Data Centre؛ الجهاز المجهول bms-3d25 في Riyadh Primary Data Centre؛ و9 أخرى.",
+   "text": "توجد 19 حالات شاذة مفتوحة: الجهاز المجهول wifi_ap-060b في Riyadh Primary Data Centre؛ الجهاز المجهول video_conference-b7fd في Riyadh Primary Data Centre؛ الجهاز المجهول bms-0e68 في Riyadh Primary Data Centre؛ الجهاز المجهول printer-88e2 في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-a87e في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-b2cc في Riyadh Primary Data Centre؛ الجهاز المجهول iot_sensor-ae5f في Riyadh Primary Data Centre؛ الجهاز المجهول signage-a3d6 في Riyadh Primary Data Centre؛ الجهاز المجهول camera-ed15 في Riyadh Primary Data Centre؛ الجهاز المجهول bms-3d25 في Riyadh Primary Data Centre؛ و9 أخرى.",
    "grounded": true,
    "evidence": [
     "anomalies:postgres:19"
@@ -460,6 +460,202 @@
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:5"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "eol-ending",
+   "question": "Which releases reach end of support soon?",
+   "intent": "end_of_life",
+   "skill": "lifecycle.support",
+   "figures": 3,
+   "text": "Of 47,749 items with a release recorded, 371 are past end of support and 17 reach it within 180 days; 42,787 are supported and 4,574 have no date in the lifecycle catalogue. Reaching it soon: F5 BIG-IP 17.1 (10, ends Mar 31, 2027); Palo Alto PAN-OS 11.1 (7, ends May 3, 2027). None of the 48,842 hardware assets carries an end-of-support date in the asset register.",
+   "grounded": true,
+   "evidence": [
+    "lifecycle.support:postgres:3"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "eol-os-ended",
+   "question": "Which operating systems are past end of support?",
+   "intent": "end_of_life",
+   "skill": "lifecycle.support",
+   "figures": 3,
+   "text": "Of 38,488 items with a release recorded, 0 are past end of support and 0 reach it within 180 days; 38,143 are supported and 345 have no date in the lifecycle catalogue. No release in use is past end of support.",
+   "grounded": true,
+   "evidence": [
+    "lifecycle.support:postgres:0"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "ar-eol-ending",
+   "question": "ما الإصدارات التي تقترب من نهاية الدعم؟",
+   "intent": "end_of_life",
+   "skill": "lifecycle.support",
+   "figures": 3,
+   "text": "من أصل 47,749 عنصرًا لها إصدار مسجل، تجاوز 371 نهاية الدعم ويبلغها 17 خلال 180 يومًا؛ و42,787 مدعومة و4,574 بلا تاريخ في دليل دورة الحياة. تقترب منها: F5 BIG-IP 17.1 (10، ينتهي في 31‏/03‏/2027)؛ Palo Alto PAN-OS 11.1 (7، ينتهي في 03‏/05‏/2027). لا يحمل أي من أصول العتاد البالغ عددها 48,842 تاريخًا لنهاية الدعم في سجل الأصول.",
+   "grounded": true,
+   "evidence": [
+    "lifecycle.support:postgres:3"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "eol-of-host",
+   "question": "When does support end for host ahv-dmm-c10-01?",
+   "intent": "end_of_life",
+   "skill": "lifecycle.support",
+   "figures": 0,
+   "text": "ahv-dmm-c10-01 runs Nutanix AHV; the lifecycle catalogue has no end-of-support date for it.",
+   "grounded": true,
+   "evidence": [
+    "lifecycle.support:postgres:1"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "cves-critical",
+   "question": "Which critical vulnerabilities are open?",
+   "intent": "vulnerabilities",
+   "skill": "security.vulnerabilities",
+   "figures": 2,
+   "text": "32 vulnerabilities are critical; 5 of them are known to be exploited. Worst first: CVE-2026-1729 (critical, CVSS 10, hosts: 0); CVE-2026-2434 (critical, CVSS 9.9, hosts: 11,957); CVE-2026-2086 (critical, CVSS 9.9, hosts: 580); CVE-2026-1809 (critical, CVSS 9.9, hosts: 345); CVE-2025-1561 (critical, CVSS 9.9, hosts: 0); CVE-2026-2341 (critical, CVSS 9.8, hosts: 7,704); CVE-2026-1980 (critical, CVSS 9.8, hosts: 441); CVE-2026-2904 (critical, CVSS 9.8, hosts: 270); CVE-2026-2632 (critical, CVSS 9.8, exploited, hosts: 2); CVE-2026-2540 (critical, CVSS 9.8, hosts: 0).",
+   "grounded": true,
+   "evidence": [
+    "security.vulnerabilities:postgres:10"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "ar-cves-exploited",
+   "question": "ما الثغرات المعروفة الاستغلال؟",
+   "intent": "vulnerabilities",
+   "skill": "security.vulnerabilities",
+   "figures": 2,
+   "text": "هناك 39 ثغرة معروفة الاستغلال. الأخطر أولًا: CVE-2026-2632 (حرجة، CVSS 9.8، مستغلة، المضيفون: 2)؛ CVE-2026-2561 (حرجة، CVSS 9.6، مستغلة، المضيفون: 0)؛ CVE-2026-2163 (حرجة، CVSS 9.4، مستغلة، المضيفون: 1,512)؛ CVE-2026-2389 (حرجة، CVSS 9.2، مستغلة، المضيفون: 808)؛ CVE-2026-1963 (حرجة، CVSS 9.1، مستغلة، المضيفون: 6,192)؛ CVE-2026-1688 (عالية، CVSS 8.9، مستغلة، المضيفون: 0)؛ CVE-2026-2814 (عالية، CVSS 8.5، مستغلة، المضيفون: 12,374)؛ CVE-2026-2094 (عالية، CVSS 8.5، مستغلة، المضيفون: 4)؛ CVE-2025-2258 (عالية، CVSS 8.3، مستغلة، المضيفون: 367)؛ CVE-2026-2646 (عالية، CVSS 8.1، مستغلة، المضيفون: 86).",
+   "grounded": true,
+   "evidence": [
+    "security.vulnerabilities:postgres:10"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "cve-detail",
+   "question": "What do we know about vulnerability CVE-2025-1496?",
+   "intent": "vulnerabilities",
+   "skill": "security.vulnerabilities",
+   "figures": 3,
+   "text": "CVE-2025-1496 is high (CVSS 7.3): Kafka deserialization. It affects Apache Software Foundation Kafka 3.8.0; OpenJS Foundation Node.js 22.9.0; hosts running it: 86. A patch is available. It reaches at least 33 business services (the walk covered part of its hosts): General Ledger (SME) (Degraded); Personal Finance (Islamic) (Degraded); Remittances (Private) (Degraded); Sanctions Screening (SME) (Degraded); SARIE Instant Payments (Retail) (Degraded); API Gateway (Retail) (Degraded); ATM Network (Degraded); ATM Network (Corporate) (Degraded); Branch Teller (Retail) (Degraded); Cheque Clearing (SME) (Degraded); and 23 more.",
+   "grounded": true,
+   "evidence": [
+    "security.vulnerabilities:postgres:33"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "warranty-expiring",
+   "question": "Which warranties expire in the next 30 days?",
+   "intent": "warranty",
+   "skill": "assets.warranty",
+   "figures": 3,
+   "text": "45,040 assets have a warranty recorded: 20,065 have expired and 548 end within 30 days. Ending first: srv-ryd-build-2395 (Dec 2, 2026); srv-dmm-build-1108 (Dec 2, 2026); srv-dmm-sas-0460 (Dec 2, 2026); srv-jed-hsm-2346 (Dec 2, 2026); srv-jed-sas-3588 (Dec 2, 2026); srv-ryd-file-7451 (Dec 2, 2026); srv-jed-hsm-0497 (Dec 2, 2026); srv-ryd-gpu-13063 (Dec 2, 2026); srv-ryd-oracle-5492 (Dec 2, 2026); esx-hq-c16-02 (Dec 2, 2026). 119,638 assets have no warranty recorded.",
+   "grounded": true,
+   "evidence": [
+    "assets.warranty:postgres:10"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "ar-warranty-expired",
+   "question": "ما الضمانات المنتهية؟",
+   "intent": "warranty",
+   "skill": "assets.warranty",
+   "figures": 3,
+   "text": "لدى 45,040 أصلًا ضمان مسجل: انتهى 20,065 منها وينتهي 1,628 خلال 90 يومًا. الأحدث انتهاءً: ryd-dh02-b-18-mgmt-01 (01‏/12‏/2026)؛ ryd-dh02-b-20-tor-b (01‏/12‏/2026)؛ jed-dh02-h-19-tor-b (01‏/12‏/2026)؛ hq-sr-b1-d-19-tor-a (01‏/12‏/2026)؛ ryd-dh04-a-17-mgmt-01 (01‏/12‏/2026)؛ srv-ryd-build-8426 (01‏/12‏/2026)؛ srv-jed-batch-10041 (01‏/12‏/2026)؛ srv-hq-hsm-1857 (01‏/12‏/2026)؛ srv-dmm-file-3155 (01‏/12‏/2026)؛ srv-ryd-build-5521 (01‏/12‏/2026). لا يوجد ضمان مسجل لـ 119,638 أصلًا.",
+   "grounded": true,
+   "evidence": [
+    "assets.warranty:postgres:10"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "warranty-of-host",
+   "question": "When does the warranty of host ahv-dmm-c10-01 end?",
+   "intent": "warranty",
+   "skill": "assets.warranty",
+   "figures": 1,
+   "text": "The warranty of ahv-dmm-c10-01 from Lenovo, Basic NBD ends on Jul 6, 2028 (in 582 days).",
+   "grounded": true,
+   "evidence": [
+    "assets.warranty:postgres:1"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "show-host",
+   "question": "Show me host ahv-dmm-c10-01",
+   "intent": "lookup",
+   "skill": "cmdb.lookup",
+   "figures": 1,
+   "text": "ahv-dmm-c10-01 (SRV-AHV-DMM-C10-01) is one of the hosts, in the Hardware layer; its lifecycle stage is discovered and its health unknown. memory (GB): 1024; CPU cores: 80; operating system: Nutanix AHV; OS version: 10.0; manufacturer: Lenovo; model: ThinkSystem SR650 V3; platform: nutanix_ahv; site: DMM-COLO. It holds 19 relationships and was last observed on Oct 1, 2026.",
+   "grounded": true,
+   "evidence": [
+    "cmdb.lookup:postgres:1"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "ar-what-is-service",
+   "question": "ما هي AML Monitoring؟",
+   "intent": "lookup",
+   "skill": "cmdb.lookup",
+   "figures": 1,
+   "text": "AML Monitoring (BS-AML-MONITORING) من خدمات الأعمال، في طبقة التطبيقات؛ مرحلة دورة حياته مكتشَف وحالته غير معروف. الفئة: 1؛ الحرجية: mission_critical؛ المستخدمون: 919195؛ الإيراد في الساعة: 1555779. لديه 3 علاقة، وآخر رصد له في 01‏/10‏/2026.",
+   "grounded": true,
+   "evidence": [
+    "cmdb.lookup:postgres:1"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "power-of-rack",
+   "question": "What is the power of rack DMM-COLO-DH01-A-01?",
+   "intent": "measurement",
+   "skill": "metrics.latest",
+   "figures": 2,
+   "text": "DMM-COLO-DH01-A-01 draws 3,410 W in total: the sum of the latest samples of 2 of its 2 PDUs, as of Oct 1, 2026.",
+   "grounded": true,
+   "evidence": [
+    "metrics.latest:clickhouse:1"
+   ],
+   "ok": true,
+   "why": []
+  },
+  {
+   "id": "ar-racks-most-power",
+   "question": "أي الرفوف تستهلك أكثر طاقة؟",
+   "intent": "measurement",
+   "skill": "metrics.latest",
+   "figures": 2,
+   "text": "بجمع وحدات توزيع الطاقة فيها، فإن الرفوف الأعلى استهلاكًا للطاقة هي: HQ-SR-B1-G-07 8,400 W؛ DMM-COLO-DH01-G-19 8,320 W؛ RYD-DH04-E-04 8,300 W؛ RYD-DH05-D-14 8,260 W؛ HQ-SR-B1-A-19 8,190 W؛ RYD-DH05-G-04 8,170 W؛ HQ-SR-B1-H-06 8,170 W؛ RYD-DH05-E-05 8,160 W؛ RYD-DH04-C-12 8,140 W؛ DMM-COLO-DH01-E-19 8,140 W (حتى 01‏/10‏/2026).",
+   "grounded": true,
+   "evidence": [
+    "metrics.latest:clickhouse:10"
    ],
    "ok": true,
    "why": []

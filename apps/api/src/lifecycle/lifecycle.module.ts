@@ -9,5 +9,7 @@ import { LifecycleService } from './lifecycle.service.js';
 @Module({
   imports: [CiModule, IntegrationsModule, AuditModule],
   providers: [LifecycleService, LifecycleResolver, LifecycleReleaseFieldsResolver],
+  // ADR-084: the assistant's end-of-support skill reads the releases and hardware dates the screen reads.
+  exports: [LifecycleService],
 })
 export class LifecycleModule {}

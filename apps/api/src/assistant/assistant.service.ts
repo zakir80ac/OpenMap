@@ -17,6 +17,7 @@ import {
   extractProse,
   proseRequirements,
   intentMessages,
+  isFollowUp,
   isSmallTalk,
   parseVerdict,
   plan,
@@ -53,6 +54,10 @@ import { MetricsSkill } from './skills/metrics.skill.js';
 import { AnomaliesSkill } from './skills/anomalies.skill.js';
 import { ScenarioSkill } from './skills/scenario.skill.js';
 import { HealthSkill } from './skills/health.skill.js';
+import { LifecycleSkill } from './skills/lifecycle.skill.js';
+import { LookupSkill } from './skills/lookup.skill.js';
+import { VulnerabilitiesSkill } from './skills/vulnerabilities.skill.js';
+import { WarrantySkill } from './skills/warranty.skill.js';
 import { ServicesSkill } from './skills/services.skill.js';
 import type { SkillContext, SkillOutcome } from './skills/skill.js';
 
@@ -68,7 +73,14 @@ const NAMED_INTENTS: ReadonlySet<AssistantIntent> = new Set([
   'incidents',
   'measurement',
   'health',
+  // ADR-084: "when does support for Core Banking end", "warranty of Head Office Tower".
+  'end_of_life',
+  'vulnerabilities',
+  'warranty',
 ]);
+
+/** ADR-084: readings that become a CI's record when the question turns out to name one ("what is Mobile Banking?"). */
+const LOOKUP_INTENTS: ReadonlySet<AssistantIntent> = new Set(['lookup', 'unknown']);
 
 /** Where a turn is recorded: the conversation it continues (null opens a new one) and the locale it was asked in. */
 interface Thread {
@@ -109,6 +121,10 @@ export class AssistantService {
     private readonly scenarios: ScenarioSkill,
     private readonly healthSkill: HealthSkill,
     private readonly entities: EntityResolver,
+    private readonly lookup: LookupSkill,
+    private readonly lifecycle: LifecycleSkill,
+    private readonly vulnerabilities: VulnerabilitiesSkill,
+    private readonly warranties: WarrantySkill,
   ) {
     this.llm = createLlmClient(env);
   }
@@ -149,6 +165,19 @@ export class AssistantService {
           ...c,
           entities: { ...c.entities, names },
           confidence: Math.min(1, c.confidence + ASSISTANT.intentConfidence.name),
+          matched: [...c.matched, ...names.map((n) => 'name:' + n)],
+        };
+    }
+    // ADR-084: "what is Mobile Banking?" names a CI the classifier could not mark; it is that CI's record, read without
+    // the model. A follow-up ("and last month?") is not, and keeps its reading against the previous turn.
+    if (c.entities.names.length === 0 && LOOKUP_INTENTS.has(c.intent) && !(conversationId !== null && isFollowUp(c))) {
+      const names = await this.entities.namesIn(tenantId, question);
+      if (names.length > 0)
+        c = {
+          ...c,
+          intent: 'lookup',
+          entities: { ...c.entities, names },
+          confidence: Math.max(c.confidence, ASSISTANT.minIntentConfidence),
           matched: [...c.matched, ...names.map((n) => 'name:' + n)],
         };
     }
@@ -271,7 +300,7 @@ export class AssistantService {
   private async consultModel(c: Classification, question: string): Promise<Classification> {
     try {
       const reply = await withTimeout(
-        this.llm.complete(intentMessages(question)),
+        this.llm.complete(intentMessages(question), { maxTokens: ASSISTANT.intentMaxTokens }),
         this.env.LLM_TIMEOUT_MS,
         'intent classification',
       );
@@ -302,6 +331,14 @@ export class AssistantService {
           return this.scenarios.run(step, context);
         case 'health':
           return this.healthSkill.run(step, context);
+        case 'cmdb.lookup':
+          return this.lookup.run(step, context, this.llm);
+        case 'lifecycle.support':
+          return this.lifecycle.run(step, context);
+        case 'security.vulnerabilities':
+          return this.vulnerabilities.run(step, context);
+        case 'assets.warranty':
+          return this.warranties.run(step, context);
         case 'impact':
           return this.graph.impact(step, context);
         case 'history':
@@ -328,7 +365,8 @@ export class AssistantService {
       }
     };
     const timeout =
-      step.skill === 'graph.query'
+      // A lookup falls back to the graph query when the question lists other CIs ("hosts in rack X").
+      step.skill === 'graph.query' || step.skill === 'cmdb.lookup'
         ? this.env.LLM_TIMEOUT_MS + ASSISTANT.skillTimeoutMs
         : ASSISTANT.skillTimeoutMs;
     return withSpan(TRACER_NAME, 'assistant.' + step.skill, { 'openmap.assistant.skill': step.skill }, () =>
@@ -363,7 +401,9 @@ export class AssistantService {
   ): Promise<string | null> {
     try {
       const reply = await withTimeout(
-        this.llm.complete(proseMessages({ question, locale, deterministicText, figures, summaries })),
+        this.llm.complete(proseMessages({ question, locale, deterministicText, figures, summaries }), {
+          maxTokens: ASSISTANT.proseMaxTokens,
+        }),
         this.env.LLM_TIMEOUT_MS,
         'prose',
       );

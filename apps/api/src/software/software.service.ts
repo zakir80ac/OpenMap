@@ -9,6 +9,8 @@ import type { RelationshipType } from '@openmap/contracts';
 import { CI_REPOSITORY, type CiRepository } from '../ci/ci.repository.js';
 import type { CiRecord } from '../ci/ci.types.js';
 import { toMoney } from '../common/money.js';
+import { PrismaService } from '../db/prisma.service.js';
+import { Prisma } from '@openmap/db';
 import { booleanAttribute, isoAttribute, numberAttribute, stringAttribute } from '../common/validation.js';
 import { GraphQueryService } from '../graph/graph.service.js';
 import type { AffectedServiceView } from '../graph/graph.types.js';
@@ -97,6 +99,7 @@ export class SoftwareService {
   constructor(
     @Inject(CI_REPOSITORY) private readonly cis: CiRepository,
     private readonly graph: GraphQueryService,
+    private readonly prisma: PrismaService,
   ) {}
 
   /** Instances and hosts per software product, from member_of and installed_on. */
@@ -263,22 +266,62 @@ export class SoftwareService {
       );
   }
 
-  async vulnerability(tenantId: string, cveId: string): Promise<VulnerabilityDetailView | null> {
-    const { summaries, softwareOf, hostsOf } = await this.summaries(tenantId);
-    const summary = summaries.find((v) => v.cveId === cveId);
-    if (!summary) return null;
-    const hostIds = [...(hostsOf.get(summary.ci.id) ?? [])];
-    const hosts = await this.cis.findByIds(tenantId, hostIds);
+  /**
+   * REQ-AI-007 (ADR-084) — the same summaries as the Vulnerabilities screen, counted in Postgres rather than by loading
+   * every software instance and host as a record (17 s at scale 1, against well under one). With `ciId`, only the CVEs
+   * affecting that CI: it is the affected software, or a host or VM running it. `internetFacing` is not computed here
+   * (the assistant does not report it) and reads false.
+   */
+  async vulnerabilityCounts(tenantId: string, ciId: string | null = null): Promise<VulnerabilitySummaryView[]> {
+    const rows = await this.prisma.client.$queryRaw<Array<{ vuln: string; software: number; hosts: number; onCi: boolean | null }>>(Prisma.sql`
+      WITH affected AS (
+        SELECT ab."toCiId" AS vuln, ab."fromCiId" AS software, io."toCiId" AS host
+        FROM relationships ab
+        LEFT JOIN relationships mo ON mo."toCiId" = ab."fromCiId" AND mo."tenantId" = ${tenantId}::uuid AND mo.type::text = ${MEMBER_OF} AND mo."validTo" IS NULL
+        LEFT JOIN relationships io ON io."fromCiId" = mo."fromCiId" AND io."tenantId" = ${tenantId}::uuid AND io.type::text = ${INSTALLED_ON} AND io."validTo" IS NULL
+        WHERE ab."tenantId" = ${tenantId}::uuid AND ab.type::text = ${AFFECTED_BY} AND ab."validTo" IS NULL
+      )
+      SELECT a.vuln::text AS vuln, count(DISTINCT a.software)::int AS software, count(DISTINCT a.host)::int AS hosts,
+             bool_or(${ciId}::uuid IN (a.software, a.host)) AS "onCi"
+      FROM affected a GROUP BY a.vuln`);
+    // A CVE on the CI keeps its estate-wide counts: "17 CVEs affect X", each with the hosts it is on everywhere.
+    const counts = new Map(rows.filter((r) => ciId === null || r.onCi).map((r) => [r.vuln, r]));
+    const vulns = await this.cis.byType(tenantId, 'vulnerability');
+    return vulns
+      .filter((v) => ciId === null || counts.has(v.id))
+      .map((v) => toVulnerabilitySummary(v, counts.get(v.id)?.software ?? 0, counts.get(v.id)?.hosts ?? 0, false))
+      .sort(
+        (a, b) =>
+          b.cvss - a.cvss ||
+          SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||
+          b.affectedHosts - a.affectedHosts,
+      );
+  }
+
+  /** REQ-AI-007 (ADR-084) — the software a CVE affects and the hosts running it, read in Postgres. */
+  async affectedBy(tenantId: string, vulnId: string): Promise<{ software: CiRecord[]; hostIds: string[] }> {
+    const rows = await this.prisma.client.$queryRaw<Array<{ software: string; host: string | null }>>(Prisma.sql`
+      SELECT DISTINCT ab."fromCiId"::text AS software, io."toCiId"::text AS host
+      FROM relationships ab
+      LEFT JOIN relationships mo ON mo."toCiId" = ab."fromCiId" AND mo."tenantId" = ${tenantId}::uuid AND mo.type::text = ${MEMBER_OF} AND mo."validTo" IS NULL
+      LEFT JOIN relationships io ON io."fromCiId" = mo."fromCiId" AND io."tenantId" = ${tenantId}::uuid AND io.type::text = ${INSTALLED_ON} AND io."validTo" IS NULL
+      WHERE ab."tenantId" = ${tenantId}::uuid AND ab.type::text = ${AFFECTED_BY} AND ab."validTo" IS NULL AND ab."toCiId" = ${vulnId}::uuid`);
+    const software = await this.cis.findByIds(tenantId, [...new Set(rows.map((r) => r.software))]);
+    return {
+      software: software.sort((a, b) => a.displayName.localeCompare(b.displayName)),
+      hostIds: [...new Set(rows.flatMap((r) => (r.host === null ? [] : [r.host])))],
+    };
+  }
+
+  /**
+   * A CVE's blast radius: the business services upstream of the hosts running affected software, worst prediction per
+   * service, walked from at most VULNERABILITY.maxBlastRadiusHosts hosts.
+   */
+  async servicesReached(tenantId: string, hostIds: readonly string[]): Promise<{ services: AffectedServiceView[]; truncated: boolean }> {
     const walk = hostIds.slice(0, VULNERABILITY.maxBlastRadiusHosts);
     const services = new Map<string, AffectedServiceView>();
     for (const hostId of walk) {
-      const impact = await this.graph.impact(
-        tenantId,
-        hostId,
-        'upstream',
-        VULNERABILITY.blastRadiusDepth,
-        null,
-      );
+      const impact = await this.graph.impact(tenantId, hostId, 'upstream', VULNERABILITY.blastRadiusDepth, null);
       for (const s of impact.services) {
         const existing = services.get(s.service.id);
         if (!existing || SEVERITY_ORDER.indexOf(s.predicted) < SEVERITY_ORDER.indexOf(existing.predicted))
@@ -286,13 +329,26 @@ export class SoftwareService {
       }
     }
     return {
-      summary,
-      software: softwareOf.get(summary.ci.id) ?? [],
-      hosts: hosts.sort((a, b) => a.displayName.localeCompare(b.displayName)),
       services: [...services.values()].sort(
         (a, b) => a.tier - b.tier || a.service.displayName.localeCompare(b.service.displayName),
       ),
-      blastRadiusTruncated: hostIds.length > walk.length,
+      truncated: hostIds.length > walk.length,
+    };
+  }
+
+  async vulnerability(tenantId: string, cveId: string): Promise<VulnerabilityDetailView | null> {
+    const { summaries, softwareOf, hostsOf } = await this.summaries(tenantId);
+    const summary = summaries.find((v) => v.cveId === cveId);
+    if (!summary) return null;
+    const hostIds = [...(hostsOf.get(summary.ci.id) ?? [])];
+    const hosts = await this.cis.findByIds(tenantId, hostIds);
+    const reached = await this.servicesReached(tenantId, hostIds);
+    return {
+      summary,
+      software: softwareOf.get(summary.ci.id) ?? [],
+      hosts: hosts.sort((a, b) => a.displayName.localeCompare(b.displayName)),
+      services: reached.services,
+      blastRadiusTruncated: reached.truncated,
     };
   }
 }

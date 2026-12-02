@@ -10,7 +10,15 @@ import type {
   CiType,
 } from '@openmap/contracts';
 import { isMessageKey, type MessageKey, type Params } from '@openmap/i18n';
-import type { AvailabilityLine, GroupCount, HowtoTopic, Summary } from './types.js';
+import type {
+  AvailabilityLine,
+  GroupCount,
+  HowtoTopic,
+  LifecycleLine,
+  Summary,
+  VulnerabilityLine,
+  WarrantyLine,
+} from './types.js';
 import { MEASUREMENTS, type AttributeFamilyId, type MeasurementName } from './vocabulary.js';
 
 export type Translate = (key: MessageKey, params?: Params) => string;
@@ -149,6 +157,391 @@ function composeScenario(
   if (summary.spared > 0)
     parts.push(t('assistant.answer.scenarioSpared', { count: formatNumber(locale, summary.spared) }));
   return { text: parts.join(' '), figures };
+}
+
+/** ADR-084 — "in 12 days" or "12 days ago", from a signed day count. */
+function daysPhrase(t: Translate, locale: Locale, daysLeft: number): string {
+  return daysLeft >= 0
+    ? t('assistant.answer.inDays', { count: formatNumber(locale, daysLeft) })
+    : t('assistant.answer.daysAgo', { count: formatNumber(locale, -daysLeft) });
+}
+
+/** ADR-084 — one release or hardware model with its end of support, for a list. */
+function lifecycleItem(t: Translate, locale: Locale, l: LifecycleLine): string {
+  if (l.endOfSupport === null)
+    return t('assistant.answer.lifecycleItemUndated', { label: l.label, count: formatNumber(locale, l.count) });
+  return t(l.state === 'ended' ? 'assistant.answer.lifecycleItemEnded' : 'assistant.answer.lifecycleItemEnds', {
+    label: l.label,
+    count: formatNumber(locale, l.count),
+    date: formatDate(locale, l.endOfSupport),
+  });
+}
+
+/** ADR-084 — the release or hardware line of one named CI. */
+function lifecycleOf(t: Translate, locale: Locale, ci: string, l: LifecycleLine, hardware: boolean): string {
+  const params = { ci, label: l.label };
+  if (l.endOfSupport === null)
+    return t(hardware ? 'assistant.answer.lifecycleHardwareUndated' : 'assistant.answer.lifecycleReleaseUndated', params);
+  const dated = {
+    ...params,
+    date: formatDate(locale, l.endOfSupport),
+    when: l.daysLeft === null ? '' : daysPhrase(t, locale, l.daysLeft),
+  };
+  if (hardware)
+    return t(l.state === 'ended' ? 'assistant.answer.lifecycleHardwareEnded' : 'assistant.answer.lifecycleHardwareEnds', dated);
+  return t(l.state === 'ended' ? 'assistant.answer.lifecycleReleaseEnded' : 'assistant.answer.lifecycleReleaseEnds', dated);
+}
+
+/** ADR-084 — end of support: one CI's release and hardware, or the estate's releases by state and its hardware dates. */
+function composeLifecycle(
+  summary: Extract<Summary, { kind: 'lifecycle' }>,
+  t: Translate,
+  locale: Locale,
+  topN: number,
+): Composed {
+  if (summary.ci !== null) {
+    const ci = summary.ci.name;
+    const parts = [
+      ...summary.releases.map((l) => lifecycleOf(t, locale, ci, l, false)),
+      ...summary.hardware.map((l) => lifecycleOf(t, locale, ci, l, true)),
+    ];
+    return {
+      text: parts.length === 0 ? t('assistant.answer.lifecycleNoneFor', { ci }) : parts.join(' '),
+      figures: [...summary.releases, ...summary.hardware]
+        .filter((l) => l.daysLeft !== null)
+        .map((l) => ({ label: l.label, value: l.daysLeft ?? 0, unit: t('assistant.answer.daysUnit') })),
+    };
+  }
+  const c = summary.counts;
+  const known = c.supported + c.ending + c.ended + c.unknown;
+  const parts: string[] = [];
+  const figures: AssistantFigure[] = [];
+  if (known > 0) {
+    parts.push(
+      t('assistant.answer.lifecycleCounts', {
+        total: formatNumber(locale, known),
+        ended: formatNumber(locale, c.ended),
+        ending: formatNumber(locale, c.ending),
+        days: formatNumber(locale, summary.endingDays),
+        supported: formatNumber(locale, c.supported),
+        unknown: formatNumber(locale, c.unknown),
+      }),
+    );
+    figures.push(
+      { label: t('lifecycle.state.ended'), value: c.ended, unit: '' },
+      { label: t('lifecycle.state.ending'), value: c.ending, unit: '' },
+      { label: t('lifecycle.state.supported'), value: c.supported, unit: '' },
+    );
+    const ended = summary.releases.filter((l) => l.state === 'ended');
+    const ending = summary.releases.filter((l) => l.state === 'ending');
+    if (summary.state !== 'ending' && ended.length > 0)
+      parts.push(
+        t('assistant.answer.lifecycleEndedList', {
+          items: listItems(t, ended.map((l) => lifecycleItem(t, locale, l)), topN),
+        }),
+      );
+    if (summary.state !== 'ended' && ending.length > 0)
+      parts.push(
+        t('assistant.answer.lifecycleEndingList', {
+          items: listItems(t, ending.map((l) => lifecycleItem(t, locale, l)), topN),
+        }),
+      );
+    if ((summary.state === 'ended' && ended.length === 0) || (summary.state === 'ending' && ending.length === 0))
+      parts.push(
+        t(summary.state === 'ended' ? 'assistant.answer.lifecycleNoneEnded' : 'assistant.answer.lifecycleNoneEnding', {
+          days: formatNumber(locale, summary.endingDays),
+        }),
+      );
+  }
+  if (summary.hardwareAssets > 0) {
+    const dated = summary.hardware.filter((l) => l.endOfSupport !== null && (summary.state === null || l.state === summary.state));
+    parts.push(
+      summary.hardwareDated === 0
+        ? t('assistant.answer.lifecycleHardwareNoDates', { assets: formatNumber(locale, summary.hardwareAssets) })
+        : t('assistant.answer.lifecycleHardware', {
+            dated: formatNumber(locale, summary.hardwareDated),
+            assets: formatNumber(locale, summary.hardwareAssets),
+            items:
+              dated.length === 0
+                ? t('assistant.answer.lifecycleHardwareNoneInState')
+                : listItems(t, dated.map((l) => lifecycleItem(t, locale, l)), topN),
+          }),
+    );
+  }
+  return { text: parts.length === 0 ? t('assistant.answer.lifecycleNone') : parts.join(' '), figures };
+}
+
+function severityLabel(t: Translate, severity: string, locale: Locale): string {
+  return keyOr('vulnerabilities.severity.' + severity, severity, t).toLocaleLowerCase(locale);
+}
+
+function vulnerabilityItem(t: Translate, locale: Locale, l: VulnerabilityLine): string {
+  return t(l.exploited ? 'assistant.answer.vulnerabilityItemExploited' : 'assistant.answer.vulnerabilityItem', {
+    cve: l.cveId,
+    severity: severityLabel(t, l.severity, locale),
+    cvss: formatNumber(locale, l.cvss),
+    hosts: formatNumber(locale, l.hosts),
+  });
+}
+
+/** ADR-084 — vulnerabilities across the estate (by severity, worst first) or those affecting one CI. */
+function composeVulnerabilities(
+  summary: Extract<Summary, { kind: 'vulnerabilities' }>,
+  t: Translate,
+  locale: Locale,
+  topN: number,
+): Composed {
+  const figures: AssistantFigure[] = [
+    { label: t('assistant.answer.vulnerabilitiesLabel'), value: summary.total, unit: '' },
+    { label: t('assistant.answer.exploitedLabel'), value: summary.exploitedCount, unit: '' },
+  ];
+  const items = listItems(t, summary.lines.map((l) => vulnerabilityItem(t, locale, l)), topN);
+  if (summary.ci !== null)
+    return {
+      text:
+        summary.total === 0
+          ? t('assistant.answer.vulnerabilitiesOfNone', { ci: summary.ci.name })
+          : t('assistant.answer.vulnerabilitiesOf', {
+              ci: summary.ci.name,
+              count: formatNumber(locale, summary.total),
+              exploited: formatNumber(locale, summary.exploitedCount),
+              items,
+            }),
+      figures,
+    };
+  const filter = [
+    ...(summary.severity === null ? [] : [severityLabel(t, summary.severity, locale)]),
+    ...(summary.exploited ? [t('assistant.answer.exploitedFilter')] : []),
+  ].join(t('assistant.answer.separator'));
+  if (summary.total === 0)
+    return {
+      text: filter === '' ? t('assistant.answer.vulnerabilitiesNone') : t('assistant.answer.vulnerabilitiesNoneMatch', { filter }),
+      figures,
+    };
+  const head =
+    filter === ''
+      ? t('assistant.answer.vulnerabilitiesAll', {
+          count: formatNumber(locale, summary.total),
+          exploited: formatNumber(locale, summary.exploitedCount),
+          items: listItems(
+            t,
+            summary.bySeverity.map((s) =>
+              t('assistant.answer.groupItem', {
+                label: severityLabel(t, s.severity, locale),
+                count: formatNumber(locale, s.count),
+              }),
+            ),
+            topN,
+          ),
+        })
+      : summary.exploited
+        ? // Every CVE listed is exploited: "39 are known to be exploited; 39 of them are" says it twice.
+          t('assistant.answer.vulnerabilitiesFilteredOnly', { count: formatNumber(locale, summary.total), filter })
+        : t('assistant.answer.vulnerabilitiesFiltered', {
+            count: formatNumber(locale, summary.total),
+            filter,
+            exploited: formatNumber(locale, summary.exploitedCount),
+          });
+  return { text: head + ' ' + t('assistant.answer.vulnerabilitiesWorst', { items }), figures };
+}
+
+/** ADR-084 — one CVE: severity, what it affects and the business services it reaches. */
+function composeCve(summary: Extract<Summary, { kind: 'cve' }>, t: Translate, locale: Locale, topN: number): Composed {
+  const l = summary.line;
+  const parts = [
+    t(l.exploited ? 'assistant.answer.cveExploited' : 'assistant.answer.cve', {
+      cve: l.cveId,
+      severity: severityLabel(t, l.severity, locale),
+      cvss: formatNumber(locale, l.cvss),
+      title: summary.title,
+    }),
+    summary.software.length === 0
+      ? t('assistant.answer.cveNoSoftware')
+      : t('assistant.answer.cveAffects', {
+          software: listItems(t, summary.software, topN),
+          hosts: formatNumber(locale, l.hosts),
+        }),
+    summary.patchAvailable
+      ? summary.fixedIn === null
+        ? t('assistant.answer.cvePatch')
+        : t('assistant.answer.cveFixedIn', { version: summary.fixedIn })
+      : t('assistant.answer.cveNoPatch'),
+    summary.services.length === 0
+      ? t('assistant.answer.cveNoServices')
+      : t(summary.truncated ? 'assistant.answer.cveServicesPartial' : 'assistant.answer.cveServices', {
+          count: formatNumber(locale, summary.services.length),
+          items: listItems(
+            t,
+            summary.services.map((s) =>
+              t('assistant.answer.impactItem', { name: s.name, predicted: predictedLabel(t, s.predicted) }),
+            ),
+            topN,
+          ),
+        }),
+  ];
+  return {
+    text: parts.join(' '),
+    figures: [
+      { label: t('assistant.answer.cvssLabel'), value: l.cvss, unit: '' },
+      { label: typeLabel(t, 'host'), value: l.hosts, unit: '' },
+      { label: typeLabel(t, 'business_service'), value: summary.services.length, unit: '' },
+    ],
+  };
+}
+
+function warrantyItem(t: Translate, locale: Locale, l: WarrantyLine): string {
+  return t('assistant.answer.warrantyItem', { name: l.name, date: l.endsAt === null ? '' : formatDate(locale, l.endsAt) });
+}
+
+/** ADR-084 — warranties: named CIs' cover, or the register's expired and expiring counts with the nearest dates. */
+function composeWarranty(
+  summary: Extract<Summary, { kind: 'warranty' }>,
+  t: Translate,
+  locale: Locale,
+  topN: number,
+): Composed {
+  if (summary.named)
+    return {
+      text: summary.lines
+        .map((l) => {
+          if (l.endsAt === null || l.daysLeft === null) return t('assistant.answer.warrantyNoneFor', { name: l.name });
+          const params = {
+            name: l.name,
+            provider: l.provider ?? t('assistant.answer.notSet'),
+            level: l.level === null ? '' : t('assistant.answer.warrantyLevel', { level: l.level }),
+            date: formatDate(locale, l.endsAt),
+            when: daysPhrase(t, locale, l.daysLeft),
+          };
+          return t(l.daysLeft < 0 ? 'assistant.answer.warrantyEnded' : 'assistant.answer.warrantyEnds', params);
+        })
+        .join(' '),
+      figures: summary.lines
+        .filter((l) => l.daysLeft !== null)
+        .map((l) => ({ label: l.name, value: l.daysLeft ?? 0, unit: t('assistant.answer.daysUnit') })),
+    };
+  const scope = summary.type === null ? '' : t('assistant.answer.warrantyScope', { subject: typeLabel(t, summary.type) });
+  const days = formatNumber(locale, summary.days);
+  const figures: AssistantFigure[] = [
+    { label: t('assistant.answer.warrantyCoveredLabel'), value: summary.covered, unit: '' },
+    { label: t('assistant.answer.warrantyExpiredLabel'), value: summary.expired, unit: '' },
+    { label: t('assistant.answer.warrantyExpiringLabel', { days }), value: summary.expiring, unit: '' },
+  ];
+  if (summary.covered === 0)
+    return {
+      text: t('assistant.answer.warrantyNone', { scope, uncovered: formatNumber(locale, summary.uncovered) }),
+      figures: [],
+    };
+  const parts = [
+    t('assistant.answer.warrantyCounts', {
+      covered: formatNumber(locale, summary.covered),
+      expired: formatNumber(locale, summary.expired),
+      expiring: formatNumber(locale, summary.expiring),
+      days,
+      scope,
+    }),
+  ];
+  if (summary.lines.length > 0)
+    parts.push(
+      t(summary.state === 'expired' ? 'assistant.answer.warrantyExpiredList' : 'assistant.answer.warrantyExpiringList', {
+        items: listItems(t, summary.lines.map((l) => warrantyItem(t, locale, l)), topN),
+      }),
+    );
+  else if (summary.state !== 'expired')
+    parts.push(t('assistant.answer.warrantyNoneExpiring', { days }));
+  if (summary.uncovered > 0)
+    parts.push(t('assistant.answer.warrantyUncovered', { count: formatNumber(locale, summary.uncovered) }));
+  return { text: parts.join(' '), figures };
+}
+
+/** ADR-084 — a CI's record: what it is, where it sits in the model, its key attributes and how connected it is. */
+function composeRecord(summary: Extract<Summary, { kind: 'record' }>, t: Translate, locale: Locale): Composed {
+  const parts = [
+    t('assistant.answer.record', {
+      name: summary.name,
+      code: summary.code,
+      type: typeLabel(t, summary.type),
+      layer: keyOr('layer.' + summary.layer, summary.layer, t),
+      lifecycle: keyOr('lifecycle.' + summary.lifecycle, summary.lifecycle, t).toLocaleLowerCase(locale),
+      health: healthLabel(t, summary.health, locale),
+    }),
+  ];
+  if (summary.attributes.length > 0)
+    parts.push(
+      t('assistant.answer.recordAttributes', {
+        items: summary.attributes
+          .map((a) => t('assistant.answer.attributeItem', { label: attributeLabel(t, a.family), value: a.value }))
+          .join(t('assistant.answer.separator')),
+      }),
+    );
+  parts.push(
+    t('assistant.answer.recordRelationships', {
+      count: formatNumber(locale, summary.relationships),
+      at: formatDate(locale, summary.observedAt),
+    }),
+  );
+  return {
+    text: parts.join(' '),
+    figures: [{ label: t('assistant.answer.relationshipsLabel'), value: summary.relationships, unit: '' }],
+  };
+}
+
+/** ADR-084 — power summed over the PDUs inside a container, or the containers ranked by that sum. */
+function composePower(summary: Extract<Summary, { kind: 'power' }>, t: Translate, locale: Locale, topN: number): Composed {
+  const subject = typeLabel(t, summary.type);
+  const unit = summary.unit;
+  const asOf = summary.asOf === null ? '' : formatDate(locale, summary.asOf);
+  if (summary.ci !== null) {
+    if (summary.value === null)
+      return {
+        text: t('assistant.answer.powerNoneIn', { ci: summary.ci.name, pdus: formatNumber(locale, summary.pdus) }),
+        figures: [],
+      };
+    return {
+      text: t('assistant.answer.powerOf', {
+        ci: summary.ci.name,
+        value: formatNumber(locale, summary.value) + unitSuffix(unit),
+        sampled: formatNumber(locale, summary.sampled),
+        pdus: formatNumber(locale, summary.pdus),
+        asOf,
+      }),
+      figures: [
+        { label: summary.ci.name, value: summary.value, unit },
+        { label: typeLabel(t, 'pdu'), value: summary.sampled, unit: '' },
+      ],
+    };
+  }
+  if (summary.value === null || summary.ranked.length === 0)
+    return { text: t('assistant.answer.powerNone', { subject }), figures: [] };
+  const items = listItems(
+    t,
+    summary.ranked.map((r) =>
+      t('assistant.answer.rankedItem', { name: r.name, value: formatNumber(locale, r.value) + unitSuffix(unit) }),
+    ),
+    topN,
+  );
+  const count = formatNumber(locale, summary.ranked.length);
+  const key =
+    summary.aggregate === 'max'
+      ? 'assistant.answer.powerTop'
+      : summary.aggregate === 'min'
+        ? 'assistant.answer.powerBottom'
+        : summary.aggregate === 'sum'
+          ? 'assistant.answer.powerTotal'
+          : 'assistant.answer.powerAverage';
+  return {
+    text: t(key, {
+      subject,
+      count,
+      value: formatNumber(locale, summary.value) + unitSuffix(unit),
+      sampled: formatNumber(locale, summary.sampled),
+      items,
+      asOf,
+    }),
+    figures: [
+      { label: aggregateLabel(t, summary.aggregate) + ' ' + metricLabel(t, summary.metric), value: summary.value, unit },
+      { label: subject, value: summary.ranked.length, unit: '' },
+    ],
+  };
 }
 
 /** A health state in the answer's language, in lower case: it sits inside a sentence ("are down"). */
@@ -738,6 +1131,18 @@ export function composeSummary(
     }
     case 'unresolvedFilter':
       return { text: t('assistant.answer.unresolvedFilter', { value: summary.value }), figures: [] };
+    case 'record':
+      return composeRecord(summary, t, locale);
+    case 'power':
+      return composePower(summary, t, locale, topN);
+    case 'lifecycle':
+      return composeLifecycle(summary, t, locale, topN);
+    case 'vulnerabilities':
+      return composeVulnerabilities(summary, t, locale, topN);
+    case 'cve':
+      return composeCve(summary, t, locale, topN);
+    case 'warranty':
+      return composeWarranty(summary, t, locale, topN);
   }
 }
 
@@ -770,6 +1175,15 @@ export function proseRequirements(summary: Summary, t: Translate): string[] | nu
       return null;
     case 'history':
       return [summary.ci.name];
+    case 'record':
+    case 'power':
+    case 'lifecycle':
+    case 'vulnerabilities':
+    case 'cve':
+    case 'warranty':
+      // ADR-084: a CI's record, sums with their PDU counts, dated lists, CVE ids and severities; a rewording drops the
+      // attributes, counts and dates the answer rests on and adds 4 to 10 seconds on the CPU model.
+      return null;
     case 'groups':
     case 'density':
     case 'series':
@@ -816,6 +1230,18 @@ export function hasContent(summary: Summary): boolean {
       return false;
     case 'health':
       return summary.lines.length > 0 || summary.counts.length > 0;
+    case 'record':
+      return true;
+    case 'power':
+      return summary.value !== null;
+    case 'lifecycle':
+      return summary.releases.length > 0 || summary.hardware.length > 0;
+    case 'vulnerabilities':
+      return summary.total > 0;
+    case 'cve':
+      return true;
+    case 'warranty':
+      return summary.covered > 0 || summary.lines.length > 0;
     case 'howto':
     case 'unresolvedFilter':
       return false;

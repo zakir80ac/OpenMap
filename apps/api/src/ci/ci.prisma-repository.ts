@@ -1,6 +1,7 @@
 // REQ-CMDB-001 — Prisma implementation of the CMDB repository over the `cis` and `relationships`
 // tables, including bitemporal reads through the validAt predicate.
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { CI_READS } from '@openmap/constants';
 import { CI_IDENTITY_KEYS, CI_TYPE_LAYER, ciCode, type CiLayer, type CiType, type RelationshipType, type UserLabel } from '@openmap/contracts';
 import { Prisma } from '@openmap/db';
 import { checksumOf } from './checksum.js';
@@ -94,11 +95,16 @@ export class PrismaCiRepository implements CiRepository {
 
   async findByIds(tenantId: string, ids: readonly string[]): Promise<CiRecord[]> {
     if (ids.length === 0) return [];
-    const rows = await this.db.ci.findMany({
-      where: { tenantId, id: { in: [...ids] } },
-      include: CI_INCLUDE,
-    });
-    return rows.map(toCiRecord);
+    // ADR-084: batched, so a scale-1 read (every host running affected software) stays under the bind-variable limit.
+    const out: CiRecord[] = [];
+    for (let i = 0; i < ids.length; i += CI_READS.idBatch) {
+      const rows = await this.db.ci.findMany({
+        where: { tenantId, id: { in: ids.slice(i, i + CI_READS.idBatch) } },
+        include: CI_INCLUDE,
+      });
+      out.push(...rows.map(toCiRecord));
+    }
+    return out;
   }
 
   async list(
@@ -181,12 +187,19 @@ export class PrismaCiRepository implements CiRepository {
     direction: Exclude<RelationshipDirection, 'both'>,
   ): Promise<RelationshipRecord[]> {
     if (ciIds.length === 0) return [];
-    const where: Prisma.RelationshipWhereInput = { tenantId, validTo: null };
-    if (types.length > 0) where.type = { in: [...types] };
-    if (direction === 'upstream') where.toCiId = { in: [...ciIds] };
-    else where.fromCiId = { in: [...ciIds] };
-    const rows = await this.db.relationship.findMany({ where, orderBy: { id: 'asc' } });
-    return rows.map(toRelationshipRecord);
+    // ADR-084: batched like findByIds (61,895 software instances at scale 1 exceed the bind-variable limit).
+    const out: RelationshipRecord[] = [];
+    for (let i = 0; i < ciIds.length; i += CI_READS.idBatch) {
+      const batch = ciIds.slice(i, i + CI_READS.idBatch);
+      const where: Prisma.RelationshipWhereInput = { tenantId, validTo: null };
+      if (types.length > 0) where.type = { in: [...types] };
+      if (direction === 'upstream') where.toCiId = { in: batch };
+      else where.fromCiId = { in: batch };
+      const rows = await this.db.relationship.findMany({ where, orderBy: { id: 'asc' } });
+      out.push(...rows.map(toRelationshipRecord));
+    }
+    // Batches are each in id order; the whole list is too, as before.
+    return ciIds.length <= CI_READS.idBatch ? out : out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
 
   async relationshipsByType(tenantId: string, type: RelationshipType): Promise<RelationshipRecord[]> {
