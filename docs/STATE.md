@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010 and INT-013 Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013 and PERF-006 Done)
 
 ### What changed
 
@@ -96,6 +96,21 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
       It wrote to the root `package.json` once; that was reverted.
   - **CI gap (pre-existing).** CI installs Go but ran no Go tests at all; the collectors' and node's suites are still
     not in CI.
+- **REQ-PERF-006 (Done): the telemetry fleet at the scale-1 estate.**
+  - **Result.** On the 504,474-row tenant `570b1953`, k6 p95 is 35–37 ms (was 275), median 17–18 ms, event-loop lag
+    max 0.04 s. Evidence: `docs/evidence/perf-telemetry-fleet-scale1.md`.
+  - **The cause.** Sparse filters (two categories, down/degraded, text) scanned the whole 504k order, at 50–65 ms per
+    page.
+  - **The fix.**
+    - Pages walk candidate orders: per-health parts beside the per-category ones, merged by sort position and kept;
+      text matches kept per sort, category and health.
+    - Sorting moved to a worker thread (`fleet-order.worker.ts`); orders are typed arrays of ranks.
+    - `FleetRow.ci` is served from the snapshot for the usual selection.
+    - Rebuilds are bounded to four times their build time.
+    - ClickHouse returns compact per-CI rows, and CI rows are re-read every 5 minutes.
+  - **Tests.** T-681 to T-684 unit; the telemetry integration test and the console e2e pass.
+  - **Measuring on this host.** The 138k tenant read 96 ms on the same day (57 ms in November), so the host is
+    slower; compare runs on the same day.
 - **Dev host.**
   - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
     work. The compose build therefore fails at corepack's pnpm download.
@@ -118,11 +133,10 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Next three
 
-1. REQ-PERF-006: telemetry fleet p95 at the scale-1 estate (needs a scale-1 replay; watch E: free space).
-2. Put the Go suites (collectors, node, simulator) in CI beside the provider's.
-3. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
+1. Put the Go suites (collectors, node, simulator) in CI beside the provider's.
+2. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
    instances, so likely Blocked like the other vendor rows.
-4. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
+3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
    time, and it is why this build needed two more host entries).
 
 ### Questions for Syed

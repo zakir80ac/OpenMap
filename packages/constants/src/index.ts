@@ -670,6 +670,29 @@ export const TELEMETRY = {
   /** Tenants whose snapshot is kept; the least recently used goes first. */
   snapshotTenants: 8,
   /**
+   * REQ-PERF-006 — text filters whose matches a snapshot keeps (the oldest goes first). Scrolling or re-sorting a
+   * filtered table asks for the same text again; a scan of a 500k-row haystack costs about 40 ms, a kept one nothing.
+   */
+  textCacheEntries: 64,
+  /**
+   * REQ-PERF-006 — from this many rows a snapshot's orders are computed in a worker thread: at 500k rows the sorting
+   * takes seconds, which on the event loop would stall every request the API answers meanwhile.
+   */
+  workerRows: 20_000,
+  /** Rows mapped between yields to the event loop while a snapshot is built. */
+  buildChunkRows: 20_000,
+  /**
+   * REQ-PERF-006 — how often a snapshot re-reads every CI's name, site and address (5 minutes); in between only CIs
+   * that newly have samples are read, so a 500k-CI rebuild is not a 500k-row Postgres read every snapshotMs.
+   */
+  ciRefreshMs: 300_000,
+  /**
+   * REQ-PERF-006 — a snapshot is rebuilt no sooner than this many times its last build took (and never sooner than
+   * snapshotMs), so rebuilding takes at most a quarter of the API's time: a 500k-CI tenant's ~17 s build refreshes
+   * about every 70 s instead of holding the API busy half of every 30 s.
+   */
+  rebuildIntervalFactor: 4,
+  /**
    * Rows per page. The table shows about fourteen at once and asks for the next page as the user scrolls; fifty keeps
    * a page's GraphQL resolution (each row's CI) small enough that eight users scrolling at once stay inside the budget.
    */

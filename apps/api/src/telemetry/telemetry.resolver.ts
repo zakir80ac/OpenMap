@@ -1,5 +1,6 @@
-// REQ-UI-027 — Query.telemetryFleet and FleetRow.ci.
-import { Args, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
+// REQ-UI-027 REQ-PERF-006 — Query.telemetryFleet and FleetRow.ci (from the snapshot when the page asks only for what it holds).
+import { Args, Info, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
+import { Kind, type GraphQLResolveInfo } from 'graphql';
 import { TELEMETRY } from '@openmap/constants';
 import { CI_LAYERS, FLEET_SORTS } from '@openmap/contracts';
 import { z } from 'zod';
@@ -40,12 +41,36 @@ export class TelemetryResolver {
   }
 }
 
+/** REQ-PERF-006: the CI fields a fleet row carries itself; a page selecting only these never loads the CI records. */
+const SNAPSHOT_CI_FIELDS = new Set(['id', 'name', 'displayName', 'code', 'type', 'layer', '__typename']);
+
+/** The CI as the snapshot holds it, for a selection within SNAPSHOT_CI_FIELDS. */
+export interface FleetCiSummary {
+  id: string;
+  name: string;
+  displayName: string;
+  code: string;
+  type: string;
+  layer: string;
+}
+
+/** Whether a field's selection names only fields of the snapshot (fragments and nested selections fall back). */
+export function selectsOnly(info: GraphQLResolveInfo, allowed: ReadonlySet<string>): boolean {
+  for (const node of info.fieldNodes) {
+    for (const selection of node.selectionSet?.selections ?? []) {
+      if (selection.kind !== Kind.FIELD || selection.selectionSet !== undefined || !allowed.has(selection.name.value)) return false;
+    }
+  }
+  return true;
+}
+
 @Resolver('FleetRow')
 export class FleetRowFieldsResolver {
   constructor(private readonly tenant: TenantContext) {}
 
   @ResolveField('ci')
-  async ci(@Parent() row: FleetRowView): Promise<CiRecord> {
+  async ci(@Parent() row: FleetRowView, @Info() info: GraphQLResolveInfo): Promise<CiRecord | FleetCiSummary> {
+    if (selectsOnly(info, SNAPSHOT_CI_FIELDS)) return { id: row.ciId, name: row.ciName, displayName: row.name, code: row.code, type: row.type, layer: row.layer };
     const ci = await this.tenant.loaders.ci.load(row.ciId);
     if (ci === null) throw new Error('fleet row ' + row.ciId + ' names a CI that no longer exists');
     return ci;

@@ -1,14 +1,14 @@
 # OpenMap tracker summary
 
-Generated 2026-12-02T11:10:41.445Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
+Generated 2026-12-02T12:20:40.538Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
 
 | Status | Count |
 | --- | ---: |
-| Not started | 3 |
+| Not started | 2 |
 | In progress | 0 |
 | Blocked | 31 |
 | In review | 2 |
-| Done | 177 |
+| Done | 178 |
 | **Total** | **213** |
 
 ## By workstream
@@ -26,7 +26,7 @@ Generated 2026-12-02T11:10:41.445Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | AI | 8 | 8 | 0 | 0 | 100% |
 | INT | 19 | 14 | 0 | 2 | 74% |
 | QA | 5 | 4 | 0 | 1 | 80% |
-| PERF | 7 | 6 | 0 | 0 | 86% |
+| PERF | 7 | 7 | 0 | 0 | 100% |
 | SEC | 13 | 12 | 0 | 0 | 92% |
 
 ## In progress
@@ -70,7 +70,6 @@ Generated 2026-12-02T11:10:41.445Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 
 - REQ-INT-010 [P2] ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell
 - REQ-INT-015 [P2] Finance/procurement: SAP, Oracle, Coupa, QuickBooks
-- REQ-PERF-006 [P2] Telemetry fleet p95 under budget at the scale-1 estate (500k CIs)
 
 ## Open risks
 

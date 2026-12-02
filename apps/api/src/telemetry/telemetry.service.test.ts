@@ -3,7 +3,7 @@
 // sorts worst first, and every sort key's order is ready when the snapshot is built.
 import { describe, expect, it } from 'vitest';
 import { TELEMETRY } from '@openmap/constants';
-import { pageFleet, prepareSnapshot, textMatches, type FleetRowView, type FleetSnapshot } from './telemetry.service.js';
+import { pageFleet, prepareSnapshot, refreshAfterMs, textMatches, type FleetRowView, type FleetSnapshot } from './telemetry.service.js';
 
 type Row = Omit<FleetRowView, 'rank'>;
 
@@ -11,6 +11,9 @@ function row(name: string, over: Partial<Row> = {}): Row {
   const base: Row = {
     ciId: name,
     name,
+    ciName: name,
+    code: name.toUpperCase(),
+    type: 'host',
     layer: 'hardware',
     site: 'RYD',
     address: name + '.bank.local',
@@ -67,8 +70,8 @@ describe('telemetry fleet paging', () => {
   it('orders every sort key when the snapshot is built and caps the page size', () => {
     const s = snapshot();
     expect([...s.sorted.keys()].sort()).toEqual(['apdex', 'cpu', 'health', 'iops', 'memory', 'name', 'throughput']);
-    expect(s.sorted.get('iops')?.[0]?.name).toBe('array-01');
-    expect(s.sorted.get('name')?.map((r) => r.rank)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(s.rows[s.sorted.get('iops')?.[0] ?? -1]?.name).toBe('array-01');
+    expect([...(s.sorted.get('name') ?? [])]).toEqual([0, 1, 2, 3, 4, 5]);
     expect(pageFleet(s, all, 'name', TELEMETRY.maxPageSize * 2, 0).items.length).toBeLessThanOrEqual(TELEMETRY.maxPageSize);
   });
 
@@ -89,5 +92,11 @@ describe('telemetry fleet paging', () => {
     expect(one.items.map((r) => r.name)).toEqual(['esx-02', 'esx-03']);
     expect(one.items.map((r) => r.name)).toEqual(scanned.items.map((r) => r.name));
     expect(one).toMatchObject({ total: 3, healthy: 2, degraded: 1 });
+  });
+
+  it('T-683 REQ-PERF-006: rebuilds a slow snapshot no sooner than a multiple of its build time', () => {
+    expect(refreshAfterMs({ buildMs: 0 })).toBe(TELEMETRY.snapshotMs);
+    const slow = TELEMETRY.snapshotMs;
+    expect(refreshAfterMs({ buildMs: slow })).toBe(slow * TELEMETRY.rebuildIntervalFactor);
   });
 });

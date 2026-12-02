@@ -46,6 +46,25 @@ export class ClickHouseService implements OnModuleDestroy {
     }
   }
 
+  /**
+   * Runs a named read query returning each row as an array of its columns (JSONCompactEachRow): REQ-PERF-006, for
+   * results of hundreds of thousands of rows, where one array per row is far cheaper to parse than one object per row.
+   */
+  async queryCompact<Row extends unknown[]>(name: string, sql: string, params: QueryParams): Promise<Row[]> {
+    let status: RequestStatus = 'ok';
+    try {
+      return await withSpan(TRACER_NAME, 'clickhouse.' + name, { 'db.system': 'clickhouse', 'db.name': this.database, 'db.operation': name }, async () => {
+        const result = await this.client.query({ query: sql, query_params: params, format: 'JSONCompactEachRow' });
+        return result.json<Row>();
+      });
+    } catch (error) {
+      status = 'error';
+      throw error;
+    } finally {
+      this.metrics.clickhouseQueries.inc({ query: name, status });
+    }
+  }
+
   /** Runs a named statement that returns no rows (REQ-UI-022: provisioning a tenant's DOQL views and user). */
   async command(name: string, sql: string): Promise<void> {
     let status: RequestStatus = 'ok';
