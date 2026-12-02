@@ -50,7 +50,7 @@
 | REQ-QA-001 | QA | Synthetic estate | tools/synth-estate deterministic 100k-CI generator | Sites, racks, 5k network devices, 40k hosts, 30k VMs, 200 k8s services, 300 business services, IPAM, PDUs replayed through the collector contract. | Same seed produces identical output; replay reconciles within budget. | P0 | Done | Claude |  | CLAUDE.md §8 | T-025, T-026, T-450 | tools/synth-estate 17 tests; scale 1 = 550k CIs in 17.5s, byte-identical per seed; commit bd17001; 554105a: estate follows collector identities and relationship labels (ADR-044, T-450); aab3f27: T-450 checks no two estate CIs merge under the reconciler rules (ADR-045); full-scale estate: each HQ floor scope its own subnet (96721ec), identity MACs unique (4a4173d); seed-43 scale-1 estate 550,747 CIs, 550,746 distinct identities, no shared global key | 2026-10-22 | 2026-11-07 |  |
 | REQ-QA-002 | QA | Harness | Compose test harness (packages/testing) | Starts the real stack for integration tests; fixtures recorded from real devices. | pnpm test runs integration tests against compose in CI. | P0 | Done |  |  | CLAUDE.md §8 | T-015, T-032 | ci.yml integration job: compose datastores up, pnpm test:integration across packages and apps (api 14, db 80, reconciler); runs on GitHub Actions on the next push; packages/testing compose harness; API integration suite runs against the compose datastores locally and in the CI integration job (.github/workflows/ci.yml); commit bb5e5b9 | 2026-10-22 | 2026-11-01 |  |
 | REQ-QA-003 | QA | Fixtures | Vendor lab fixtures for every collector family | Recorded SNMP walks, CLI outputs, API responses in packages/testing/fixtures. | Each collector family has at least one real recorded fixture; none fabricated. | P0 | Blocked |  |  | CLAUDE.md §8 |  |  | 2026-10-22 | 2026-11-09 | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |
-| REQ-QA-004 | QA | E2E | Playwright suite in en and ar for every screen | RTL screenshots as evidence. | Suite green in CI on the compose stack. | P0 | In review |  |  | CLAUDE.md §6 | T-087, T-088, T-089 | ci.yml e2e job: full compose stack built in CI, Playwright en+ar suite (shell, walkthrough of every primary screen incl. settings, roles, perf); green locally against the compose images (9 passed, 1 skipped by design); runs on GitHub Actions on the next push | 2026-10-22 | 2026-10-22 |  |
+| REQ-QA-004 | QA | E2E | Playwright suite in en and ar for every screen | RTL screenshots as evidence. | Suite green in CI on the compose stack. | P0 | Done |  |  | CLAUDE.md §6 | T-087, T-088, T-089 | ci.yml e2e job: full compose stack built in CI, Playwright en+ar suite (shell, walkthrough of every primary screen incl. settings, roles, perf); green locally against the compose images (9 passed, 1 skipped by design); runs on GitHub Actions on the next push; CI run 43215435213 (bca9c15) green end to end: verify, integration, perf, kind, e2e (Playwright en+ar 122 passed on the compose stack, Lighthouse median of three within budget); https://github.com/zakir80ac/OpenMap/actions/runs/43215435213 | 2026-10-22 | 2026-11-12 |  |
 | REQ-INT-001 | INT | Deployment | Single-node docker compose profile | Postgres, Memgraph, ClickHouse, Valkey, Meilisearch, Keycloak, OpenBao, Superset, vLLM or llama.cpp fallback. | docker compose up brings everything healthy; e2e passes. | P0 | Done | Claude |  | CLAUDE.md §1.2 | T-021, T-022, T-023, T-024, T-042, T-040 | 2026-10-22 compose run: docker-compose.yml + docker-compose.apps.yml up from images openmap/*:dev; migrate job applied/skipped all migrations; api healthz/readyz ok; containerised scheduler issued its CA; Node container node-compose-01 enrolled (bootstrap CA via shared volume), ran port_scan against the postgres service (tcp/5432 found) and certificate against scheduler:4200; collector_runs success 3/3 CIs; reconciled into Postgres | 2026-10-22 | 2026-10-22 | Single-node profile: infra compose + apps overlay (api, scheduler, reconciler, bsm-engine, migrate, node profile). Images from deploy/docker; nonroot volumes; scheduler cert SANs cover service name and public host. |
 | REQ-INT-002 | INT | Deployment | Air-gapped compose profile and offline bundle | All images and models bundled; pull_policy never. | Full e2e passes with no network. | P0 | Done | Claude |  | CLAUDE.md §1.7 | T-087, T-088, T-089, T-096 | docs/evidence/airgap/bundle-build.md: 17 images, 2.7 GB bundle, SHA256SUMS verified, exit 0; docs/evidence/airgap/load-airgap.md + e2e-airgap.log: 17 images loaded on a dind host with iptables dropping all new egress; migrations applied; full Playwright suite 10 passed / 1 skipped by design; bundle-build.md | 2026-10-22 | 2026-10-22 | Outstanding for Done: load-bundle.sh on a clean host with egress blocked, e2e suite there (REQ-SEC-003) |
 | REQ-INT-003 | INT | Deployment | Helm chart | Kubernetes deployment of every service with the same configuration surface. | helm install on kind passes smoke tests. | P1 | Done |  |  | CLAUDE.md §5 | T-060 | helm install on kind (deploy/kind/cluster.yaml, values-local.yaml): all 13 pods Running, migrations job Completed, API /readyz ready, console 200 (docs/evidence/helm/kind-install.md; commits 687706c aedf2e3); helm install green on kind (13 pods, migrations job, API ready, console 200; docs/evidence/helm/kind-install.md); CI kind job; commit 46aeaae | 2026-10-22 | 2026-11-01 | ci.yml kind job: kind cluster, images loaded, helm install --wait, smoke on /readyz, /healthz and the console; local run recorded in docs/evidence/helm/kind-install.md |
@@ -160,7 +160,7 @@
 | REQ-SEC-010 | SEC | Security, vulnerabilities, compliance | Multi-tenancy / customers with scoped views | OpenMap: tenants, row-level security (parity + vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §6. Security, vulnerabilities, compliance | T-032, T-083, T-104 | tenant id from the token scopes every repository, graph query and Superset guest token (RLS tenant_id); per-user visibility preferences; commit 46aeaae | 2026-10-22 | 2026-11-01 |  |
 | REQ-SEC-011 | SEC | Security, vulnerabilities, compliance | Encryption at rest and in transit | OpenMap: TLS everywhere, Postgres and ClickHouse encryption (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §6. Security, vulnerabilities, compliance | T-572, T-573, T-574, T-575, T-576, T-577, T-578, T-579, T-580, T-581, T-582, T-585, T-586 | ADR-067 step 1 production OpenBao (docs/evidence/sec-openbao-production.md); step 2 pg_tde lab (docs/evidence/sec-pgtde-verification.md); commit pending; commit 80ead00 (ADR-067 steps 1-2: docs/evidence/sec-openbao-production.md, docs/evidence/sec-pgtde-verification.md); steps 3-6 and in-transit TLS open; ADR-067 steps 1-6 done (at rest): 80ead00, 433e444, commit pending; docs/evidence/sec-openbao-production.md, sec-pgtde-verification.md, sec-pgtde-migration.md, sec-field-encryption.md, sec-backup-encryption.md, sec-clickhouse-encryption.md; open: encryption in transit (service TLS); ADR-067 at rest done (80ead00, 433e444, 661a734); ADR-068 in transit: services CA + PostgreSQL TLS (3467477), ClickHouse TLS (7745d71); open: Valkey, Memgraph, Meilisearch, OpenBao listener. docs/evidence/sec-*.md; e7bc16b, e4fd4af, d0a814f; docs/evidence/sec-tls-stores.md, sec-tls-postgres.md, sec-tls-clickhouse.md, sec-pgtde-migration.md, sec-field-encryption.md, sec-backup-encryption.md, sec-clickhouse-encryption.md; ADR-067, ADR-068 | 2026-10-22 | 2026-11-10 | All six stores encrypted at rest and TLS-only in transit on compose and Helm (kind fresh install verified 2026-11-10); dev stack moved; integration suites and full e2e (en, ar) green on the TLS stack. |
 | REQ-INT-008 | INT | Security, vulnerabilities, compliance | Air-gapped deployment | OpenMap: airgap compose profile, offline bundle (parity + vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §6. Security, vulnerabilities, compliance | T-104, T-106 | Same as REQ-INT-002 (docs/evidence/airgap); scope of REQ-INT-002 (bundle loaded on an egress-blocked Docker-in-Docker host, full e2e green, docs/evidence/airgap) plus the CPU LLM profile exercised offline (REQ-INT-004); commit 46aeaae | 2026-10-22 | 2026-11-01 | Duplicate of REQ-INT-002's scope; remaining: CPU LLM profile exercised offline (REQ-INT-004) |
-| REQ-UI-021 | UI | Analytics, reporting, AI | Standard reports and scheduled exports | OpenMap: Superset dashboards and schedules (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Not started |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI |  |  | 2026-10-22 | 2026-10-22 |  |
+| REQ-UI-021 | UI | Analytics, reporting, AI | Standard reports and scheduled exports | OpenMap: Superset dashboards and schedules (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-664, T-665, T-666, T-667 | ADR-078; T-664 contracts unit, T-665 api integration (compose), T-666 ReportsView en+ar, T-667 e2e en+ar on rebuilt api/console/reconciler/bsm-engine images; docs/evidence/console/reports-en.png, reports-ar.png; GraphQL 1.49.0, event 0.13.0, migration 0053 | 2026-10-22 | 2026-12-02 |  |
 | REQ-UI-022 | UI | Analytics, reporting, AI | DOQL (SQL over the data) | OpenMap: Superset SQL Lab over ClickHouse views; GraphQL (parity ~ vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Not started |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI |  |  | 2026-10-22 | 2026-10-22 |  |
 | REQ-UI-023 | UI | Analytics, reporting, AI | Insights+ BI | OpenMap: embedded Superset, row-level filters per tenant (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Not started |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI |  |  | 2026-10-22 | 2026-10-22 |  |
 | REQ-INT-009 | INT | Analytics, reporting, AI | Webhooks and notifications (email, Slack, Teams, PagerDuty) | OpenMap: event schema, outbox subscribers, tenant-enabled sinks (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-562, T-563, T-564, T-565, T-566 | commit f33d6e2; ADR-065; event 0.12.0; GraphQL 1.38.0; docs/evidence/int-notifications.md; docs/evidence/console/integrations-notify-{en,ar}.png | 2026-10-22 | 2026-11-10 |  |
@@ -213,6 +213,8 @@
 | REQ-CORE-020 | CORE | Reconciliation | Outbox claim safe for concurrent dispatchers, and the concurrent-worker measurement | dispatchOnce claims with read-then-update, so two dispatchers on one database deliver the same rows. Claim with FOR UPDATE SKIP LOCKED, then measure the scale-1 replay with RECONCILER.resultsConcurrency workers and find the dispatch target that slows as the stores grow (ADR-046). | Two dispatchers on one database deliver every outbox row exactly once (integration test); the scale-1 replay with concurrent workers is measured against PERF_BUDGETS and recorded in docs/evidence/reconciler-scale.md. | P1 | Done |  | REQ-CORE-013 | ADR-046 | T-487, T-488, T-489 | docs/evidence/reconciler-scale.md, docs/evidence/discovery-sweep.json, ADR-050, migrations 0035/0036; docs/evidence/reconciler-scale.md (scale-1 with two dispatchers: 34.0 min, 7.55 min per 10k devices, dispatch 646 s for 2,027,572 events, stores consistent); docs/evidence/assistant-eval.json 41/41 | 2026-11-07 | 2026-11-10 | Scale-1 measurement done 2026-11-11 on the encrypted, TLS-only stack. |
 | REQ-PERF-006 | PERF | Added | Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) |  | k6 telemetry-budget on the scale-1 tenant (504k fleet rows), 8 VUs: p95 under PERF_BUDGETS.screenInteractionP95Ms (was 130 ms on 2026-11-08). | P2 | Not started |  |  | §Performance architecture |  |  | 2026-11-08 | 2026-11-08 |  |
 | REQ-CORE-021 | CORE | Added | Reconciler updates relationship attributes on re-observation |  | A relationship observed again with changed attributes (an LLDP link's speed, a cord's outlet) updates the stored attributes and emits an update event through the outbox to Postgres, Memgraph and ClickHouse; unchanged re-observations stay no-ops; integration test against the compose stack; guard passes. | P1 | Done | Claude |  | CLAUDE.md §8; ADR-059 consequences | T-544, T-545 | commit eb2f89d; event 0.11.0 openmap.relationship.updated; reconcile.test.ts re-observation case; relationships.integration.test.ts against compose Postgres; CONTRACTS.md row; ADR-059 consequence closed | 2026-11-09 | 2026-11-09 |  |
+| REQ-UI-037 | UI | Added | Screen · Digital twin drill-down: rack to device, components, hypervisor and VMs, OS, databases, applications, business services, network, storage and security |  | From the 3D twin an operator picks a rack, then a device in it (in the scene or the rack's list), and drills through every relationship the CMDB holds: hardware components; the hypervisor and the VMs and containers it runs; the operating system; databases; applications and software; the business services it supports (through the graph, not only direct links); network (interfaces, ports, IPs, subnets, VLANs, connected switches); storage; security (vulnerabilities, firewall rules, certificates); power and location. A breadcrumb returns to any level; each level links to the CMDB and can focus the dependency layers. en and ar, RTL screenshots; unit tests for the grouping; e2e on the real stack; Lighthouse budget held. | P0 | Done |  |  | CAPABILITY-MAP §9 | T-660, T-661, T-662 | docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; e2e twin-drill.spec.ts en+ar green on the dev stack; docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; commits bf61fcf 01d1353; T-662 e2e green en+ar in CI run 43215435213 | 2026-11-12 | 2026-11-12 |  |
+| REQ-PERF-007 | PERF | Added | The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread |  | The twin's canvas is transferred to a worker that runs three.js and react-three-fiber; pointer, wheel and resize events are forwarded, selection, hover, cursor and projected label positions come back; labels are a DOM overlay. Browsers without OffscreenCanvas fall back to the in-page canvas with the same scene. The twin's Lighthouse performance stays within budget on a GPU-less host (the CI runner, median of three). Unit and e2e tests (en, ar) pass. | P1 | Done |  |  | CLAUDE.md §9 (graph rendering in a Web Worker); REQ-UI-029 | T-663, T-121, T-662 | docs/adr/ADR-077-twin-renders-in-a-worker.md: dev host 4x CPU slowdown TBT 800->68 ms, performance 0.73->1.0; e2e twin + drill en/ar green; awaiting the CI runner's Lighthouse; docs/adr/ADR-077-twin-renders-in-a-worker.md (dev host, 4x CPU slowdown: TBT 800->68 ms, performance 0.73->1.0); CI run 43731924138 (0b812f7) green end to end incl. Lighthouse median of three on the GPU-less runner; commit 69795d8 | 2026-11-15 | 2026-11-15 |  |
 ## Sheet: Workstreams
 | ID | Name | Scope | Lead | Requirement count | Done count | % complete |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -223,11 +225,11 @@
 | IPAM | IPAM, DNS and DHCP | IPAM, DNS, DHCP, network, Onboarding and digital twin |  | 7 | 7 | 100 |
 | DCIM | DCIM: racks, power, cooling, cabling | IPAM, DNS, DHCP, network, DCIM, Onboarding and digital twin |  | 9 | 9 | 100 |
 | BSM | Business service management | Application dependency mapping and business services, Runbooks, BSM, Added |  | 8 | 8 | 100 |
-| UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 36 | 33 | 92 |
+| UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 35 | 95 |
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
 | INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 13 | 68 |
-| QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 3 | 60 |
-| PERF | Performance budgets | Budgets, Platform, Added |  | 6 | 5 | 83 |
+| QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 4 | 80 |
+| PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 6 | 86 |
 | SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts |  | 13 | 12 | 92 |
 ## Sheet: Components
 | Name | Layer | Version pinned | Licence | Runs as | Air-gap ready | Replaced-by option |
@@ -259,8 +261,8 @@
 | --- | --- | --- | --- | --- |
 | ci | packages/contracts/src/ci.ts | 0.12.0 |  | ADR-067 |
 | collector | packages/contracts/src/collector.ts | 0.11.0 |  | ADR-064 |
-| event | packages/contracts/src/event.ts | 0.12.0 |  | ADR-065 |
-| graphql | packages/contracts/graphql/schema.graphql | 1.40.0 |  | ADR-067 |
+| event | packages/contracts/src/event.ts | 0.13.0 |  | ADR-078 |
+| graphql | packages/contracts/graphql/schema.graphql | 1.49.0 |  | ADR-078 |
 | asset | packages/contracts/src/asset.ts | 0.1.0 |  | ADR-002 |
 | impact | packages/contracts/src/impact.ts | 1.2.0 |  | ADR-048 |
 | integration | packages/contracts/src/integration.ts | 0.1.0 |  | ADR-002 |
@@ -275,6 +277,7 @@
 | ADR-005 | Infrastructure plans with BOM replace purchase orders | Accepted | 2026-10-22 | docs/adr/ADR-005-plans-not-purchase-orders.md |
 | ADR-006 | `@peculiar/x509` for Node certificate issuance | Accepted | 2026-11-10 | docs/adr/ADR-006-node-pki-library.md |
 | ADR-025 | Sites and connectivity: continuous link probes and HA / DR readiness rules | Accepted | 2026-11-08 | docs/adr/ADR-025-sites-connectivity-readiness.md |
+| ADR-026 | The embedded analytics performance floor states Superset's own cost | Superseded | 2026-11-05 | docs/adr/ADR-026-embedded-analytics-floor.md |
 | ADR-044 | The synthetic estate identifies and links CIs the way the collectors do | Accepted | 2026-11-07 | docs/adr/ADR-044-estate-follows-collector-identities.md |
 | ADR-045 | Reconciliation resolves `*Ref` values and scopes issuer-bound global keys | Accepted | 2026-11-07 | docs/adr/ADR-045-identity-refs-and-scoped-keys.md |
 | ADR-046 | Reconciliation at full scale: identity tokens, code counters and concurrent dispatch | Accepted | 2026-11-07 | docs/adr/ADR-046-reconciliation-at-full-scale.md |
@@ -299,6 +302,9 @@
 | ADR-066 | Backup and restore: logical backups of the stores of record, derived stores rebuilt | Accepted | 2026-11-10 | docs/adr/ADR-066-backup-and-restore.md |
 | ADR-067 | Encryption at rest: production OpenBao, Percona pg_tde, field encryption through OpenBao Transit | Accepted | 2026-11-10 | docs/adr/ADR-067-encryption-at-rest-and-production-openbao.md |
 | ADR-068 | Encryption in transit: an internal services CA in OpenBao, TLS to every store | Accepted | 2026-11-10 | docs/adr/ADR-068-encryption-in-transit.md |
+| ADR-076 | An embedded screen's shell is held to the console floor; the embedded application's pass is reported | Accepted | 2026-11-14 | docs/adr/ADR-076-embedded-screens-shell-judged.md |
+| ADR-077 | The digital twin renders in a Web Worker on an OffscreenCanvas | Accepted | 2026-11-15 | docs/adr/ADR-077-twin-renders-in-a-worker.md |
+| ADR-078 | Standard reports and scheduled exports | Accepted | 2026-12-02 | docs/adr/ADR-078-standard-reports-scheduled-exports.md |
 ## Sheet: Risks
 | ID | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -404,7 +410,7 @@
 | T-117 | unit | REQ-UI-024, REQ-UI-020 | 2026-11-04 | Pass | 0 |
 | T-118 | unit | REQ-UI-024 | 2026-11-04 | Pass | 0 |
 | T-120 | unit | REQ-UI-028, REQ-UI-029 | 2026-11-04 | Pass | 0 |
-| T-121 | unit | REQ-UI-028, REQ-UI-029 | 2026-11-04 | Pass | 0 |
+| T-121 | unit | REQ-UI-028, REQ-UI-029, REQ-PERF-007 | 2026-11-04 | Pass | 0 |
 | T-119 | unit | REQ-UI-029 | 2026-11-04 | Pass | 0 |
 | T-122 | unit | REQ-BSM-003, REQ-UI-013 | 2026-11-04 | Pass | 0 |
 | T-123 | unit | REQ-UI-030, REQ-UI-032 | 2026-11-04 | Pass | 0 |
@@ -794,6 +800,14 @@
 | T-657 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-658 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-659 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
+| T-660 | unit | REQ-UI-037 | 2026-11-12 | Pass | 0 |
+| T-661 | unit | REQ-UI-037 | 2026-11-12 | Pass | 0 |
+| T-662 | unit | REQ-UI-037, REQ-PERF-007 | 2026-11-12 | Pass | 0 |
+| T-663 | unit | REQ-PERF-007 | 2026-11-15 | Pass | 0 |
+| T-664 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
+| T-665 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
+| T-666 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
+| T-667 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -841,11 +855,14 @@
 | 2026-11-10 | REQ-SEC-011 encryption at rest complete: pg_tde PostgreSQL (compose+Helm), Transit field encryption, encrypted backup sets, ClickHouse encrypted disk; collation fix; budgets re-measured on the encrypted stack |  |  |  |
 | 2026-11-10 | REQ-SEC-011: ADR-067 steps 3-6 (pg_tde, field encryption, encrypted backups, encrypted ClickHouse) and ADR-068 TLS for PostgreSQL and ClickHouse under an OpenBao services CA |  |  |  |
 | 2026-11-10 | Checkpoint 47: SEC-011 TLS for Valkey, Memgraph, Meilisearch and OpenBao (compose and Helm, dev stack moved, kind verified); seven P1 rows merged (IPAM-007, SEC-012, PERF-005, INT-011, INT-012, INT-016 Done; INT-017 Blocked); Helm install faults fixed; backup retention by age; host tools on 127.0.0.1; integration and e2e en/ar green on the TLS stack. |  |  |  |
+| 2026-11-12 | CI green end to end (run 43215435213): integration, e2e, kind, perf fixed from run annotations; REQ-QA-004 Done; REQ-UI-037 twin drill-down Done; layout-shift, bundle and ARIA fixes; plaintext volumes kept per Syed |  |  |  |
+| 2026-11-15 | ADR-076 (Analytics shell judged, Superset pass reported); REQ-PERF-007 Done (twin renders in a worker, ADR-077, TBT 800->68 ms at 4x); CI fixes (image build retries, Lighthouse causes, assistant timeout); CI green run 43731924138 |  |  |  |
+| 2026-12-02 | Checkpoint 50: REQ-UI-021 standard reports and scheduled exports Done (ADR-078; GraphQL 1.49.0, event 0.13.0, migration 0053; T-664..T-667). Docker Desktop DNS proxy down; images built with buildx --add-host. |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-11-11T15:55:13.125Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T09:10:08.778Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 7 | 0 | 31 | 3 | 169 |  |  |
+| All | 6 | 0 | 31 | 2 | 173 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -854,15 +871,15 @@
 | IPAM | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
 | DCIM | 0 | 0 | 0 | 0 | 9 | 9 | 100 |
 | BSM | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
-| UI | 3 | 0 | 0 | 0 | 33 | 36 | 92 |
+| UI | 2 | 0 | 0 | 0 | 35 | 37 | 95 |
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | INT | 3 | 0 | 2 | 1 | 13 | 19 | 68 |
-| QA | 0 | 0 | 1 | 1 | 3 | 5 | 60 |
-| PERF | 1 | 0 | 0 | 0 | 5 | 6 | 83 |
+| QA | 0 | 0 | 1 | 0 | 4 | 5 | 80 |
+| PERF | 1 | 0 | 0 | 0 | 6 | 7 | 86 |
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
-| P0 | 0 | 0 | 27 | 1 | 96 | 124 |  |
-| P1 | 3 | 0 | 4 | 2 | 73 | 82 |  |
+| P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
+| P1 | 2 | 0 | 4 | 2 | 75 | 83 |  |
 | P2 | 4 | 0 | 0 | 0 | 0 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
@@ -875,6 +892,9 @@
 | 2026-11-09 | 152 |  |  |  |  |  |  |
 | 2026-11-10 | 167 |  |  |  |  |  |  |
 | 2026-11-11 | 169 |  |  |  |  |  |  |
+| 2026-11-12 | 171 |  |  |  |  |  |  |
+| 2026-11-15 | 172 |  |  |  |  |  |  |
+| 2026-12-02 | 173 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |
@@ -914,3 +934,4 @@
 | REQ-PERF-004 10000 devices discovered in under 15 minutes | Done |  |  |  |  |  |  |
 | REQ-PERF-005 Health and performance of the platform itself | Done |  |  |  |  |  |  |
 | REQ-PERF-006 Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) | Not started |  |  |  |  |  |  |
+| REQ-PERF-007 The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread | Done |  |  |  |  |  |  |
