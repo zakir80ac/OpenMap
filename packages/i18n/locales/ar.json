@@ -3907,5 +3907,14 @@
   "doql.saved.update": "تحديث الاستعلام",
   "doql.saved.new": "حفظ كاستعلام جديد",
   "doql.saved.delete": "حذف",
-  "doql.saved.deleteOf": "حذف الاستعلام المحفوظ {name}"
+  "doql.saved.deleteOf": "حذف الاستعلام المحفوظ {name}",
+  "analytics.dashboards": "لوحات المعلومات",
+  "analytics.dashboard.estate": "البنية",
+  "analytics.dashboard.estate.description": "عمليات الاكتشاف، وعناصر التهيئة حسب الطبقة عبر الزمن، وصحة الخدمات، وإجراءات التدقيق، وأحداث المنصة.",
+  "analytics.dashboard.inventory": "الجرد",
+  "analytics.dashboard.inventory.description": "عناصر التهيئة الآن: الإجماليات والطبقات ودورة الحياة والأنواع والمجمّعات التي وجدتها.",
+  "analytics.dashboard.capacity": "السعة",
+  "analytics.dashboard.capacity.description": "استخدام الشبكات الفرعية، وسحب الطاقة في الخزائن، ومعالج المضيفات، عبر الزمن ومرتبة.",
+  "analytics.dashboard.services": "صحة الخدمات",
+  "analytics.dashboard.services.description": "صحة خدمات الأعمال عبر الزمن، والخدمات الأقل رصيداً في اتفاقية مستوى الخدمة والأدنى درجة."
 }

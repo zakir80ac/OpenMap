@@ -1,4 +1,4 @@
-# REQ-CORE-006 — OpenMap GraphQL contract, version 1.50.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
+# REQ-CORE-006 — OpenMap GraphQL contract, version 1.51.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
 # Served by apps/api (Mercurius). Breaking changes require an ADR and a tracker row.
 
 scalar DateTime
@@ -2414,7 +2414,17 @@ input ReportScheduleInput {
 
 # REQ-UI-017 (ADR-012) — what the console needs to embed the tenant's Superset dashboard: a guest token carrying
 # row-level security on tenant_id, the dashboard's embedded id and the Superset origin browsers reach.
+"""REQ-UI-023 (ADR-080): the BI dashboards the Analytics screen embeds (Insights+)."""
+enum AnalyticsDashboard {
+  estate
+  inventory
+  capacity
+  services
+}
+
 type AnalyticsEmbed {
+  "REQ-UI-023: the dashboard this token opens."
+  dashboard: AnalyticsDashboard!
   supersetUrl: String!
   dashboardId: String!
   token: String!
@@ -3343,7 +3353,10 @@ type Query {
   integrationDeliveries(integrationId: UUID!, first: Int = 50): [IntegrationDelivery!]!
   "REQ-INT-012: alerts received from monitoring integrations; unresolvedOnly lists those no CI was found for."
   monitoringAlerts(status: MonitoringAlertStatus, unresolvedOnly: Boolean, first: Int = 100): MonitoringAlerts!
-  analyticsEmbed: AnalyticsEmbed!
+  "REQ-UI-023 (ADR-080): the BI dashboards there are, the default first."
+  analyticsDashboards: [AnalyticsDashboard!]!
+  "A guest token for one dashboard (the estate dashboard when none is named), pinned to the tenant."
+  analyticsEmbed(dashboard: AnalyticsDashboard): AnalyticsEmbed!
   "REQ-UI-021: the standard reports, their columns and day parameter."
   reportCatalogue: [ReportDefinition!]!
   "REQ-UI-021: a standard report computed now (its first rows and total)."

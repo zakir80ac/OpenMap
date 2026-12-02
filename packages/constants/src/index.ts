@@ -1127,6 +1127,15 @@ export const ANALYTICS = {
   databaseName: 'OpenMap ClickHouse',
   dashboardSlug: 'openmap-estate',
   dashboardTitle: 'OpenMap estate analytics',
+  /** REQ-UI-023 (ADR-080): the Insights+ dashboards beside the estate one, by contract id (ANALYTICS_DASHBOARDS). */
+  dashboards: {
+    inventory: { slug: 'openmap-inventory', title: 'OpenMap inventory' },
+    capacity: { slug: 'openmap-capacity', title: 'OpenMap capacity' },
+    services: { slug: 'openmap-services', title: 'OpenMap service health' },
+  },
+  /** Series a ranked time chart shows (the busiest subnets, racks), and rows a ranked table shows. */
+  topSeries: 10,
+  topRows: 25,
   /** Superset role the guest token assumes; the provisioner grants it Gamma's permissions once. */
   guestRole: 'OpenMapEmbedded',
   templateRole: 'Gamma',
@@ -2494,8 +2503,10 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * `upsertReportSchedule`, `deleteReportSchedule`, `runReportSchedule`.
    * 1.50.0 (REQ-UI-022, ADR-079): `DoqlColumn`, `DoqlView`, `DoqlResult`, `DoqlQuery`, `DoqlQueryInput`; queries
    * `doqlSchema`, `runDoql`, `doqlQueries`; mutations `saveDoqlQuery`, `deleteDoqlQuery`.
+   * 1.51.0 (REQ-UI-023, ADR-080): enum `AnalyticsDashboard`, `AnalyticsEmbed.dashboard`, query `analyticsDashboards`,
+   * `analyticsEmbed(dashboard)`.
    */
-  graphql: '1.50.0',
+  graphql: '1.51.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.

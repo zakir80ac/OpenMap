@@ -1,12 +1,14 @@
 'use client';
-// REQ-UI-017 — Analytics: the tenant's Superset dashboard embedded through the Superset embedded SDK. The API hands
+// REQ-UI-017 REQ-UI-023 — Analytics (Insights+): the tenant's Superset BI dashboards (estate, inventory, capacity,
+// service health; ADR-080), one at a time, chosen above the frame, embedded through the Superset embedded SDK. The API hands
 // the browser a short-lived guest token whose row-level-security clause pins tenant_id (`analyticsEmbed`); the SDK
 // mounts the dashboard in a sandboxed iframe and asks for a fresh token before each one expires. Nothing of the
 // warehouse is reachable from the browser except through that token.
 import { embedDashboard, type EmbeddedDashboard } from '@superset-ui/embedded-sdk';
 import { useQuery } from '@tanstack/react-query';
-import type { Locale } from '@openmap/i18n';
-import { Card, SectionTitle, Tag } from '@openmap/ui';
+import { ANALYTICS_DASHBOARDS, DEFAULT_ANALYTICS_DASHBOARD, type AnalyticsDashboardId } from '@openmap/contracts';
+import type { Locale, MessageKey } from '@openmap/i18n';
+import { Card, SectionTitle, Segmented, Tag } from '@openmap/ui';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/common/controls';
 import { QueryState } from '@/components/common/QueryState';
@@ -28,7 +30,8 @@ export interface AnalyticsViewInternalProps extends AnalyticsViewProps {
 export function AnalyticsView({ locale, embed = embedDashboard }: AnalyticsViewInternalProps): ReactNode {
   const t = useT();
   const mount = useRef<HTMLDivElement | null>(null);
-  const handshake = useQuery(analyticsEmbedQuery());
+  const [board, setBoard] = useState<AnalyticsDashboardId>(DEFAULT_ANALYTICS_DASHBOARD);
+  const handshake = useQuery(analyticsEmbedQuery(board));
   const [embedError, setEmbedError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const data = handshake.data;
@@ -47,7 +50,7 @@ export function AnalyticsView({ locale, embed = embedDashboard }: AnalyticsViewI
       supersetDomain: data.supersetUrl,
       mountPoint: node,
       // The first token came with the handshake; every later one is minted on demand, scoped to this tenant.
-      fetchGuestToken: () => fetchAnalyticsEmbed().then((e) => e.token),
+      fetchGuestToken: () => fetchAnalyticsEmbed(data.dashboard).then((e) => e.token),
       dashboardUiConfig: { hideTitle: true, hideChartControls: false, filters: { visible: true, expanded: false } },
       iframeTitle: t('analytics.iframeTitle'),
     })
@@ -91,6 +94,17 @@ export function AnalyticsView({ locale, embed = embedDashboard }: AnalyticsViewI
         {t('analytics.title')}
       </SectionTitle>
       <Card padding="16" className="flex min-h-[70vh] flex-col gap-om-10">
+        <div className="flex flex-wrap items-center justify-between gap-om-10">
+          <Segmented
+            label={t('analytics.dashboards')}
+            value={board}
+            onChange={(v) => {
+              setBoard(v);
+            }}
+            options={ANALYTICS_DASHBOARDS.map((id) => ({ value: id, label: t(('analytics.dashboard.' + id) as MessageKey) }))}
+          />
+          <p className="text-om-xs text-om-secondary">{t(('analytics.dashboard.' + board + '.description') as MessageKey)}</p>
+        </div>
         <div className="flex flex-wrap items-center gap-om-8 text-om-xs text-om-secondary">
           <Icon name="analytics" className="size-4 text-om-cyan" />
           <span>{t('analytics.scope')}</span>

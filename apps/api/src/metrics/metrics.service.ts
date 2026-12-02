@@ -103,6 +103,8 @@ export class MetricsService {
   readonly duration: Histogram<'operation' | 'status'>;
   readonly auditEntries: Counter<'action'>;
   readonly analyticsTokens: Counter<string>;
+  /** REQ-UI-023 (ADR-080): guest tokens minted, by BI dashboard. */
+  readonly analyticsDashboardViews: Counter<'dashboard'>;
   readonly clickhouseQueries: Counter<'query' | 'status'>;
   /** REQ-AI-007 — assistant questions by classified intent and outcome (answered, clarified, failed). */
   readonly assistantQuestions: Counter<'intent' | 'outcome'>;
@@ -176,6 +178,7 @@ export class MetricsService {
       labelNames: ['action'],
       registers: [this.registry],
     });
+    this.analyticsDashboardViews = new Counter({ name: 'openmap_analytics_dashboard_views_total', help: 'Analytics guest tokens minted, by dashboard (REQ-UI-023)', labelNames: ['dashboard'], registers: [this.registry] });
     this.analyticsTokens = new Counter({
       name: ANALYTICS_TOKENS_METRIC,
       help: 'Superset guest tokens minted for embedded analytics',

@@ -1,14 +1,14 @@
 # OpenMap tracker summary
 
-Generated 2026-12-02T09:42:03.898Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
+Generated 2026-12-02T10:06:28.771Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
 
 | Status | Count |
 | --- | ---: |
-| Not started | 5 |
+| Not started | 4 |
 | In progress | 0 |
 | Blocked | 31 |
 | In review | 2 |
-| Done | 174 |
+| Done | 175 |
 | **Total** | **212** |
 
 ## By workstream
@@ -22,7 +22,7 @@ Generated 2026-12-02T09:42:03.898Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | IPAM | 7 | 7 | 0 | 0 | 100% |
 | DCIM | 9 | 9 | 0 | 0 | 100% |
 | BSM | 8 | 8 | 0 | 0 | 100% |
-| UI | 37 | 36 | 0 | 0 | 97% |
+| UI | 37 | 37 | 0 | 0 | 100% |
 | AI | 8 | 8 | 0 | 0 | 100% |
 | INT | 19 | 13 | 0 | 2 | 68% |
 | QA | 5 | 4 | 0 | 1 | 80% |
@@ -68,7 +68,6 @@ Generated 2026-12-02T09:42:03.898Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 
 ## Next up
 
-- REQ-UI-023 [P1] Insights+ BI
 - REQ-INT-010 [P2] ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell
 - REQ-INT-013 [P2] Infrastructure as code: Terraform provider, Pulumi
 - REQ-INT-015 [P2] Finance/procurement: SAP, Oracle, Coupa, QuickBooks

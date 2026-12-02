@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 standard reports and REQ-UI-022 DOQL Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 reports, REQ-UI-022 DOQL and REQ-UI-023 Insights+ Done)
 
 ### What changed
 
@@ -46,6 +46,22 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
     - Saved queries are in Postgres (migration 0054) and audited.
   - **Why not Superset SQL Lab:** guest tokens cannot open it, and its row-level security does not apply to raw SQL.
   - **Tests.** T-668 contracts unit, T-669 integration, T-670 view (en, ar), T-671 e2e (en, ar, with REST).
+- **REQ-UI-023 (Done, ADR-080): Insights+, a library of tenant-scoped BI dashboards in the embedded Superset.**
+  - **Dashboards.** Estate (unchanged), plus:
+    - **Inventory:** totals, by layer, by lifecycle, by layer and type, by collector.
+    - **Capacity:** subnet daily peak, busiest subnets, rack draw, racks by peak, host CPU, busiest hosts.
+    - **Service health:** over time, lowest SLA budget, states, lowest score.
+  - **Provisioning.** All are provisioned idempotently by slug on the first embed.
+  - **Datasets.** The new virtual datasets all name `tenant_id`, so the guest token's row filter applies, and join
+    display names where charts rank.
+  - **Contract and console.** GraphQL 1.51.0: `AnalyticsDashboard`, `analyticsDashboards`,
+    `analyticsEmbed(dashboard)`. The Analytics screen has a segmented dashboard picker with descriptions.
+  - **Theme fix.** The dashboard CSS now themes Superset's big-number figure, which was black on the dark surface.
+  - **Tests.** T-672 view (en, ar), T-673 spec unit, T-674 datasets on ClickHouse, T-675 e2e (en, ar) on the full
+    stack with Superset.
+  - **Found, not fixed (follow-up):** `power_by_rack_hourly` is empty.
+    - Its materialised view reads `labels['rack_id']`, but the collectors label power samples `rack` (the rack name).
+    - The capacity dashboard reads the raw samples instead.
 - **Dev host.**
   - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
     work. The compose build therefore fails at corepack's pnpm download.
@@ -68,7 +84,7 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Next three
 
-1. REQ-UI-023: Insights+ BI.
+1. The `power_by_rack_hourly` rollup (the label mismatch above), with a backfill.
 2. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell).
 3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
    time, and it is why this build needed two more host entries).

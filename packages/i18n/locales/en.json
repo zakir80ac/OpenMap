@@ -3907,5 +3907,14 @@
   "doql.saved.update": "Update query",
   "doql.saved.new": "Save as a new query",
   "doql.saved.delete": "Delete",
-  "doql.saved.deleteOf": "Delete the saved query {name}"
+  "doql.saved.deleteOf": "Delete the saved query {name}",
+  "analytics.dashboards": "Dashboards",
+  "analytics.dashboard.estate": "Estate",
+  "analytics.dashboard.estate.description": "Discovery runs, CIs by layer over time, service health, audit actions and platform events.",
+  "analytics.dashboard.inventory": "Inventory",
+  "analytics.dashboard.inventory.description": "Configuration items now: totals, layers, lifecycle, types and the collectors that found them.",
+  "analytics.dashboard.capacity": "Capacity",
+  "analytics.dashboard.capacity.description": "Subnet utilisation, rack power draw and host CPU, over time and ranked.",
+  "analytics.dashboard.services": "Service health",
+  "analytics.dashboard.services.description": "Business service health over time, and the services with the least SLA budget and lowest scores."
 }

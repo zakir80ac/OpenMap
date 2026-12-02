@@ -3,7 +3,7 @@
 // plain async functions for mutations, every field list spelled once.
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 import { ASSETS, CONSOLE, type Locale } from '@openmap/constants';
-import type { AssetDataGap, CiLayer, DepreciationMethod } from '@openmap/contracts';
+import type { AnalyticsDashboardId, AssetDataGap, CiLayer, DepreciationMethod } from '@openmap/contracts';
 import { gql } from './graphql';
 import { CI_SUMMARY_FIELDS, type CiRef, type CiSummary, type JsonValue } from './queries';
 
@@ -795,6 +795,8 @@ export function sendTestNotification(id: string): Promise<boolean> {
 // ---------------------------------------------------------------------------------------------------------------
 
 export interface AnalyticsEmbed {
+  /** REQ-UI-023: the BI dashboard this token opens. */
+  dashboard: AnalyticsDashboardId;
   supersetUrl: string;
   dashboardId: string;
   token: string;
@@ -864,7 +866,7 @@ export const ASSISTANT_ANSWER_FIELDS =
   ' }';
 
 const ANALYTICS_EMBED_QUERY =
-  'query AnalyticsEmbed { analyticsEmbed { supersetUrl dashboardId token expiresInSeconds } }';
+  'query AnalyticsEmbed($dashboard: AnalyticsDashboard) { analyticsEmbed(dashboard: $dashboard) { dashboard supersetUrl dashboardId token expiresInSeconds } }';
 const ASK_ASSISTANT_MUTATION =
   'mutation AskAssistant($question: String!, $locale: String, $conversationId: UUID) { askAssistant(question: $question, locale: $locale, conversationId: $conversationId) { ' +
   ASSISTANT_ANSWER_FIELDS +
@@ -908,12 +910,12 @@ export function deleteConversation(id: string): Promise<boolean> {
   );
 }
 
-/** One embed handshake per mount; the SDK asks again through fetchAnalyticsEmbed before the token expires. */
-export function analyticsEmbedQuery() {
+/** One embed handshake per mount and dashboard; the SDK asks again through fetchAnalyticsEmbed before the token expires. */
+export function analyticsEmbedQuery(dashboard: AnalyticsDashboardId) {
   return queryOptions({
-    queryKey: ['analyticsEmbed'] as const,
+    queryKey: ['analyticsEmbed', dashboard] as const,
     queryFn: ({ signal }) =>
-      gql<{ analyticsEmbed: AnalyticsEmbed }>(ANALYTICS_EMBED_QUERY, {}, signal).then(
+      gql<{ analyticsEmbed: AnalyticsEmbed }>(ANALYTICS_EMBED_QUERY, { dashboard }, signal).then(
         (d) => d.analyticsEmbed,
       ),
     staleTime: 0,
@@ -921,8 +923,8 @@ export function analyticsEmbedQuery() {
   });
 }
 
-export function fetchAnalyticsEmbed(): Promise<AnalyticsEmbed> {
-  return gql<{ analyticsEmbed: AnalyticsEmbed }>(ANALYTICS_EMBED_QUERY, {}).then((d) => d.analyticsEmbed);
+export function fetchAnalyticsEmbed(dashboard: AnalyticsDashboardId): Promise<AnalyticsEmbed> {
+  return gql<{ analyticsEmbed: AnalyticsEmbed }>(ANALYTICS_EMBED_QUERY, { dashboard }).then((d) => d.analyticsEmbed);
 }
 
 export function askAssistant(
