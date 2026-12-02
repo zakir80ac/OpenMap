@@ -60,8 +60,8 @@
     "semantic_hash": "48edb1a904105edd8f7377430f94d8ff"
   },
   "packages/constants/src/index.ts": {
-    "mtime": 1796206238.7251015,
-    "ast_hash": "1e7d77a404a9d83ca9860c07ff576629",
+    "mtime": 1796212654.0257356,
+    "ast_hash": "212645a7a68f45b34bfe3260b9f8ba8b",
     "semantic_hash": ""
   },
   "packages/constants/tsconfig.json": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/STATE.md": {
-    "mtime": 1796209837.6690176,
-    "ast_hash": "1eff41f0a3f2eecdbbc3641ae4e137cd",
+    "mtime": 1796214036.7748375,
+    "ast_hash": "db2314ad9662bf289b634c2fa46c38a9",
     "semantic_hash": ""
   },
   "docs/adr/ADR-001-monorepo-tooling.md": {
@@ -395,8 +395,8 @@
     "semantic_hash": "03302e16c34b747e0c05ce2fe7322a02"
   },
   "graphify-out/converted/OpenMap-Tracker_d0198e2e.md": {
-    "mtime": 1796209884.0902224,
-    "ast_hash": "853fe62218c6e4327683fa16bb93ec66",
+    "mtime": 1796214079.791903,
+    "ast_hash": "04322c8f614d4406d6f0e2eb6d3970ad",
     "semantic_hash": ""
   },
   "lefthook.yml": {
@@ -2045,8 +2045,8 @@
     "semantic_hash": "6e9a52b478a6597295424e0f137808e2"
   },
   "docs/TRACKER-SUMMARY.md": {
-    "mtime": 1796209841.4565766,
-    "ast_hash": "a4bb5e9b21c0693873201eabbaf0ab86",
+    "mtime": 1796214040.5482798,
+    "ast_hash": "eb8385bf9f224640c28ac1f33a4563ff",
     "semantic_hash": ""
   },
   "packages/db/clickhouse/README.md": {
@@ -3905,8 +3905,8 @@
     "semantic_hash": "1ce55f6ae6d65c88edfeffd59e76f15a"
   },
   "apps/api/src/db/clickhouse.service.ts": {
-    "mtime": 1796203253.3405347,
-    "ast_hash": "0242b441e86c84c4aaef9dfd87033ef2",
+    "mtime": 1796211955.2843132,
+    "ast_hash": "9f4ab8cb5beecaca99efe7b8e2f03396",
     "semantic_hash": ""
   },
   "apps/console/src/components/cmdb/CmdbView.test.tsx": {
@@ -8335,19 +8335,19 @@
     "semantic_hash": "eae20640355ef63645770085a26836a6"
   },
   "apps/api/src/telemetry/telemetry.resolver.ts": {
-    "mtime": 1794119280.9986281,
-    "ast_hash": "ad04fc6d80b933822594081fdcd0ab7e",
-    "semantic_hash": "ad04fc6d80b933822594081fdcd0ab7e"
+    "mtime": 1796211402.2694798,
+    "ast_hash": "d95b8f467132738844473fdcc922b372",
+    "semantic_hash": ""
   },
   "apps/api/src/telemetry/telemetry.service.test.ts": {
-    "mtime": 1794120449.1298096,
-    "ast_hash": "bfcf5fd30d640961b5ff37ea632eb9f7",
-    "semantic_hash": "bfcf5fd30d640961b5ff37ea632eb9f7"
+    "mtime": 1796212669.2482462,
+    "ast_hash": "941024d9a60b7bd61741860f9df8eb54",
+    "semantic_hash": ""
   },
   "apps/api/src/telemetry/telemetry.service.ts": {
-    "mtime": 1794120424.4215271,
-    "ast_hash": "3000519c6c78c98f117bd9c21fe145a7",
-    "semantic_hash": "3000519c6c78c98f117bd9c21fe145a7"
+    "mtime": 1796213989.3940659,
+    "ast_hash": "f43430c4c533f14ddf46825e6b670745",
+    "semantic_hash": ""
   },
   "apps/console/e2e/telemetry.spec.ts": {
     "mtime": 1794119842.356119,
@@ -11197,6 +11197,31 @@
   "docs/adr/ADR-081-iac-provider-opentofu-pulumi.md": {
     "mtime": 1796209804.8259952,
     "ast_hash": "06b9e5241ae50ca57aefb6fa0c48ead3",
+    "semantic_hash": ""
+  },
+  "apps/api/src/telemetry/fleet-order.test.ts": {
+    "mtime": 1796213316.1233582,
+    "ast_hash": "7f53ec86b1018b0fee1e84d2810cc069",
+    "semantic_hash": ""
+  },
+  "apps/api/src/telemetry/fleet-order.ts": {
+    "mtime": 1796213251.193803,
+    "ast_hash": "3a6693cd87d7ef24cf5c6a62dfcee28c",
+    "semantic_hash": ""
+  },
+  "apps/api/src/telemetry/fleet-order.worker.ts": {
+    "mtime": 1796210613.0905366,
+    "ast_hash": "0187ca8cb2759f1c87d2e2863d81679f",
+    "semantic_hash": ""
+  },
+  "apps/api/src/telemetry/telemetry.resolver.test.ts": {
+    "mtime": 1796211460.0917501,
+    "ast_hash": "c5d84eb424c34fa90772dc26ff7bbcbb",
+    "semantic_hash": ""
+  },
+  "docs/evidence/perf-telemetry-fleet-scale1.md": {
+    "mtime": 1796213953.8421698,
+    "ast_hash": "24ca7aa1edf20f0f5776121a27e15415",
     "semantic_hash": ""
   }
 }

@@ -211,7 +211,7 @@
 | REQ-AI-008 | AI | Added | Conversational assistant: structured multi-level chat trained for OpenMap |  | Ask holds a multi-turn conversation over the estate: it classifies the intent (lookup, measurement, impact, change history, how-to, report), plans the retrieval across Postgres, Memgraph and ClickHouse, answers in prose with the figures and the CIs it used, offers follow-up questions, asks a clarifying question when the request is ambiguous, and never invents a figure (every number traces to a query shown on demand); conversations persist per user; a checked-in evaluation set of OpenMap questions runs in CI with an accuracy floor; en and ar | P0 | Done | Claude |  | Syed 2026-11-05; REQ-AI-007 | T-145, T-146, T-147, T-148, T-460, T-461, T-462 | commit f19125d; T-145 assistant unit 54/54; T-146 series skill 2/2 + evaluation 38/38 through GraphQL (docs/evidence/assistant-eval.json); T-147 AssistantView 14/14 en+ar; T-148 e2e assistant.spec.ts 3/3 en+ar; guard, i18n, contracts 1.5.0 ok; docs/evidence/assistant-conversations.md, docs/evidence/console/assistant-{followup,reloaded}-{en,ar}.png; commits f19125d aa8b415; ADR-028 increment two; docs/evidence/assistant-conversations.md; evaluation 38/38 (30 single, 4 multi-turn); docs/evidence/console/assistant-{followup,reloaded}-{en,ar}.png; 67e0c9f, 2a56a0a; eval 38/38 at scale 1 | 2026-11-05 | 2026-11-07 |  |
 | REQ-QA-005 | QA | Added | Simulated mode: vendor API simulators driven by the real collectors |  | tools/simulator serves each parked vendor's API (warranty, SaaS, hypervisors, cloud, out-of-band, storage, network, Windows, directory, feeds) from the synthetic estate over pinned TLS with real auth; 'simulator verify' builds and runs the real collector binaries against it and reports CIs, relationships and identity drift against the estate; 'simulator serve' keeps the simulators up and writes a job plan a Discovery Node can run; simulated evidence is labelled provenance=simulated and never closes a vendor row (ADR-042). | P1 | Done | Claude |  | §Quality engineering; CLAUDE.md §8 real data | T-350, T-351, T-352, T-358, T-359, T-446, T-448, T-454, T-455 | 8856e83, 2006332, 899522b, f78acbd; docs/evidence/simulated-mode.md (495/495 runs, contract checks on); full stack via profile simulated: warranty, SaaS, Pure through node-compose-01; ADR-042; 4812938, 554105a: drift judged with reconciler rules (schemas/ci-identity.json), relationship drift, aliases; identity drift 7,894 -> 284, relationship drift 524 -> 0, 495/495 (ADR-044); aab3f27: simulated mode identity drift 0 (from 284), 495/495 runs, docs/evidence/simulated-mode.md | 2026-11-07 | 2026-11-07 |  |
 | REQ-CORE-020 | CORE | Reconciliation | Outbox claim safe for concurrent dispatchers, and the concurrent-worker measurement | dispatchOnce claims with read-then-update, so two dispatchers on one database deliver the same rows. Claim with FOR UPDATE SKIP LOCKED, then measure the scale-1 replay with RECONCILER.resultsConcurrency workers and find the dispatch target that slows as the stores grow (ADR-046). | Two dispatchers on one database deliver every outbox row exactly once (integration test); the scale-1 replay with concurrent workers is measured against PERF_BUDGETS and recorded in docs/evidence/reconciler-scale.md. | P1 | Done |  | REQ-CORE-013 | ADR-046 | T-487, T-488, T-489 | docs/evidence/reconciler-scale.md, docs/evidence/discovery-sweep.json, ADR-050, migrations 0035/0036; docs/evidence/reconciler-scale.md (scale-1 with two dispatchers: 34.0 min, 7.55 min per 10k devices, dispatch 646 s for 2,027,572 events, stores consistent); docs/evidence/assistant-eval.json 41/41 | 2026-11-07 | 2026-11-10 | Scale-1 measurement done 2026-11-11 on the encrypted, TLS-only stack. |
-| REQ-PERF-006 | PERF | Added | Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) |  | k6 telemetry-budget on the scale-1 tenant (504k fleet rows), 8 VUs: p95 under PERF_BUDGETS.screenInteractionP95Ms (was 130 ms on 2026-11-08). | P2 | Not started |  |  | §Performance architecture |  |  | 2026-11-08 | 2026-11-08 |  |
+| REQ-PERF-006 | PERF | Added | Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) |  | k6 telemetry-budget on the scale-1 tenant (504k fleet rows), 8 VUs: p95 under PERF_BUDGETS.screenInteractionP95Ms (was 130 ms on 2026-11-08). | P2 | Done |  |  | §Performance architecture | T-681, T-682, T-683, T-684 | docs/evidence/perf-telemetry-fleet-scale1.md: k6 telemetry-budget on the 504,474-row scale-1 tenant p95 35-37 ms, median 17-18 ms (budget 100; was 275), event-loop lag max 0.04 s; T-681 orders equal comparators, T-682 snapshot-served ci fields, T-683 bounded rebuilds, T-684 candidate paging equals full sort+filter; telemetry integration test and console telemetry e2e (en, ar) pass on the rebuilt image | 2026-11-08 | 2026-12-02 |  |
 | REQ-CORE-021 | CORE | Added | Reconciler updates relationship attributes on re-observation |  | A relationship observed again with changed attributes (an LLDP link's speed, a cord's outlet) updates the stored attributes and emits an update event through the outbox to Postgres, Memgraph and ClickHouse; unchanged re-observations stay no-ops; integration test against the compose stack; guard passes. | P1 | Done | Claude |  | CLAUDE.md §8; ADR-059 consequences | T-544, T-545 | commit eb2f89d; event 0.11.0 openmap.relationship.updated; reconcile.test.ts re-observation case; relationships.integration.test.ts against compose Postgres; CONTRACTS.md row; ADR-059 consequence closed | 2026-11-09 | 2026-11-09 |  |
 | REQ-UI-037 | UI | Added | Screen · Digital twin drill-down: rack to device, components, hypervisor and VMs, OS, databases, applications, business services, network, storage and security |  | From the 3D twin an operator picks a rack, then a device in it (in the scene or the rack's list), and drills through every relationship the CMDB holds: hardware components; the hypervisor and the VMs and containers it runs; the operating system; databases; applications and software; the business services it supports (through the graph, not only direct links); network (interfaces, ports, IPs, subnets, VLANs, connected switches); storage; security (vulnerabilities, firewall rules, certificates); power and location. A breadcrumb returns to any level; each level links to the CMDB and can focus the dependency layers. en and ar, RTL screenshots; unit tests for the grouping; e2e on the real stack; Lighthouse budget held. | P0 | Done |  |  | CAPABILITY-MAP §9 | T-660, T-661, T-662 | docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; e2e twin-drill.spec.ts en+ar green on the dev stack; docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; commits bf61fcf 01d1353; T-662 e2e green en+ar in CI run 43215435213 | 2026-11-12 | 2026-11-12 |  |
 | REQ-PERF-007 | PERF | Added | The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread |  | The twin's canvas is transferred to a worker that runs three.js and react-three-fiber; pointer, wheel and resize events are forwarded, selection, hover, cursor and projected label positions come back; labels are a DOM overlay. Browsers without OffscreenCanvas fall back to the in-page canvas with the same scene. The twin's Lighthouse performance stays within budget on a GPU-less host (the CI runner, median of three). Unit and e2e tests (en, ar) pass. | P1 | Done |  |  | CLAUDE.md §9 (graph rendering in a Web Worker); REQ-UI-029 | T-663, T-121, T-662 | docs/adr/ADR-077-twin-renders-in-a-worker.md: dev host 4x CPU slowdown TBT 800->68 ms, performance 0.73->1.0; e2e twin + drill en/ar green; awaiting the CI runner's Lighthouse; docs/adr/ADR-077-twin-renders-in-a-worker.md (dev host, 4x CPU slowdown: TBT 800->68 ms, performance 0.73->1.0); CI run 43731924138 (0b812f7) green end to end incl. Lighthouse median of three on the GPU-less runner; commit 69795d8 | 2026-11-15 | 2026-11-15 |  |
@@ -230,7 +230,7 @@
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
 | INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 14 | 74 |
 | QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 4 | 80 |
-| PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 6 | 86 |
+| PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 7 | 100 |
 | SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts |  | 13 | 12 | 92 |
 ## Sheet: Components
 | Name | Layer | Version pinned | Licence | Runs as | Air-gap ready | Replaced-by option |
@@ -829,6 +829,10 @@
 | T-678 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
 | T-679 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
 | T-680 | unit | REQ-INT-013 | 2026-12-02 | Pass | 0 |
+| T-681 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
+| T-682 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
+| T-683 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
+| T-684 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -883,11 +887,12 @@
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-023 Insights+ Done (ADR-080; inventory, capacity and service-health dashboards beside the estate one, tenant row filter on every dataset; GraphQL 1.51.0; T-672..T-675). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-DCIM-010 added and Done: the dispatcher resolves power samples' rack names to rack ids so power_by_rack_hourly fills; ClickHouse migration 0005 backfilled history (T-676, T-677). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-INT-013 Done (ADR-081): OpenTofu/Terraform provider in Go (9 resources, 3 data sources) used by Pulumi through its bridge; automation clients carry the tenant, admin automation client added; CMDB text filter matches short codes; T-678..T-680. |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-PERF-006 Done: telemetry fleet p95 35-37 ms at 504k rows (was 275) via candidate orders, worker-thread sorting, snapshot-served ci fields, bounded rebuilds, compact fetches; T-681..T-684. |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T11:10:44.722Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T12:20:43.909Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 3 | 0 | 31 | 2 | 177 |  |  |
+| All | 2 | 0 | 31 | 2 | 178 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -900,12 +905,12 @@
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | INT | 2 | 0 | 2 | 1 | 14 | 19 | 74 |
 | QA | 0 | 0 | 1 | 0 | 4 | 5 | 80 |
-| PERF | 1 | 0 | 0 | 0 | 6 | 7 | 86 |
+| PERF | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
 | P1 | 0 | 0 | 4 | 2 | 78 | 84 |  |
-| P2 | 3 | 0 | 0 | 0 | 1 | 4 |  |
+| P2 | 2 | 0 | 0 | 0 | 2 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
 | 2026-11-01 | 82 |  |  |  |  |  |  |
@@ -919,7 +924,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 177 |  |  |  |  |  |  |
+| 2026-12-02 | 178 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |
@@ -958,5 +963,5 @@
 | REQ-PERF-003 Graph rendering at 60 fps | Done |  |  |  |  |  |  |
 | REQ-PERF-004 10000 devices discovered in under 15 minutes | Done |  |  |  |  |  |  |
 | REQ-PERF-005 Health and performance of the platform itself | Done |  |  |  |  |  |  |
-| REQ-PERF-006 Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) | Not started |  |  |  |  |  |  |
+| REQ-PERF-006 Telemetry fleet p95 under budget at the scale-1 estate (500k CIs) | Done |  |  |  |  |  |  |
 | REQ-PERF-007 The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread | Done |  |  |  |  |  |  |

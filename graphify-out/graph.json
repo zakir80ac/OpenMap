@@ -14412,11 +14412,19 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_db_clickhouse_service_clickhouseservice_querycompact",
+      "label": ".queryCompact()",
+      "file_type": "code",
+      "source_file": "apps/api/src/db/clickhouse.service.ts",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_db_clickhouse_service_clickhouseservice_command",
       "label": ".command()",
       "file_type": "code",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L50",
+      "source_location": "L69",
       "_origin": "ast"
     },
     {
@@ -14424,7 +14432,7 @@
       "label": ".insert()",
       "file_type": "code",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L65",
+      "source_location": "L84",
       "_origin": "ast"
     },
     {
@@ -14432,7 +14440,7 @@
       "label": ".onModuleDestroy()",
       "file_type": "code",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L69",
+      "source_location": "L88",
       "_origin": "ast"
     },
     {
@@ -34676,6 +34684,126 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_telemetry_fleet_order_test",
+      "label": "fleet-order.test.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_test_layers",
+      "label": "LAYERS",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_test_health",
+      "label": "HEALTH",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_test_sequence",
+      "label": "sequence()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_test_rows",
+      "label": "rows()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order",
+      "label": "fleet-order.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_fleetcolumns",
+      "label": "FleetColumns",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_fleetorders",
+      "label": "FleetOrders",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_line",
+      "label": "LINE",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_collator",
+      "label": "COLLATOR",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "label": "orderFleet()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_split",
+      "label": "split()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L104",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_mergebyposition",
+      "label": "mergeByPosition()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L123",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_transferables",
+      "label": "transferables()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L151",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_fleet_order_worker",
+      "label": "fleet-order.worker.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_telemetry_telemetry_integration_test",
       "label": "telemetry.integration.test.ts",
       "file_type": "code",
@@ -34724,6 +34852,30 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_telemetry_telemetry_resolver_test",
+      "label": "telemetry.resolver.test.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_resolver_test_allowed",
+      "label": "ALLOWED",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_resolver_test_infoof",
+      "label": "infoOf()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_telemetry_telemetry_resolver",
       "label": "telemetry.resolver.ts",
       "file_type": "code",
@@ -34736,7 +34888,7 @@
       "label": "filterSchema",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L11",
+      "source_location": "L12",
       "_origin": "ast"
     },
     {
@@ -34744,7 +34896,7 @@
       "label": "pageSchema",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L16",
+      "source_location": "L17",
       "_origin": "ast"
     },
     {
@@ -34752,7 +34904,7 @@
       "label": "TelemetryResolver",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L23",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -34776,7 +34928,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "_origin": "ast"
     },
     {
@@ -34784,7 +34936,31 @@
       "label": ".telemetryFleet()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L30",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_resolver_snapshot_ci_fields",
+      "label": "SNAPSHOT_CI_FIELDS",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_resolver_fleetcisummary",
+      "label": "FleetCiSummary",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L48",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_resolver_selectsonly",
+      "label": "selectsOnly()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L58",
       "_origin": "ast"
     },
     {
@@ -34792,7 +34968,7 @@
       "label": "FleetRowFieldsResolver",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L44",
+      "source_location": "L68",
       "_origin": "ast"
     },
     {
@@ -34812,11 +34988,19 @@
       "_origin": "ast"
     },
     {
+      "id": "info",
+      "label": "Info",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_telemetry_telemetry_resolver_fleetrowfieldsresolver_constructor",
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L45",
+      "source_location": "L69",
       "_origin": "ast"
     },
     {
@@ -34824,7 +35008,7 @@
       "label": ".ci()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L48",
+      "source_location": "L72",
       "_origin": "ast"
     },
     {
@@ -34848,7 +35032,7 @@
       "label": "rows",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L30",
+      "source_location": "L33",
       "_origin": "ast"
     },
     {
@@ -34856,7 +35040,7 @@
       "label": "snapshot()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L39",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -34864,7 +35048,7 @@
       "label": "all",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L43",
+      "source_location": "L46",
       "_origin": "ast"
     },
     {
@@ -34880,7 +35064,7 @@
       "label": "FleetRowView",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L27",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -34888,7 +35072,7 @@
       "label": "FleetFilter",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L46",
+      "source_location": "L56",
       "_origin": "ast"
     },
     {
@@ -34896,7 +35080,7 @@
       "label": "FleetPageView",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L52",
+      "source_location": "L62",
       "_origin": "ast"
     },
     {
@@ -34904,15 +35088,15 @@
       "label": "FleetSnapshot",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L62",
+      "source_location": "L72",
       "_origin": "ast"
     },
     {
-      "id": "apps_api_src_telemetry_telemetry_service_line",
-      "label": "LINE",
+      "id": "apps_api_src_telemetry_telemetry_service_textmatch",
+      "label": "TextMatch",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L79",
+      "source_location": "L103",
       "_origin": "ast"
     },
     {
@@ -34920,7 +35104,7 @@
       "label": "textMatches()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L82",
+      "source_location": "L115",
       "_origin": "ast"
     },
     {
@@ -34928,15 +35112,7 @@
       "label": "HEALTH_RANK",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L104",
-      "_origin": "ast"
-    },
-    {
-      "id": "apps_api_src_telemetry_telemetry_service_collator",
-      "label": "COLLATOR",
-      "file_type": "code",
-      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L105",
+      "source_location": "L137",
       "_origin": "ast"
     },
     {
@@ -34944,7 +35120,15 @@
       "label": "byRank()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L107",
+      "source_location": "L139",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_matchtext",
+      "label": "matchText()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L142",
       "_origin": "ast"
     },
     {
@@ -34952,7 +35136,23 @@
       "label": "fleetComparator()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L110",
+      "source_location": "L165",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_fleetcolumns",
+      "label": "fleetColumns()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L178",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
+      "label": "assembleSnapshot()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L208",
       "_origin": "ast"
     },
     {
@@ -34960,7 +35160,31 @@
       "label": "prepareSnapshot()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L123",
+      "source_location": "L250",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_refreshafterms",
+      "label": "refreshAfterMs()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L259",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_order_worker",
+      "label": "ORDER_WORKER",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L264",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_orderoffthread",
+      "label": "orderOffThread()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L270",
       "_origin": "ast"
     },
     {
@@ -34968,7 +35192,7 @@
       "label": "emptyCounts()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L151",
+      "source_location": "L287",
       "_origin": "ast"
     },
     {
@@ -34976,15 +35200,31 @@
       "label": "pageFleet()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L160",
+      "source_location": "L296",
       "_origin": "ast"
     },
     {
-      "id": "apps_api_src_telemetry_telemetry_service_latestrow",
-      "label": "LatestRow",
+      "id": "apps_api_src_telemetry_telemetry_service_candidates",
+      "label": "candidates()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L199",
+      "source_location": "L332",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_merged",
+      "label": "merged()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L344",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_textorder",
+      "label": "textOrder()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L365",
       "_origin": "ast"
     },
     {
@@ -34992,7 +35232,7 @@
       "label": "CiRow",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L206",
+      "source_location": "L387",
       "_origin": "ast"
     },
     {
@@ -35000,7 +35240,7 @@
       "label": "Entry",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L214",
+      "source_location": "L398",
       "_origin": "ast"
     },
     {
@@ -35008,7 +35248,7 @@
       "label": "TelemetryService",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L221",
+      "source_location": "L405",
       "_origin": "ast"
     },
     {
@@ -35024,7 +35264,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "_origin": "ast"
     },
     {
@@ -35032,7 +35272,7 @@
       "label": ".fleet()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L231",
+      "source_location": "L417",
       "_origin": "ast"
     },
     {
@@ -35040,7 +35280,7 @@
       "label": ".snapshot()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L236",
+      "source_location": "L422",
       "_origin": "ast"
     },
     {
@@ -35048,7 +35288,7 @@
       "label": ".evict()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L259",
+      "source_location": "L445",
       "_origin": "ast"
     },
     {
@@ -35056,7 +35296,7 @@
       "label": ".build()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L265",
+      "source_location": "L451",
       "_origin": "ast"
     },
     {
@@ -35064,7 +35304,15 @@
       "label": ".latest()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L301",
+      "source_location": "L501",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_telemetry_telemetry_service_telemetryservice_cachedcis",
+      "label": ".cachedCis()",
+      "file_type": "code",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L533",
       "_origin": "ast"
     },
     {
@@ -35072,7 +35320,7 @@
       "label": ".cis()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L323",
+      "source_location": "L558",
       "_origin": "ast"
     },
     {
@@ -35080,7 +35328,7 @@
       "label": ".health()",
       "file_type": "code",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L335",
+      "source_location": "L570",
       "_origin": "ast"
     },
     {
@@ -99838,7 +100086,7 @@
       "label": "UTILISATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L683",
+      "source_location": "L706",
       "_origin": "ast"
     },
     {
@@ -99846,7 +100094,7 @@
       "label": "WARRANTY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L711",
+      "source_location": "L734",
       "_origin": "ast"
     },
     {
@@ -99854,7 +100102,7 @@
       "label": "LIFECYCLE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L730",
+      "source_location": "L753",
       "_origin": "ast"
     },
     {
@@ -99862,7 +100110,7 @@
       "label": "SAAS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L780",
+      "source_location": "L803",
       "_origin": "ast"
     },
     {
@@ -99870,7 +100118,7 @@
       "label": "COMMERCIAL",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L790",
+      "source_location": "L813",
       "_origin": "ast"
     },
     {
@@ -99878,7 +100126,7 @@
       "label": "ASSETS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L803",
+      "source_location": "L826",
       "_origin": "ast"
     },
     {
@@ -99886,7 +100134,7 @@
       "label": "IPAM",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L842",
+      "source_location": "L865",
       "_origin": "ast"
     },
     {
@@ -99894,7 +100142,7 @@
       "label": "DCIM",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L850",
+      "source_location": "L873",
       "_origin": "ast"
     },
     {
@@ -99902,7 +100150,7 @@
       "label": "CAPACITY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L877",
+      "source_location": "L900",
       "_origin": "ast"
     },
     {
@@ -99910,7 +100158,7 @@
       "label": "SWITCH_PORTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L901",
+      "source_location": "L924",
       "_origin": "ast"
     },
     {
@@ -99918,7 +100166,7 @@
       "label": "VAULT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L919",
+      "source_location": "L942",
       "_origin": "ast"
     },
     {
@@ -99926,7 +100174,7 @@
       "label": "BACKUP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L941",
+      "source_location": "L964",
       "_origin": "ast"
     },
     {
@@ -99934,7 +100182,7 @@
       "label": "BACKUP_AWARENESS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L972",
+      "source_location": "L995",
       "_origin": "ast"
     },
     {
@@ -99942,7 +100190,7 @@
       "label": "NOTIFICATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L998",
+      "source_location": "L1021",
       "_origin": "ast"
     },
     {
@@ -99950,7 +100198,7 @@
       "label": "MONITORING",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1047",
+      "source_location": "L1070",
       "_origin": "ast"
     },
     {
@@ -99958,7 +100206,7 @@
       "label": "FIREWALL",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1090",
+      "source_location": "L1113",
       "_origin": "ast"
     },
     {
@@ -99966,7 +100214,7 @@
       "label": "VULNERABILITY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1108",
+      "source_location": "L1131",
       "_origin": "ast"
     },
     {
@@ -99974,7 +100222,7 @@
       "label": "SOFTWARE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1120",
+      "source_location": "L1143",
       "_origin": "ast"
     },
     {
@@ -99982,7 +100230,7 @@
       "label": "ANALYTICS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1126",
+      "source_location": "L1149",
       "_origin": "ast"
     },
     {
@@ -99990,7 +100238,7 @@
       "label": "DEVICE_FINGERPRINTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1199",
+      "source_location": "L1222",
       "_origin": "ast"
     },
     {
@@ -99998,7 +100246,7 @@
       "label": "ANOMALY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1306",
+      "source_location": "L1329",
       "_origin": "ast"
     },
     {
@@ -100006,7 +100254,7 @@
       "label": "CLOUD_ADVICE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1332",
+      "source_location": "L1355",
       "_origin": "ast"
     },
     {
@@ -100014,7 +100262,7 @@
       "label": "IDENTITY_FEDERATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1371",
+      "source_location": "L1394",
       "_origin": "ast"
     },
     {
@@ -100022,7 +100270,7 @@
       "label": "KEYCLOAK_PROVIDERS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1439",
+      "source_location": "L1462",
       "_origin": "ast"
     },
     {
@@ -100030,7 +100278,7 @@
       "label": "DNS_SYNC",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1462",
+      "source_location": "L1485",
       "_origin": "ast"
     },
     {
@@ -100038,7 +100286,7 @@
       "label": "CABLING",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1480",
+      "source_location": "L1503",
       "_origin": "ast"
     },
     {
@@ -100046,7 +100294,7 @@
       "label": "CLASSIFICATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1499",
+      "source_location": "L1522",
       "_origin": "ast"
     },
     {
@@ -100054,7 +100302,7 @@
       "label": "ASSISTANT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1512",
+      "source_location": "L1535",
       "_origin": "ast"
     },
     {
@@ -100062,7 +100310,7 @@
       "label": "IMPACT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1602",
+      "source_location": "L1625",
       "_origin": "ast"
     },
     {
@@ -100070,7 +100318,7 @@
       "label": "LINK_PROBE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1620",
+      "source_location": "L1643",
       "_origin": "ast"
     },
     {
@@ -100078,7 +100326,7 @@
       "label": "READINESS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1639",
+      "source_location": "L1662",
       "_origin": "ast"
     },
     {
@@ -100086,7 +100334,7 @@
       "label": "LINK_CIRCUITS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1669",
+      "source_location": "L1692",
       "_origin": "ast"
     },
     {
@@ -100094,7 +100342,7 @@
       "label": "GRAPHQL_EXECUTION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1685",
+      "source_location": "L1708",
       "_origin": "ast"
     },
     {
@@ -100102,7 +100350,7 @@
       "label": "RECONCILER",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1690",
+      "source_location": "L1713",
       "_origin": "ast"
     },
     {
@@ -100110,7 +100358,7 @@
       "label": "ADM",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1784",
+      "source_location": "L1807",
       "_origin": "ast"
     },
     {
@@ -100118,7 +100366,7 @@
       "label": "TOPOLOGY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1812",
+      "source_location": "L1835",
       "_origin": "ast"
     },
     {
@@ -100126,7 +100374,7 @@
       "label": "APPLICATION_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1831",
+      "source_location": "L1854",
       "_origin": "ast"
     },
     {
@@ -100134,7 +100382,7 @@
       "label": "CI_EDIT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1847",
+      "source_location": "L1870",
       "_origin": "ast"
     },
     {
@@ -100142,7 +100390,7 @@
       "label": "CUSTOM_FIELDS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1858",
+      "source_location": "L1881",
       "_origin": "ast"
     },
     {
@@ -100150,7 +100398,7 @@
       "label": "IMPORTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1873",
+      "source_location": "L1896",
       "_origin": "ast"
     },
     {
@@ -100158,7 +100406,7 @@
       "label": "INVENTORY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1896",
+      "source_location": "L1919",
       "_origin": "ast"
     },
     {
@@ -100166,7 +100414,7 @@
       "label": "BYTES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1961",
+      "source_location": "L1984",
       "_origin": "ast"
     },
     {
@@ -100174,7 +100422,7 @@
       "label": "GEOMETRY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1968",
+      "source_location": "L1991",
       "_origin": "ast"
     },
     {
@@ -100182,7 +100430,7 @@
       "label": "TWIN",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1980",
+      "source_location": "L2003",
       "_origin": "ast"
     },
     {
@@ -100190,7 +100438,7 @@
       "label": "DEPENDENCY_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2067",
+      "source_location": "L2090",
       "_origin": "ast"
     },
     {
@@ -100198,7 +100446,7 @@
       "label": "CONSOLE_ALPHA",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2113",
+      "source_location": "L2136",
       "_origin": "ast"
     },
     {
@@ -100206,7 +100454,7 @@
       "label": "DASHBOARD",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2131",
+      "source_location": "L2154",
       "_origin": "ast"
     },
     {
@@ -100214,7 +100462,7 @@
       "label": "LAYER_STACK",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2166",
+      "source_location": "L2189",
       "_origin": "ast"
     },
     {
@@ -100222,7 +100470,7 @@
       "label": "CONSOLE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2244",
+      "source_location": "L2267",
       "_origin": "ast"
     },
     {
@@ -100230,7 +100478,7 @@
       "label": "AUTH",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2266",
+      "source_location": "L2289",
       "_origin": "ast"
     },
     {
@@ -100238,7 +100486,7 @@
       "label": "ROLES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2300",
+      "source_location": "L2323",
       "_origin": "ast"
     },
     {
@@ -100246,7 +100494,7 @@
       "label": "Role",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2308",
+      "source_location": "L2331",
       "_origin": "ast"
     },
     {
@@ -100254,7 +100502,7 @@
       "label": "ROLE_IMPLICATIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2311",
+      "source_location": "L2334",
       "_origin": "ast"
     },
     {
@@ -100262,7 +100510,7 @@
       "label": "SYNTH_ESTATE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2320",
+      "source_location": "L2343",
       "_origin": "ast"
     },
     {
@@ -100270,7 +100518,7 @@
       "label": "LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2330",
+      "source_location": "L2353",
       "_origin": "ast"
     },
     {
@@ -100278,7 +100526,7 @@
       "label": "Locale",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2331",
+      "source_location": "L2354",
       "_origin": "ast"
     },
     {
@@ -100286,7 +100534,7 @@
       "label": "RTL_LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2332",
+      "source_location": "L2355",
       "_origin": "ast"
     },
     {
@@ -100294,7 +100542,7 @@
       "label": "GUARD_FORBIDDEN_TOKENS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2338",
+      "source_location": "L2361",
       "_origin": "ast"
     },
     {
@@ -100302,7 +100550,7 @@
       "label": "GUARD_ALLOWED_IPV4",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2380",
       "_origin": "ast"
     },
     {
@@ -100310,7 +100558,7 @@
       "label": "GUARD_CONFIG_BOUNDARIES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2363",
+      "source_location": "L2386",
       "_origin": "ast"
     },
     {
@@ -100318,7 +100566,7 @@
       "label": "GUARD_ALLOWED_NUMERIC_LITERALS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2366",
+      "source_location": "L2389",
       "_origin": "ast"
     },
     {
@@ -100326,7 +100574,7 @@
       "label": "CONTRACT_NAMES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2372",
+      "source_location": "L2395",
       "_origin": "ast"
     },
     {
@@ -100334,7 +100582,7 @@
       "label": "ContractName",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2373",
+      "source_location": "L2396",
       "_origin": "ast"
     },
     {
@@ -100342,7 +100590,7 @@
       "label": "CONTRACT_VERSIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2376",
+      "source_location": "L2399",
       "_origin": "ast"
     },
     {
@@ -100486,7 +100734,7 @@
       "label": "ADR-0043",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L710",
+      "source_location": "L733",
       "_origin": "ast"
     },
     {
@@ -100494,7 +100742,7 @@
       "label": "ADR-0039",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L726",
+      "source_location": "L749",
       "_origin": "ast"
     },
     {
@@ -100502,7 +100750,7 @@
       "label": "ADR-0035",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L789",
+      "source_location": "L812",
       "_origin": "ast"
     },
     {
@@ -100510,7 +100758,7 @@
       "label": "ADR-0023",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L809",
+      "source_location": "L832",
       "_origin": "ast"
     },
     {
@@ -100518,7 +100766,7 @@
       "label": "ADR-0034",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L819",
+      "source_location": "L842",
       "_origin": "ast"
     },
     {
@@ -100526,7 +100774,7 @@
       "label": "ADR-0061",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L872",
+      "source_location": "L895",
       "_origin": "ast"
     },
     {
@@ -100534,7 +100782,7 @@
       "label": "ADR-0063",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L896",
+      "source_location": "L919",
       "_origin": "ast"
     },
     {
@@ -100542,7 +100790,7 @@
       "label": "ADR-0067",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L915",
+      "source_location": "L938",
       "_origin": "ast"
     },
     {
@@ -100550,7 +100798,7 @@
       "label": "ADR-0066",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L935",
+      "source_location": "L958",
       "_origin": "ast"
     },
     {
@@ -100558,7 +100806,7 @@
       "label": "ADR-0075",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L955",
+      "source_location": "L978",
       "_origin": "ast"
     },
     {
@@ -100566,7 +100814,7 @@
       "label": "ADR-0065",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L992",
+      "source_location": "L1015",
       "_origin": "ast"
     },
     {
@@ -100574,7 +100822,7 @@
       "label": "RFC-5321",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1014",
+      "source_location": "L1037",
       "_origin": "ast"
     },
     {
@@ -100582,7 +100830,7 @@
       "label": "RFC-2045",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1018",
+      "source_location": "L1041",
       "_origin": "ast"
     },
     {
@@ -100590,7 +100838,7 @@
       "label": "ADR-0073",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1040",
+      "source_location": "L1063",
       "_origin": "ast"
     },
     {
@@ -100598,7 +100846,7 @@
       "label": "ADR-0064",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1083",
+      "source_location": "L1106",
       "_origin": "ast"
     },
     {
@@ -100606,7 +100854,7 @@
       "label": "ADR-0080",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1130",
+      "source_location": "L1153",
       "_origin": "ast"
     },
     {
@@ -100614,7 +100862,7 @@
       "label": "ADR-0053",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1302",
+      "source_location": "L1325",
       "_origin": "ast"
     },
     {
@@ -100622,7 +100870,7 @@
       "label": "ADR-0054",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1327",
+      "source_location": "L1350",
       "_origin": "ast"
     },
     {
@@ -100630,7 +100878,7 @@
       "label": "ADR-0074",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1363",
+      "source_location": "L1386",
       "_origin": "ast"
     },
     {
@@ -100638,7 +100886,7 @@
       "label": "ADR-0055",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1457",
+      "source_location": "L1480",
       "_origin": "ast"
     },
     {
@@ -100646,7 +100894,7 @@
       "label": "RFC-2136",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1459",
+      "source_location": "L1482",
       "_origin": "ast"
     },
     {
@@ -100654,7 +100902,7 @@
       "label": "ADR-0056",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1476",
+      "source_location": "L1499",
       "_origin": "ast"
     },
     {
@@ -100662,7 +100910,7 @@
       "label": "ADR-0028",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1524",
+      "source_location": "L1547",
       "_origin": "ast"
     },
     {
@@ -100670,7 +100918,7 @@
       "label": "ADR-0069",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1651",
+      "source_location": "L1674",
       "_origin": "ast"
     },
     {
@@ -100678,7 +100926,7 @@
       "label": "ADR-0050",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1710",
+      "source_location": "L1733",
       "_origin": "ast"
     },
     {
@@ -100686,7 +100934,7 @@
       "label": "ADR-0045",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1760",
+      "source_location": "L1783",
       "_origin": "ast"
     },
     {
@@ -100694,7 +100942,7 @@
       "label": "ADR-0016",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1772",
+      "source_location": "L1795",
       "_origin": "ast"
     },
     {
@@ -100702,7 +100950,7 @@
       "label": "ADR-0029",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1779",
+      "source_location": "L1802",
       "_origin": "ast"
     },
     {
@@ -100710,7 +100958,7 @@
       "label": "ADR-0030",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1807",
+      "source_location": "L1830",
       "_origin": "ast"
     },
     {
@@ -100718,7 +100966,7 @@
       "label": "ADR-0031",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1826",
+      "source_location": "L1849",
       "_origin": "ast"
     },
     {
@@ -100726,7 +100974,7 @@
       "label": "ADR-0032",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1868",
+      "source_location": "L1891",
       "_origin": "ast"
     },
     {
@@ -100734,7 +100982,7 @@
       "label": "ADR-0072",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1893",
+      "source_location": "L1916",
       "_origin": "ast"
     },
     {
@@ -100742,7 +100990,7 @@
       "label": "ADR-0018",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1976",
+      "source_location": "L1999",
       "_origin": "ast"
     },
     {
@@ -100750,7 +100998,7 @@
       "label": "ADR-0020",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2130",
+      "source_location": "L2153",
       "_origin": "ast"
     },
     {
@@ -100758,7 +101006,7 @@
       "label": "ADR-0021",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2162",
+      "source_location": "L2185",
       "_origin": "ast"
     },
     {
@@ -100766,7 +101014,7 @@
       "label": "RFC-7636",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2263",
+      "source_location": "L2286",
       "_origin": "ast"
     },
     {
@@ -100774,7 +101022,7 @@
       "label": "RFC-8414",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2285",
+      "source_location": "L2308",
       "_origin": "ast"
     },
     {
@@ -100782,7 +101030,7 @@
       "label": "ADR-0027",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2413",
+      "source_location": "L2436",
       "_origin": "ast"
     },
     {
@@ -100790,7 +101038,7 @@
       "label": "ADR-0033",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2430",
+      "source_location": "L2453",
       "_origin": "ast"
     },
     {
@@ -100798,7 +101046,7 @@
       "label": "ADR-0057",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2463",
+      "source_location": "L2486",
       "_origin": "ast"
     },
     {
@@ -100806,7 +101054,7 @@
       "label": "ADR-0058",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2464",
+      "source_location": "L2487",
       "_origin": "ast"
     },
     {
@@ -100814,7 +101062,7 @@
       "label": "ADR-0059",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2467",
+      "source_location": "L2490",
       "_origin": "ast"
     },
     {
@@ -100822,7 +101070,7 @@
       "label": "ADR-0062",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2473",
+      "source_location": "L2496",
       "_origin": "ast"
     },
     {
@@ -100830,7 +101078,7 @@
       "label": "ADR-0049",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2526",
+      "source_location": "L2549",
       "_origin": "ast"
     },
     {
@@ -173037,6 +173285,30 @@
       "file_type": "document",
       "source_file": "docs/adr/ADR-081-iac-provider-opentofu-pulumi.md",
       "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_evidence_perf_telemetry_fleet_scale1",
+      "label": "perf-telemetry-fleet-scale1.md",
+      "file_type": "document",
+      "source_file": "docs/evidence/perf-telemetry-fleet-scale1.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_evidence_perf_telemetry_fleet_scale1_req_perf_006_telemetry_fleet_p95_at_the_scale_1_estate",
+      "label": "REQ-PERF-006: telemetry fleet p95 at the scale-1 estate",
+      "file_type": "document",
+      "source_file": "docs/evidence/perf-telemetry-fleet-scale1.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_evidence_perf_telemetry_fleet_scale1_what_made_the_difference",
+      "label": "What made the difference",
+      "file_type": "document",
+      "source_file": "docs/evidence/perf-telemetry-fleet-scale1.md",
+      "source_location": "L19",
       "_origin": "ast"
     },
     {
@@ -249643,11 +249915,21 @@
     },
     {
       "source": "apps_api_src_db_clickhouse_service_clickhouseservice",
+      "target": "apps_api_src_db_clickhouse_service_clickhouseservice_querycompact",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/db/clickhouse.service.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_db_clickhouse_service_clickhouseservice",
       "target": "apps_api_src_db_clickhouse_service_clickhouseservice_command",
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L50",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -249657,7 +249939,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L65",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -249667,7 +249949,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/db/clickhouse.service.ts",
-      "source_location": "L69",
+      "source_location": "L88",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321271,6 +321553,335 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "e_openmap_packages_contracts_dist_index_fleet_sorts",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetcomparator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service_pagefleet",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetfilter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetrowview",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_fleet_order_test_layers",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_fleet_order_test_health",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_fleet_order_test_sequence",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test",
+      "target": "apps_api_src_telemetry_fleet_order_test_rows",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_test_rows",
+      "target": "apps_api_src_telemetry_fleet_order_test_sequence",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "e_openmap_packages_contracts_dist_index_fleet_measures",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "e_openmap_packages_contracts_dist_index_fleetsort",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_fleetcolumns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_fleetorders",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_line",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_collator",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_split",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_mergebyposition",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order",
+      "target": "apps_api_src_telemetry_fleet_order_transferables",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "target": "apps_api_src_telemetry_fleet_order_split",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_worker",
+      "target": "ref_node_worker_threads",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_worker",
+      "target": "apps_api_src_telemetry_fleet_order",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_worker",
+      "target": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_worker",
+      "target": "apps_api_src_telemetry_fleet_order_transferables",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_fleet_order_worker",
+      "target": "apps_api_src_telemetry_fleet_order_fleetcolumns",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/fleet-order.worker.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_api_src_telemetry_telemetry_integration_test",
       "target": "ref_node_crypto",
       "relation": "imports_from",
@@ -321719,6 +322330,70 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "ref_graphql",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "apps_api_src_telemetry_telemetry_resolver",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "apps_api_src_telemetry_telemetry_resolver_selectsonly",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "apps_api_src_telemetry_telemetry_resolver_test_allowed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_test",
+      "target": "apps_api_src_telemetry_telemetry_resolver_test_infoof",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_api_src_telemetry_telemetry_resolver",
       "target": "ref_nestjs_graphql",
       "relation": "imports_from",
@@ -321731,12 +322406,23 @@
     },
     {
       "source": "apps_api_src_telemetry_telemetry_resolver",
-      "target": "e_openmap_packages_constants_dist_index_js",
+      "target": "ref_graphql",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
       "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver",
+      "target": "e_openmap_packages_constants_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321747,7 +322433,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L3",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321758,7 +322444,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321769,7 +322455,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321780,7 +322466,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L4",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321791,7 +322477,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321802,7 +322488,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321813,7 +322499,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321824,7 +322510,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321835,7 +322521,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321846,7 +322532,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321857,7 +322543,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321868,7 +322554,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321879,7 +322565,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321890,7 +322576,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321901,7 +322587,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321911,7 +322597,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321921,7 +322607,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321931,7 +322617,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321941,7 +322627,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -321952,7 +322638,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -321963,7 +322649,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -321974,7 +322660,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321984,7 +322670,37 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L30",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver",
+      "target": "apps_api_src_telemetry_telemetry_resolver_snapshot_ci_fields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver",
+      "target": "apps_api_src_telemetry_telemetry_resolver_fleetcisummary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver",
+      "target": "apps_api_src_telemetry_telemetry_resolver_selectsonly",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -321994,7 +322710,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L44",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322004,7 +322720,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L43",
+      "source_location": "L67",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -322015,7 +322731,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L47",
+      "source_location": "L71",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -322026,7 +322742,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L48",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_fleetrowfieldsresolver_ci",
+      "target": "info",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L72",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -322037,7 +322764,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L45",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322047,7 +322774,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L48",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_resolver_fleetrowfieldsresolver_ci",
+      "target": "apps_api_src_telemetry_telemetry_resolver_selectsonly",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322119,6 +322857,17 @@
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service_test",
+      "target": "apps_api_src_telemetry_telemetry_service_refreshafterms",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_test",
       "target": "apps_api_src_telemetry_telemetry_service_textmatches",
       "relation": "imports",
       "context": "import",
@@ -322166,7 +322915,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L30",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322176,7 +322925,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322186,13 +322935,13 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L43",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "ref_nestjs_common",
+      "target": "ref_node_fs",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -322203,12 +322952,45 @@
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "e_openmap_packages_constants_dist_index_js",
+      "target": "ref_node_url",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
       "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "ref_node_worker_threads",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "ref_nestjs_common",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "e_openmap_packages_constants_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322219,7 +323001,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322230,7 +323012,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322241,7 +323023,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322252,7 +323034,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322263,7 +323045,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "e_openmap_packages_contracts_dist_index_fleet_measures",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "e_openmap_packages_contracts_dist_index_fleet_metrics",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322274,7 +323078,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322285,18 +323089,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "e_openmap_packages_contracts_dist_index_fleetmeasureofmetric",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322307,7 +323100,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322318,7 +323111,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322329,7 +323122,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322340,7 +323133,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L18",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322351,7 +323144,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L18",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322362,7 +323155,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L19",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322373,7 +323166,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L19",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322384,7 +323177,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L20",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322395,7 +323188,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L20",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322406,7 +323199,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L21",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322417,7 +323210,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L21",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322428,7 +323221,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L22",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322439,7 +323232,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L22",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322450,7 +323243,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322461,7 +323254,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L23",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322472,7 +323265,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L24",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322483,7 +323276,73 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L24",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order_line",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order_mergebyposition",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order_fleetcolumns",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_fleet_order_fleetorders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322494,7 +323353,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322505,7 +323364,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322515,7 +323374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L27",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322525,7 +323384,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L46",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322535,7 +323394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L52",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322545,17 +323404,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L62",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "apps_api_src_telemetry_telemetry_service_line",
+      "target": "apps_api_src_telemetry_telemetry_service_textmatch",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L79",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322565,7 +323424,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L82",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322575,17 +323434,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L104",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "apps_api_src_telemetry_telemetry_service_collator",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L105",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322595,7 +323444,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L107",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_matchtext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322605,7 +323464,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L110",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetcolumns",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L178",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L208",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322615,7 +323494,37 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L123",
+      "source_location": "L250",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_refreshafterms",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L259",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_order_worker",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L264",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_orderoffthread",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322625,7 +323534,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L151",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322635,17 +323544,37 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L160",
+      "source_location": "L296",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service",
-      "target": "apps_api_src_telemetry_telemetry_service_latestrow",
+      "target": "apps_api_src_telemetry_telemetry_service_candidates",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L199",
+      "source_location": "L332",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_merged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L344",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service",
+      "target": "apps_api_src_telemetry_telemetry_service_textorder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L365",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322655,7 +323584,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L206",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322665,7 +323594,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L214",
+      "source_location": "L398",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322675,7 +323604,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L221",
+      "source_location": "L405",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322685,7 +323614,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L220",
+      "source_location": "L404",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -322696,7 +323625,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322706,7 +323635,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L231",
+      "source_location": "L417",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322716,7 +323645,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L236",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322726,7 +323655,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L259",
+      "source_location": "L445",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322736,7 +323665,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L265",
+      "source_location": "L451",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322746,7 +323675,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L301",
+      "source_location": "L501",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice",
+      "target": "apps_api_src_telemetry_telemetry_service_telemetryservice_cachedcis",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L533",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322756,7 +323695,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L323",
+      "source_location": "L558",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322766,7 +323705,29 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L335",
+      "source_location": "L570",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_matchtext",
+      "target": "apps_api_src_telemetry_telemetry_service_textmatches",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_matchtext",
+      "target": "apps_api_src_telemetry_telemetry_service_emptycounts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322777,51 +323738,62 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L112",
+      "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
-      "target": "apps_api_src_telemetry_telemetry_service_fleetcomparator",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L127",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "source": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
       "target": "apps_api_src_telemetry_telemetry_service_emptycounts",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L134",
+      "source_location": "L216",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetcolumns",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L251",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "target": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L252",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service_pagefleet",
-      "target": "apps_api_src_telemetry_telemetry_service_fleetcomparator",
+      "target": "apps_api_src_telemetry_telemetry_service_matchtext",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L165",
+      "source_location": "L300",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service_pagefleet",
-      "target": "apps_api_src_telemetry_telemetry_service_textmatches",
+      "target": "apps_api_src_telemetry_telemetry_service_candidates",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L168",
+      "source_location": "L301",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322832,7 +323804,40 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L169",
+      "source_location": "L303",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_candidates",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetcomparator",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_candidates",
+      "target": "apps_api_src_telemetry_telemetry_service_textorder",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L335",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_candidates",
+      "target": "apps_api_src_telemetry_telemetry_service_merged",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L336",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322843,7 +323848,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L232",
+      "source_location": "L418",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322854,7 +323859,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L232",
+      "source_location": "L418",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322865,7 +323870,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L240",
+      "source_location": "L426",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_snapshot",
+      "target": "apps_api_src_telemetry_telemetry_service_refreshafterms",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L427",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322876,7 +323892,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L243",
+      "source_location": "L429",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322887,18 +323903,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L269",
+      "source_location": "L455",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_build",
-      "target": "apps_api_src_telemetry_telemetry_service_telemetryservice_cis",
+      "target": "apps_api_src_telemetry_telemetry_service_telemetryservice_cachedcis",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L271",
+      "source_location": "L457",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -322909,18 +323925,51 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L271",
+      "source_location": "L457",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_build",
-      "target": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "target": "apps_api_src_telemetry_telemetry_service_fleetcolumns",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L290",
+      "source_location": "L484",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_build",
+      "target": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L485",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_build",
+      "target": "apps_api_src_telemetry_telemetry_service_orderoffthread",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L485",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_cachedcis",
+      "target": "apps_api_src_telemetry_telemetry_service_telemetryservice_cis",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L536",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550245,7 +551294,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L683",
+      "source_location": "L706",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550255,7 +551304,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L711",
+      "source_location": "L734",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550265,7 +551314,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L730",
+      "source_location": "L753",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550275,7 +551324,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L780",
+      "source_location": "L803",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550285,7 +551334,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L790",
+      "source_location": "L813",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550295,7 +551344,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L803",
+      "source_location": "L826",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550305,7 +551354,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L842",
+      "source_location": "L865",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550315,7 +551364,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L850",
+      "source_location": "L873",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550325,7 +551374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L877",
+      "source_location": "L900",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550335,7 +551384,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L901",
+      "source_location": "L924",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550345,7 +551394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L919",
+      "source_location": "L942",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550355,7 +551404,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L941",
+      "source_location": "L964",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550365,7 +551414,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L972",
+      "source_location": "L995",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550375,7 +551424,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L998",
+      "source_location": "L1021",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550385,7 +551434,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1047",
+      "source_location": "L1070",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550395,7 +551444,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1090",
+      "source_location": "L1113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550405,7 +551454,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1108",
+      "source_location": "L1131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550415,7 +551464,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1120",
+      "source_location": "L1143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550425,7 +551474,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1126",
+      "source_location": "L1149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550435,7 +551484,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1199",
+      "source_location": "L1222",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550445,7 +551494,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1306",
+      "source_location": "L1329",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550455,7 +551504,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1332",
+      "source_location": "L1355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550465,7 +551514,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1371",
+      "source_location": "L1394",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550475,7 +551524,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1439",
+      "source_location": "L1462",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550485,7 +551534,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1462",
+      "source_location": "L1485",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550495,7 +551544,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1480",
+      "source_location": "L1503",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550505,7 +551554,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1499",
+      "source_location": "L1522",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550515,7 +551564,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1512",
+      "source_location": "L1535",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550525,7 +551574,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1602",
+      "source_location": "L1625",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550535,7 +551584,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1620",
+      "source_location": "L1643",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550545,7 +551594,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1639",
+      "source_location": "L1662",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550555,7 +551604,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1669",
+      "source_location": "L1692",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550565,7 +551614,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1685",
+      "source_location": "L1708",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550575,7 +551624,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1690",
+      "source_location": "L1713",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550585,7 +551634,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1784",
+      "source_location": "L1807",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550595,7 +551644,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1812",
+      "source_location": "L1835",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550605,7 +551654,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1831",
+      "source_location": "L1854",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550615,7 +551664,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1847",
+      "source_location": "L1870",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550625,7 +551674,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1858",
+      "source_location": "L1881",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550635,7 +551684,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1873",
+      "source_location": "L1896",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550645,7 +551694,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1896",
+      "source_location": "L1919",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550655,7 +551704,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1961",
+      "source_location": "L1984",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550665,7 +551714,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1968",
+      "source_location": "L1991",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550675,7 +551724,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1980",
+      "source_location": "L2003",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550685,7 +551734,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2067",
+      "source_location": "L2090",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550695,7 +551744,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2113",
+      "source_location": "L2136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550705,7 +551754,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2131",
+      "source_location": "L2154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550715,7 +551764,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2166",
+      "source_location": "L2189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550725,7 +551774,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2244",
+      "source_location": "L2267",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550735,7 +551784,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2266",
+      "source_location": "L2289",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550745,7 +551794,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2300",
+      "source_location": "L2323",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550755,7 +551804,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2308",
+      "source_location": "L2331",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550765,7 +551814,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2311",
+      "source_location": "L2334",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550775,7 +551824,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2320",
+      "source_location": "L2343",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550785,7 +551834,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2330",
+      "source_location": "L2353",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550795,7 +551844,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2331",
+      "source_location": "L2354",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550805,7 +551854,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2332",
+      "source_location": "L2355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550815,7 +551864,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2338",
+      "source_location": "L2361",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550825,7 +551874,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2380",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550835,7 +551884,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2363",
+      "source_location": "L2386",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550845,7 +551894,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2366",
+      "source_location": "L2389",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550855,7 +551904,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2372",
+      "source_location": "L2395",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550865,7 +551914,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2373",
+      "source_location": "L2396",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -550875,7 +551924,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2376",
+      "source_location": "L2399",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551055,7 +552104,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L710",
+      "source_location": "L733",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551065,7 +552114,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L726",
+      "source_location": "L749",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551075,7 +552124,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L789",
+      "source_location": "L812",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551085,7 +552134,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L809",
+      "source_location": "L832",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551095,7 +552144,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L819",
+      "source_location": "L842",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551105,7 +552154,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L872",
+      "source_location": "L895",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551115,7 +552164,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L896",
+      "source_location": "L919",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551125,7 +552174,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L915",
+      "source_location": "L938",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551135,7 +552184,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L935",
+      "source_location": "L958",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551145,7 +552194,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L955",
+      "source_location": "L978",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551155,7 +552204,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L992",
+      "source_location": "L1015",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551165,7 +552214,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1014",
+      "source_location": "L1037",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551175,7 +552224,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1018",
+      "source_location": "L1041",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551185,7 +552234,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1040",
+      "source_location": "L1063",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551195,7 +552244,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1083",
+      "source_location": "L1106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551205,7 +552254,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1130",
+      "source_location": "L1153",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551215,7 +552264,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1302",
+      "source_location": "L1325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551225,7 +552274,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1327",
+      "source_location": "L1350",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551235,7 +552284,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1363",
+      "source_location": "L1386",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551245,7 +552294,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1457",
+      "source_location": "L1480",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551255,7 +552304,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1459",
+      "source_location": "L1482",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551265,7 +552314,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1476",
+      "source_location": "L1499",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551275,7 +552324,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1524",
+      "source_location": "L1547",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551285,7 +552334,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1651",
+      "source_location": "L1674",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551295,7 +552344,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1710",
+      "source_location": "L1733",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551305,7 +552354,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1760",
+      "source_location": "L1783",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551315,7 +552364,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1772",
+      "source_location": "L1795",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551325,7 +552374,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1779",
+      "source_location": "L1802",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551335,7 +552384,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1807",
+      "source_location": "L1830",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551345,7 +552394,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1826",
+      "source_location": "L1849",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551355,7 +552404,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1868",
+      "source_location": "L1891",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551365,7 +552414,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1893",
+      "source_location": "L1916",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551375,7 +552424,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1976",
+      "source_location": "L1999",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551385,7 +552434,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2130",
+      "source_location": "L2153",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551395,7 +552444,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2162",
+      "source_location": "L2185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551405,7 +552454,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2263",
+      "source_location": "L2286",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551415,7 +552464,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2285",
+      "source_location": "L2308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551425,7 +552474,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2413",
+      "source_location": "L2436",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551435,7 +552484,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2430",
+      "source_location": "L2453",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551445,7 +552494,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2463",
+      "source_location": "L2486",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551455,7 +552504,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2464",
+      "source_location": "L2487",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551465,7 +552514,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2467",
+      "source_location": "L2490",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551475,7 +552524,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2473",
+      "source_location": "L2496",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -551485,7 +552534,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2526",
+      "source_location": "L2549",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -710056,6 +711105,26 @@
       "_origin": "ast"
     },
     {
+      "source": "docs_evidence_perf_telemetry_fleet_scale1",
+      "target": "docs_evidence_perf_telemetry_fleet_scale1_req_perf_006_telemetry_fleet_p95_at_the_scale_1_estate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/evidence/perf-telemetry-fleet-scale1.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_evidence_perf_telemetry_fleet_scale1_req_perf_006_telemetry_fleet_p95_at_the_scale_1_estate",
+      "target": "docs_evidence_perf_telemetry_fleet_scale1_what_made_the_difference",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/evidence/perf-telemetry-fleet-scale1.md",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "docs_evidence_twin_drill",
       "target": "docs_evidence_twin_drill_digital_twin_drill_down_req_ui_037",
       "relation": "contains",
@@ -713478,7 +714547,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.test.ts",
-      "source_location": "L40",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_merged",
+      "target": "apps_api_src_telemetry_fleet_order_mergebyposition",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L352",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732816,7 +733896,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732827,7 +733907,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732838,7 +733918,7 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732849,7 +733929,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L45",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732860,7 +733940,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L48",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732871,7 +733951,7 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L48",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732882,7 +733962,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L33",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732893,7 +733973,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L48",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732904,7 +733984,18 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L74",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_textmatch",
+      "target": "apps_api_src_ci_ci_types_healthstate",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L110",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732915,7 +734006,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732926,7 +734017,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732937,7 +734028,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732948,7 +734039,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L224",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -732959,7 +734050,7 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L335",
+      "source_location": "L570",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -739938,6 +741029,18 @@
     },
     {
       "source": "apps_api_src_ci_ci_service_ciservice_updateattributes",
+      "target": "apps_api_src_telemetry_telemetry_service_merged",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/ci/ci.service.ts",
+      "source_location": "L249",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_ci_ci_service_ciservice_updateattributes",
       "target": "apps_api_src_ci_checksum_checksumof",
       "relation": "calls",
       "context": "call",
@@ -741335,6 +742438,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
+      "source_file": "apps/api/src/connectivity/link-circuits.service.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_connectivity_link_circuits_service_linkcircuitsservice_save",
+      "target": "apps_api_src_telemetry_telemetry_service_merged",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "apps/api/src/connectivity/link-circuits.service.ts",
       "source_location": "L100",
       "weight": 1.0,
@@ -746130,6 +747245,18 @@
     },
     {
       "source": "apps_api_src_onboarding_onboarding_service_onboardingservice_adddiscoveryscope",
+      "target": "apps_api_src_telemetry_telemetry_service_merged",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/onboarding/onboarding.service.ts",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_onboarding_onboarding_service_onboardingservice_adddiscoveryscope",
       "target": "apps_api_src_discovery_discovery_service_toscopeview",
       "relation": "calls",
       "context": "call",
@@ -748817,6 +749944,18 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_telemetry_fleet_order_test_rows",
+      "target": "apps_bsm_engine_src_core_circuits_test_name",
+      "relation": "indirect_call",
+      "context": "collection",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/telemetry/fleet-order.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "e_openmap_apps_api_src_telemetry_telemetry_module_ts",
       "target": "apps_api_src_ci_ci_module_cimodule",
       "relation": "indirect_call",
@@ -748884,19 +750023,43 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
-      "target": "apps_api_src_inventory_inventory_service_rank",
+      "source": "apps_api_src_telemetry_telemetry_service_assemblesnapshot",
+      "target": "apps_bsm_engine_src_core_core_test_h",
       "relation": "indirect_call",
       "context": "collection",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L125",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
+      "target": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_orderoffthread",
+      "target": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -748908,7 +750071,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L183",
+      "source_location": "L308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -748920,7 +750083,31 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L290",
+      "source_location": "L484",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_latest",
+      "target": "apps_api_src_platform_platform_health_service_ms",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L518",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_latest",
+      "target": "apps_api_src_telemetry_telemetry_resolver_fleetrowfieldsresolver_ci",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L523",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -794873,6 +796060,18 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_telemetry_fleet_order_orderfleet",
+      "target": "apps_api_src_telemetry_fleet_order_collator",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/telemetry/fleet-order.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_api_src_telemetry_telemetry_resolver_telemetryresolver_telemetryfleet",
       "target": "apps_api_src_telemetry_telemetry_service_telemetryservice_fleet",
       "relation": "calls",
@@ -794880,7 +796079,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/telemetry/telemetry.resolver.ts",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -794892,19 +796091,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L112",
+      "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "apps_api_src_telemetry_telemetry_service_preparesnapshot",
-      "target": "apps_api_src_telemetry_telemetry_service_collator",
+      "source": "apps_api_src_telemetry_telemetry_service_fleetcolumns",
+      "target": "apps_api_src_telemetry_telemetry_service_health_rank",
       "relation": "references",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L124",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -794916,7 +796115,31 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/telemetry/telemetry.service.ts",
-      "source_location": "L183",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_latest",
+      "target": "apps_api_src_telemetry_fleet_order_fleetcolumns",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L511",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_telemetry_telemetry_service_telemetryservice_latest",
+      "target": "packages_contracts_src_telemetry_fleet_measures",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/telemetry/telemetry.service.ts",
+      "source_location": "L519",
       "weight": 1.0,
       "_origin": "ast"
     },
