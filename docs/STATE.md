@@ -102,6 +102,11 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - Console image builds now need only the npm registry (and deb/prisma hosts for the API) while Docker's DNS is down.
   - **Not re-measured:** Lighthouse, since the variable fonts differ slightly in size from Google's subsets. CI's
     Lighthouse job will report it.
+- **REQ-INT-010 and REQ-INT-015 are Blocked on vendor access** (tracker notes).
+  - ServiceNow and Jira incident creation already exist (REQ-INT-005).
+  - Freshservice, Zendesk, BMC and Cherwell, and SAP, Oracle, Coupa and QuickBooks, need vendor sandboxes to record
+    real responses (R-004).
+  - No unblocked row is left on the tracker. SEC-009 (MFA) and INT-018 (appliance) are In review.
 - **REQ-QA-006 (Done, new row): every Go suite runs in CI.** Collectors, node, simulators and the provider are vetted and
   tested; setup-go reads its version from go.work.
   - The simulator harness generated synth-small at 0.01, too small for OneView to page past 500 servers. A
@@ -172,18 +177,22 @@ Start Port    End Port
 
 ### Next three
 
-1. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell). It needs
-   vendor instances, so it is likely Blocked like the other vendor rows.
-2. REQ-INT-015 (finance and procurement: SAP, Oracle, Coupa, QuickBooks) needs vendor systems too; check what can be
-   built on open formats first.
-3. A Lighthouse sweep (stop the kind cluster first; nothing else on the CPU) to confirm the bundled fonts keep every
-   screen at its floor.
+1. Restart Docker Desktop, then run the Lighthouse sweep (`pnpm --filter @openmap/perf lighthouse`, kind stopped).
+   Both attempts today failed at the Keycloak sign-in, with connections through Docker's port proxy reset. The
+   bundled fonts are therefore not yet measured; CI's Lighthouse job also covers them.
+2. Rebuild the four app images with the plain compose build once Docker's DNS works (today's used `buildx --add-host`).
+3. Vendor rows: whichever sandboxes Syed provides (questions below) unblock the matching DISC, INT and CMDB rows.
 
 ### Questions for Syed
 
 - When convenient, restart Docker Desktop (quit and start it, not "Reset to factory defaults") to bring its DNS back.
 - **Publishing the provider** (ADR-081) needs a registry namespace (`openmap` on registry.opentofu.org, and on the
   Terraform registry if wanted) and a GPG signing key for releases. Which namespace, and who holds the key?
+- **Vendor sandboxes for the last open rows.**
+  - ITSM (REQ-INT-010): a ServiceNow PDI, a Jira Service Management Cloud site, Freshservice and Zendesk trials,
+    BMC Helix and Ivanti/Cherwell access.
+  - Finance (REQ-INT-015): SAP, Oracle ERP Cloud, Coupa and QuickBooks Online developer sandboxes.
+  - Which can you get?
 
 ## Previous session · 2026-11-15 (checkpoint 49: Lighthouse off the edge in CI; the twin renders in a worker)
 

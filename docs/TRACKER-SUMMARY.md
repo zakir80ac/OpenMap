@@ -1,12 +1,12 @@
 # OpenMap tracker summary
 
-Generated 2026-12-02T12:46:37.944Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
+Generated 2026-12-02T12:53:48.319Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
 
 | Status | Count |
 | --- | ---: |
-| Not started | 2 |
+| Not started | 0 |
 | In progress | 0 |
-| Blocked | 31 |
+| Blocked | 33 |
 | In review | 2 |
 | Done | 180 |
 | **Total** | **215** |
@@ -24,7 +24,7 @@ Generated 2026-12-02T12:46:37.944Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | BSM | 8 | 8 | 0 | 0 | 100% |
 | UI | 37 | 37 | 0 | 0 | 100% |
 | AI | 8 | 8 | 0 | 0 | 100% |
-| INT | 19 | 14 | 0 | 2 | 74% |
+| INT | 19 | 14 | 0 | 4 | 74% |
 | QA | 6 | 5 | 0 | 1 | 83% |
 | PERF | 7 | 7 | 0 | 0 | 100% |
 | SEC | 14 | 13 | 0 | 0 | 93% |
@@ -62,14 +62,14 @@ Generated 2026-12-02T12:46:37.944Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 - REQ-DISC-027 · Vulnerability feed ingestion (NVD, vendor advisories, Tenable/Qualys/Rapid7 imports) — PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Three real NVD CVE API 2.0 responses parse (NVD score preferred, CISA KEV fields). Missing: Tenable, Qualys and Rapid7 import parsers need real exports from those products.
 - REQ-CMDB-022 · SaaS asset inventory (Microsoft 365, Salesforce, ServiceNow, Workday, Google Workspace): seats, SSO, renewals, data flows — PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. SaaS collector (Graph, Google Admin SDK, Salesforce, ServiceNow, Workday; T-075) plus the SaaS inventory read model and screen (ADR-041, d435514, T-213..T-215). Done needs recorded API responses from real tenants (R-004): Microsoft 365 developer tenant, Salesforce Developer Edition, ServiceNow PDI, Google Workspace and Workday sandboxes.
 - REQ-CMDB-024 · Warranty tracking with vendor API lookups (Dell, HPE, Lenovo, Cisco, IBM) — PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Vendor warranty and EoX lookups (Dell TechDirect, HPE, Lenovo, Cisco SN2INFO/EoX, IBM) need tenant API credentials and recorded responses before adapters can be written and tested without inventing response shapes (R-004). Integration vendors already registered (dell_techdirect, hpe_warranty, lenovo_warranty, cisco_sntc, ibm_support); lifecycle catalogue and asset endOfLife already consume their dates (ADR-039).
+- REQ-INT-010 · ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell — Blocked 2026-12-02 on vendor access. ServiceNow and Jira Service Management incident creation exist (REQ-INT-005, bsm-engine integrations); the rest (Freshservice, Zendesk, BMC Helix/Remedy, Cherwell) and CMDB sync need vendor instances to record real responses (CLAUDE.md vendor lab; R-004: never fabricate fixtures; simulated data never closes a vendor row). Needed: a ServiceNow PDI, a Jira Service Management Cloud site, Freshservice and Zendesk trials, and BMC Helix / Ivanti (Cherwell) sandbox access.
 - REQ-INT-014 · Warranty/EoX APIs: Dell, HPE, Lenovo, Cisco, IBM — Blocked 2026-11-10 on vendor access, like REQ-CMDB-024 (parked by Syed 2026-11-07): Done needs recorded responses from Dell, Lenovo and Cisco API accounts. HPE and IBM publish no open warranty API; adapters need their partner/support API access and documentation, which an implementation must not guess.
+- REQ-INT-015 · Finance/procurement: SAP, Oracle, Coupa, QuickBooks — Blocked 2026-12-02 on vendor access: SAP (S/4HANA or Ariba sandbox), Oracle ERP Cloud, Coupa and QuickBooks Online developer sandboxes are needed to record real API responses (R-004). The vendor list in INTEGRATION_VENDORS has sap, coupa and oracle_erp; QuickBooks would be a tracker row and an enum addition.
 - REQ-INT-017 · Backup/DR awareness: Veeam, Commvault, Rubrik — Built and tested against simulators and the compose stack; Blocked on access to a real Veeam, Commvault or Rubrik server (Syed, 2026-11-07).
 - REQ-DISC-031 · Remote Collector install — PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Bare-metal installers: systemd unit + install-node.sh, Windows service hosting + install-node.ps1, env file OPENMAP_NODE_ENV_FILE; node certs carry DNS SAN + serverAuth for the agent gateway
 
 ## Next up
 
-- REQ-INT-010 [P2] ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell
-- REQ-INT-015 [P2] Finance/procurement: SAP, Oracle, Coupa, QuickBooks
 
 ## Open risks
 
