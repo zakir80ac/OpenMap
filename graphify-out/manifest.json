@@ -325,8 +325,8 @@
     "semantic_hash": "8e9ad8bef9d8e8fdf091c8cf1a6ece3e"
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1796209738.6614928,
-    "ast_hash": "110bb106678604c3d9647ca56b640cce",
+    "mtime": 1796214723.999567,
+    "ast_hash": "130c5ba0b23e142292fd15f6a67f88b3",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/STATE.md": {
-    "mtime": 1796214036.7748375,
-    "ast_hash": "db2314ad9662bf289b634c2fa46c38a9",
+    "mtime": 1796214755.8362222,
+    "ast_hash": "9e6d14604c8c672cedbd85f63dad6a08",
     "semantic_hash": ""
   },
   "docs/adr/ADR-001-monorepo-tooling.md": {
@@ -395,8 +395,8 @@
     "semantic_hash": "03302e16c34b747e0c05ce2fe7322a02"
   },
   "graphify-out/converted/OpenMap-Tracker_d0198e2e.md": {
-    "mtime": 1796214079.791903,
-    "ast_hash": "04322c8f614d4406d6f0e2eb6d3970ad",
+    "mtime": 1796214788.477764,
+    "ast_hash": "a47a48e53aaac20aaba325af1cfba438",
     "semantic_hash": ""
   },
   "lefthook.yml": {
@@ -2045,8 +2045,8 @@
     "semantic_hash": "6e9a52b478a6597295424e0f137808e2"
   },
   "docs/TRACKER-SUMMARY.md": {
-    "mtime": 1796214040.5482798,
-    "ast_hash": "eb8385bf9f224640c28ac1f33a4563ff",
+    "mtime": 1796214759.4408002,
+    "ast_hash": "cb691d5dfccfc884b1c7d369ac339fae",
     "semantic_hash": ""
   },
   "packages/db/clickhouse/README.md": {
@@ -7340,9 +7340,9 @@
     "semantic_hash": "098a1636fc905ce5356ae75c6a561659"
   },
   "tools/simulator/internal/simtest/simtest.go": {
-    "mtime": 1794022597.8621962,
-    "ast_hash": "d4572f12406a49dee88da176e66a8a31",
-    "semantic_hash": "d4572f12406a49dee88da176e66a8a31"
+    "mtime": 1796214540.5521057,
+    "ast_hash": "fd0a210d8aa8ea956e1937c76d279e64",
+    "semantic_hash": ""
   },
   "tools/simulator/internal/vendors/a10/a10.go": {
     "mtime": 1794023535.2961545,

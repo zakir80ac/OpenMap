@@ -216,6 +216,7 @@
 | REQ-UI-037 | UI | Added | Screen · Digital twin drill-down: rack to device, components, hypervisor and VMs, OS, databases, applications, business services, network, storage and security |  | From the 3D twin an operator picks a rack, then a device in it (in the scene or the rack's list), and drills through every relationship the CMDB holds: hardware components; the hypervisor and the VMs and containers it runs; the operating system; databases; applications and software; the business services it supports (through the graph, not only direct links); network (interfaces, ports, IPs, subnets, VLANs, connected switches); storage; security (vulnerabilities, firewall rules, certificates); power and location. A breadcrumb returns to any level; each level links to the CMDB and can focus the dependency layers. en and ar, RTL screenshots; unit tests for the grouping; e2e on the real stack; Lighthouse budget held. | P0 | Done |  |  | CAPABILITY-MAP §9 | T-660, T-661, T-662 | docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; e2e twin-drill.spec.ts en+ar green on the dev stack; docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; commits bf61fcf 01d1353; T-662 e2e green en+ar in CI run 43215435213 | 2026-11-12 | 2026-11-12 |  |
 | REQ-PERF-007 | PERF | Added | The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread |  | The twin's canvas is transferred to a worker that runs three.js and react-three-fiber; pointer, wheel and resize events are forwarded, selection, hover, cursor and projected label positions come back; labels are a DOM overlay. Browsers without OffscreenCanvas fall back to the in-page canvas with the same scene. The twin's Lighthouse performance stays within budget on a GPU-less host (the CI runner, median of three). Unit and e2e tests (en, ar) pass. | P1 | Done |  |  | CLAUDE.md §9 (graph rendering in a Web Worker); REQ-UI-029 | T-663, T-121, T-662 | docs/adr/ADR-077-twin-renders-in-a-worker.md: dev host 4x CPU slowdown TBT 800->68 ms, performance 0.73->1.0; e2e twin + drill en/ar green; awaiting the CI runner's Lighthouse; docs/adr/ADR-077-twin-renders-in-a-worker.md (dev host, 4x CPU slowdown: TBT 800->68 ms, performance 0.73->1.0); CI run 43731924138 (0b812f7) green end to end incl. Lighthouse median of three on the GPU-less runner; commit 69795d8 | 2026-11-15 | 2026-11-15 |  |
 | REQ-DCIM-010 | DCIM | DCIM, power | Rack power rollup keyed on resolved racks | power_by_rack_hourly stayed empty: its materialised view reads labels['rack_id'], which nothing set; collectors label dcim.power.watts samples with the rack name ('rack'). The dispatcher resolves the name to the rack CI id when it is unique in the tenant, and history is backfilled. | Power samples whose rack label names exactly one current rack of the tenant are stored with rack_id; power_by_rack_hourly fills from new samples and from a one-off backfill of history; an ambiguous or unknown rack name is left unresolved; integration test against the compose stack; DOQL view power_by_rack_hourly returns rows; guard passes. | P1 | Done |  |  | packages/db/clickhouse/README.md; ADR-016 | T-676, T-677 | T-676 rack labelling unit, T-677 integration on compose Postgres+ClickHouse (unique rack resolved and rolled up by the MV, shared/unknown names left); ClickHouse migration 0005 backfilled 8,283 hourly rows for 2,526 racks in 4 tenants on the dev stack; DOQL power_by_rack_hourly for the e2e tenant 5,858 rows / 101 racks; reconciler image rebuilt | 2026-12-02 | 2026-12-02 | Found 2026-12-02 while building Insights+ (ADR-080). |
+| REQ-QA-006 | QA | CI | Go suites (collectors, node, simulators, IaC provider) run in CI | CI installed Go but ran no Go tests. The simulator harness generated synth-small at scale 0.01 (too small for OneView paging) and several test binaries generated it at once into one directory. | CI vets and tests every module of go.work with the Go version go.work names; the simulator harness generates synth-small at 0.05, race-free across parallel test binaries; the whole suite passes uncached from a fresh checkout; guard passes. | P1 | Done |  |  | CLAUDE.md §9 (Go testing) | T-392, T-653 | ci.yml: go vet + go test over apps/collectors, apps/node, tools/simulator, apps/terraform-provider, setup-go from go.work; simtest generates synth-small at 0.05 into a temp dir renamed into place; uncached local run passes (T-392 OneView paging, T-653 Veeam/Commvault/Rubrik backup simulators among them); one Windows-only flake: the DNS simulator's random UDP port can fall in a Hyper-V excluded range | 2026-12-02 | 2026-12-02 | Found 2026-12-02. |
 ## Sheet: Workstreams
 | ID | Name | Scope | Lead | Requirement count | Done count | % complete |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -229,7 +230,7 @@
 | UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 37 | 100 |
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
 | INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 14 | 74 |
-| QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 4 | 80 |
+| QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added, CI |  | 6 | 5 | 83 |
 | PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 7 | 100 |
 | SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts |  | 13 | 12 | 92 |
 ## Sheet: Components
@@ -568,7 +569,7 @@
 | T-390 | unit | REQ-DISC-012 | 2026-11-07 | Pass | 0 |
 | T-395 | unit | REQ-DISC-012 | 2026-11-07 | Pass | 0 |
 | T-391 | unit | REQ-DISC-013 | 2026-11-07 | Pass | 0 |
-| T-392 | unit | REQ-DISC-013 | 2026-11-07 | Pass | 0 |
+| T-392 | unit | REQ-DISC-013, REQ-QA-006 | 2026-11-07 | Pass | 0 |
 | T-396 | unit | REQ-DISC-013 | 2026-11-07 | Pass | 0 |
 | T-397 | unit | REQ-DISC-013 | 2026-11-07 | Pass | 0 |
 | T-350 | unit | REQ-DISC-014, REQ-QA-005 | 2026-11-07 | Pass | 0 |
@@ -801,7 +802,7 @@
 | T-650 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-651 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-652 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
-| T-653 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
+| T-653 | unit | REQ-INT-017, REQ-QA-006 | 2026-11-10 | Pass | 0 |
 | T-654 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-655 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
 | T-656 | unit | REQ-INT-017 | 2026-11-10 | Pass | 0 |
@@ -888,11 +889,12 @@
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-DCIM-010 added and Done: the dispatcher resolves power samples' rack names to rack ids so power_by_rack_hourly fills; ClickHouse migration 0005 backfilled history (T-676, T-677). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-INT-013 Done (ADR-081): OpenTofu/Terraform provider in Go (9 resources, 3 data sources) used by Pulumi through its bridge; automation clients carry the tenant, admin automation client added; CMDB text filter matches short codes; T-678..T-680. |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-PERF-006 Done: telemetry fleet p95 35-37 ms at 504k rows (was 275) via candidate orders, worker-thread sorting, snapshot-served ci fields, bounded rebuilds, compact fetches; T-681..T-684. |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-QA-006 added and Done: all Go suites in CI (setup-go from go.work); simulator harness generates synth-small at 0.05, race-free. |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T12:20:43.909Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T12:32:42.788Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 2 | 0 | 31 | 2 | 178 |  |  |
+| All | 2 | 0 | 31 | 2 | 179 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -904,12 +906,12 @@
 | UI | 0 | 0 | 0 | 0 | 37 | 37 | 100 |
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | INT | 2 | 0 | 2 | 1 | 14 | 19 | 74 |
-| QA | 0 | 0 | 1 | 0 | 4 | 5 | 80 |
+| QA | 0 | 0 | 1 | 0 | 5 | 6 | 83 |
 | PERF | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
-| P1 | 0 | 0 | 4 | 2 | 78 | 84 |  |
+| P1 | 0 | 0 | 4 | 2 | 79 | 85 |  |
 | P2 | 2 | 0 | 0 | 0 | 2 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
@@ -924,7 +926,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 178 |  |  |  |  |  |  |
+| 2026-12-02 | 179 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |
