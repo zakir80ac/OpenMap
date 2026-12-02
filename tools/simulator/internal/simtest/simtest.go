@@ -19,6 +19,11 @@ import (
 // EstateEnv overrides the estate directory the tests read.
 const EstateEnv = "SIM_ESTATE"
 
+// estateScale is the scale synth-small is generated at when it is missing: 0.05, as the simulated-mode docs and CI
+// estates use. At 0.01 the estate has too few of some devices for a vendor to page (OneView needs more than 500 HPE
+// servers), so a fresh checkout failed where a hand-generated fixture passed.
+const estateScale = "0.05"
+
 var (
 	once     sync.Once
 	shared   *estate.Estate
@@ -38,11 +43,26 @@ func setup() {
 		dir = filepath.Join(repo, "packages", "testing", "fixtures", "synth-small")
 	}
 	if _, err := os.Stat(filepath.Join(dir, "estate-summary.json")); err != nil {
-		gen := exec.Command("pnpm", "--filter", "@openmap/synth-estate", "exec", "tsx", "src/cli.ts", "generate", "--seed", "42", "--scale", "0.01", "--out", dir)
+		// Test binaries of several packages start at once: each generates into its own directory and renames it into
+		// place, so none reads a half-written estate; a loser of the rename uses the winner's (same seed, same estate).
+		tmp, err := os.MkdirTemp(filepath.Dir(dir), filepath.Base(dir)+".gen-")
+		if err != nil {
+			setupErr = err
+			return
+		}
+		gen := exec.Command("pnpm", "--filter", "@openmap/synth-estate", "exec", "tsx", "src/cli.ts", "generate", "--seed", "42", "--scale", estateScale, "--out", tmp)
 		gen.Dir = repo
 		if out, err := gen.CombinedOutput(); err != nil {
+			_ = os.RemoveAll(tmp)
 			setupErr = &genError{err: err, out: string(out)}
 			return
+		}
+		if err := os.Rename(tmp, dir); err != nil {
+			_ = os.RemoveAll(tmp)
+			if _, statErr := os.Stat(filepath.Join(dir, "estate-summary.json")); statErr != nil {
+				setupErr = err
+				return
+			}
 		}
 	}
 	shared, setupErr = estate.Load(dir)

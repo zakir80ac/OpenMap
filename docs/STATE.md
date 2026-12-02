@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013 and PERF-006 Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006 and QA-006 Done)
 
 ### What changed
 
@@ -94,8 +94,39 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - **Tools.** OpenTofu and Pulumi live under `.local/tools`, both checksum-verified.
     - Pulumi's `package add` runs pnpm in the nearest workspace, so a Pulumi project must live outside the repository.
       It wrote to the root `package.json` once; that was reverted.
-  - **CI gap (pre-existing).** CI installs Go but ran no Go tests at all; the collectors' and node's suites are still
-    not in CI.
+- **REQ-QA-006 (Done, new row): every Go suite runs in CI.** Collectors, node, simulators and the provider are vetted and
+  tested; setup-go reads its version from go.work.
+  - The simulator harness generated synth-small at 0.01, too small for OneView to page past 500 servers. A
+    hand-generated 0.05 fixture had hidden this. It now generates at 0.05.
+  - The harness generates into a temporary directory renamed into place, so parallel test binaries no longer write
+    one estate at once.
+  - **Windows only:** the DNS simulator's random UDP port can land in a Hyper-V excluded range
+    (
+Protocol udp Port Exclusion Ranges
+
+Start Port    End Port      
+----------    --------      
+     50000       50059     *
+     51710       51809      
+     51810       51909      
+     52031       52130      
+     52131       52230      
+     52231       52330      
+     52331       52430      
+     52431       52530      
+     55617       55716      
+     55717       55816      
+     55917       56016      
+     56017       56116      
+     56117       56216      
+     56305       56404      
+     56405       56504      
+     57156       57255      
+     57258       57357      
+     57358       57457      
+     57495       57594      
+
+* - Administered port exclusions.); a rerun passes.
 - **REQ-PERF-006 (Done): the telemetry fleet at the scale-1 estate.**
   - **Result.** On the 504,474-row tenant `570b1953`, k6 p95 is 35–37 ms (was 275), median 17–18 ms, event-loop lag
     max 0.04 s. Evidence: `docs/evidence/perf-telemetry-fleet-scale1.md`.
@@ -133,11 +164,12 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Next three
 
-1. Put the Go suites (collectors, node, simulator) in CI beside the provider's.
-2. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
+1. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
    instances, so likely Blocked like the other vendor rows.
-3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
+2. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
    time, and it is why this build needed two more host entries).
+3. REQ-INT-015 (finance and procurement: SAP, Oracle, Coupa, QuickBooks) needs vendor systems too; check what can be
+   built on open formats first.
 
 ### Questions for Syed
 

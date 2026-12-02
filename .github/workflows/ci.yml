@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
       - uses: actions/setup-go@v5
-        with: { go-version: "1.23" }
+        with: { go-version-file: go.work }
       - run: pnpm install --frozen-lockfile
       # The console build fetches its fonts (next/font/google), which fails now and then on a runner: up to three
       # attempts, the output reported if all fail.
@@ -33,9 +33,11 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
-      # REQ-INT-013 (ADR-081): the OpenTofu/Terraform provider's vet and unit tests (its acceptance tests need a stack,
-      # OpenTofu and the tenant's automation clients; README).
-      - run: go vet ./apps/terraform-provider/... && go test ./apps/terraform-provider/...
+      # The Go workspace (go.work): collectors, the Discovery Node, the vendor simulators (each runs the real collector
+      # against its simulated vendor, generating synth-small with pnpm on first use) and the OpenTofu/Terraform provider
+      # (REQ-INT-013, ADR-081; its acceptance tests need a stack, OpenTofu and the tenant's automation clients).
+      - run: go vet ./apps/collectors/... ./apps/node/... ./tools/simulator/... ./apps/terraform-provider/...
+      - run: go test ./apps/collectors/... ./apps/node/... ./tools/simulator/... ./apps/terraform-provider/...
       - run: pnpm guard
       - run: pnpm tracker verify
       - run: pnpm tracker report
