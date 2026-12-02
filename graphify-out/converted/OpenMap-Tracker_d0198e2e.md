@@ -161,7 +161,7 @@
 | REQ-SEC-011 | SEC | Security, vulnerabilities, compliance | Encryption at rest and in transit | OpenMap: TLS everywhere, Postgres and ClickHouse encryption (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §6. Security, vulnerabilities, compliance | T-572, T-573, T-574, T-575, T-576, T-577, T-578, T-579, T-580, T-581, T-582, T-585, T-586 | ADR-067 step 1 production OpenBao (docs/evidence/sec-openbao-production.md); step 2 pg_tde lab (docs/evidence/sec-pgtde-verification.md); commit pending; commit 80ead00 (ADR-067 steps 1-2: docs/evidence/sec-openbao-production.md, docs/evidence/sec-pgtde-verification.md); steps 3-6 and in-transit TLS open; ADR-067 steps 1-6 done (at rest): 80ead00, 433e444, commit pending; docs/evidence/sec-openbao-production.md, sec-pgtde-verification.md, sec-pgtde-migration.md, sec-field-encryption.md, sec-backup-encryption.md, sec-clickhouse-encryption.md; open: encryption in transit (service TLS); ADR-067 at rest done (80ead00, 433e444, 661a734); ADR-068 in transit: services CA + PostgreSQL TLS (3467477), ClickHouse TLS (7745d71); open: Valkey, Memgraph, Meilisearch, OpenBao listener. docs/evidence/sec-*.md; e7bc16b, e4fd4af, d0a814f; docs/evidence/sec-tls-stores.md, sec-tls-postgres.md, sec-tls-clickhouse.md, sec-pgtde-migration.md, sec-field-encryption.md, sec-backup-encryption.md, sec-clickhouse-encryption.md; ADR-067, ADR-068 | 2026-10-22 | 2026-11-10 | All six stores encrypted at rest and TLS-only in transit on compose and Helm (kind fresh install verified 2026-11-10); dev stack moved; integration suites and full e2e (en, ar) green on the TLS stack. |
 | REQ-INT-008 | INT | Security, vulnerabilities, compliance | Air-gapped deployment | OpenMap: airgap compose profile, offline bundle (parity + vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §6. Security, vulnerabilities, compliance | T-104, T-106 | Same as REQ-INT-002 (docs/evidence/airgap); scope of REQ-INT-002 (bundle loaded on an egress-blocked Docker-in-Docker host, full e2e green, docs/evidence/airgap) plus the CPU LLM profile exercised offline (REQ-INT-004); commit 46aeaae | 2026-10-22 | 2026-11-01 | Duplicate of REQ-INT-002's scope; remaining: CPU LLM profile exercised offline (REQ-INT-004) |
 | REQ-UI-021 | UI | Analytics, reporting, AI | Standard reports and scheduled exports | OpenMap: Superset dashboards and schedules (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-664, T-665, T-666, T-667 | ADR-078; T-664 contracts unit, T-665 api integration (compose), T-666 ReportsView en+ar, T-667 e2e en+ar on rebuilt api/console/reconciler/bsm-engine images; docs/evidence/console/reports-en.png, reports-ar.png; GraphQL 1.49.0, event 0.13.0, migration 0053 | 2026-10-22 | 2026-12-02 |  |
-| REQ-UI-022 | UI | Analytics, reporting, AI | DOQL (SQL over the data) | OpenMap: Superset SQL Lab over ClickHouse views; GraphQL (parity ~ vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Not started |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI |  |  | 2026-10-22 | 2026-10-22 |  |
+| REQ-UI-022 | UI | Analytics, reporting, AI | DOQL (SQL over the data) | OpenMap: Superset SQL Lab over ClickHouse views; GraphQL (parity ~ vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-668, T-669, T-670, T-671 | ADR-079; T-668 contracts unit, T-669 api integration (compose ClickHouse: views match contract, cross-tenant and base-table reads refused, readonly limits, truncation, saved queries audited), T-670 DoqlView en+ar, T-671 e2e en+ar incl. REST POST /api/v1/doql; docs/evidence/console/doql-en.png, doql-ar.png; GraphQL 1.50.0, REST 1.3.0, migration 0054 | 2026-10-22 | 2026-12-02 |  |
 | REQ-UI-023 | UI | Analytics, reporting, AI | Insights+ BI | OpenMap: embedded Superset, row-level filters per tenant (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Not started |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI |  |  | 2026-10-22 | 2026-10-22 |  |
 | REQ-INT-009 | INT | Analytics, reporting, AI | Webhooks and notifications (email, Slack, Teams, PagerDuty) | OpenMap: event schema, outbox subscribers, tenant-enabled sinks (parity = vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done | Claude |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-562, T-563, T-564, T-565, T-566 | commit f33d6e2; ADR-065; event 0.12.0; GraphQL 1.38.0; docs/evidence/int-notifications.md; docs/evidence/console/integrations-notify-{en,ar}.png | 2026-10-22 | 2026-11-10 |  |
 | REQ-AI-006 | AI | Analytics, reporting, AI | AI assistant over the graph (NL to Cypher, explain impact, anomaly rules) | OpenMap: apps/assistant with local LLM (parity + vs Device42) | Implemented end to end against the compose stack; unit, integration and e2e tests pass; en and ar strings present; OpenTelemetry span and Prometheus metric emitted; works in the airgap profile; guard passes. | P1 | Done |  |  | CAPABILITY-MAP.md §7. Analytics, reporting, AI | T-511, T-143, T-011 | docs/evidence/assistant-eval.json (41/41 on the scale-1 tenant, incl. anomalies en/ar and impact), ADR-028 amendment, GraphQL 1.27.0, assistant contract 0.3.0 | 2026-10-22 | 2026-11-08 | NL to Cypher (REQ-AI-001), impact explanation (impact intent) and anomaly rules (REQ-AI-003) through the conversational assistant; new anomalies intent and skill reading anomaly_findings, narrowed by rule, en and ar. |
@@ -225,7 +225,7 @@
 | IPAM | IPAM, DNS and DHCP | IPAM, DNS, DHCP, network, Onboarding and digital twin |  | 7 | 7 | 100 |
 | DCIM | DCIM: racks, power, cooling, cabling | IPAM, DNS, DHCP, network, DCIM, Onboarding and digital twin |  | 9 | 9 | 100 |
 | BSM | Business service management | Application dependency mapping and business services, Runbooks, BSM, Added |  | 8 | 8 | 100 |
-| UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 35 | 95 |
+| UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 36 | 97 |
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
 | INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 13 | 68 |
 | QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added |  | 5 | 4 | 80 |
@@ -262,11 +262,11 @@
 | ci | packages/contracts/src/ci.ts | 0.12.0 |  | ADR-067 |
 | collector | packages/contracts/src/collector.ts | 0.11.0 |  | ADR-064 |
 | event | packages/contracts/src/event.ts | 0.13.0 |  | ADR-078 |
-| graphql | packages/contracts/graphql/schema.graphql | 1.49.0 |  | ADR-078 |
+| graphql | packages/contracts/graphql/schema.graphql | 1.50.0 |  | ADR-079 |
 | asset | packages/contracts/src/asset.ts | 0.1.0 |  | ADR-002 |
 | impact | packages/contracts/src/impact.ts | 1.2.0 |  | ADR-048 |
 | integration | packages/contracts/src/integration.ts | 0.1.0 |  | ADR-002 |
-| rest | packages/contracts/src/rest.ts | 1.1.0 |  | ADR-025 |
+| rest | packages/contracts/src/rest.ts | 1.3.0 |  | ADR-079 |
 ## Sheet: Decisions
 | ADR number | Title | Status | Date | Link |
 | --- | --- | --- | --- | --- |
@@ -305,6 +305,7 @@
 | ADR-076 | An embedded screen's shell is held to the console floor; the embedded application's pass is reported | Accepted | 2026-11-14 | docs/adr/ADR-076-embedded-screens-shell-judged.md |
 | ADR-077 | The digital twin renders in a Web Worker on an OffscreenCanvas | Accepted | 2026-11-15 | docs/adr/ADR-077-twin-renders-in-a-worker.md |
 | ADR-078 | Standard reports and scheduled exports | Accepted | 2026-12-02 | docs/adr/ADR-078-standard-reports-scheduled-exports.md |
+| ADR-079 | DOQL: read-only SQL over the tenant's data, isolated by ClickHouse | Accepted | 2026-12-02 | docs/adr/ADR-079-doql-sql-over-tenant-data.md |
 ## Sheet: Risks
 | ID | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -808,6 +809,10 @@
 | T-665 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
 | T-666 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
 | T-667 | unit | REQ-UI-021 | 2026-12-02 | Pass | 0 |
+| T-668 | unit | REQ-UI-022 | 2026-12-02 | Pass | 0 |
+| T-669 | unit | REQ-UI-022 | 2026-12-02 | Pass | 0 |
+| T-670 | unit | REQ-UI-022 | 2026-12-02 | Pass | 0 |
+| T-671 | unit | REQ-UI-022 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -858,11 +863,12 @@
 | 2026-11-12 | CI green end to end (run 43215435213): integration, e2e, kind, perf fixed from run annotations; REQ-QA-004 Done; REQ-UI-037 twin drill-down Done; layout-shift, bundle and ARIA fixes; plaintext volumes kept per Syed |  |  |  |
 | 2026-11-15 | ADR-076 (Analytics shell judged, Superset pass reported); REQ-PERF-007 Done (twin renders in a worker, ADR-077, TBT 800->68 ms at 4x); CI fixes (image build retries, Lighthouse causes, assistant timeout); CI green run 43731924138 |  |  |  |
 | 2026-12-02 | Checkpoint 50: REQ-UI-021 standard reports and scheduled exports Done (ADR-078; GraphQL 1.49.0, event 0.13.0, migration 0053; T-664..T-667). Docker Desktop DNS proxy down; images built with buildx --add-host. |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-022 DOQL Done (ADR-079; per-tenant ClickHouse database of definer views and read-only user; GraphQL 1.50.0, REST 1.3.0, migration 0054; T-668..T-671). |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T09:10:08.778Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T09:42:07.554Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 6 | 0 | 31 | 2 | 173 |  |  |
+| All | 5 | 0 | 31 | 2 | 174 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -871,7 +877,7 @@
 | IPAM | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
 | DCIM | 0 | 0 | 0 | 0 | 9 | 9 | 100 |
 | BSM | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
-| UI | 2 | 0 | 0 | 0 | 35 | 37 | 95 |
+| UI | 1 | 0 | 0 | 0 | 36 | 37 | 97 |
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | INT | 3 | 0 | 2 | 1 | 13 | 19 | 68 |
 | QA | 0 | 0 | 1 | 0 | 4 | 5 | 80 |
@@ -879,7 +885,7 @@
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
-| P1 | 2 | 0 | 4 | 2 | 75 | 83 |  |
+| P1 | 1 | 0 | 4 | 2 | 76 | 83 |  |
 | P2 | 4 | 0 | 0 | 0 | 0 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
@@ -894,7 +900,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 173 |  |  |  |  |  |  |
+| 2026-12-02 | 174 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |
