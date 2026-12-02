@@ -1,7 +1,7 @@
 // REQ-BSM-003 — impact modelling use cases: save scenarios and run them through the BSM engine's
 // simulate() with service models, facts and live health loaded from the CMDB and the graph.
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { simulate, type ConditionSeverity } from '@openmap/bsm-engine';
+import { scenarioClosure, simulate, type ConditionSeverity } from '@openmap/bsm-engine';
 import { runbookMinutes, SCENARIO_KIND_SEVERITY } from '@openmap/contracts';
 import type { ImpactScenario, ImpactSimulation } from '@openmap/contracts';
 import { CI_REPOSITORY, type CiRepository } from '../ci/ci.repository.js';
@@ -56,19 +56,22 @@ export class ImpactService {
     });
   }
 
-  async runSimulation(tenantId: string, actor: string, scenarioId: string): Promise<ImpactSimulationView> {
-    const scenario = await this.repo.scenario(tenantId, scenarioId);
-    if (!scenario) throw new NotFoundException('scenario ' + scenarioId + ' not found');
+  /**
+   * What the scenario does, computed and not saved (ADR-082): the What-if run saves it; the assistant's "what happens if
+   * X fails" asks the same engine about an unsaved scenario, so both answer alike.
+   */
+  async predict(scenario: ImpactScenario): Promise<ImpactSimulation> {
+    return (await this.predictWithReach(scenario)).simulation;
+  }
+
+  /** The prediction and how many components the scenario reaches (its closure). */
+  async predictWithReach(scenario: ImpactScenario): Promise<{ simulation: ImpactSimulation; reached: number }> {
+    const tenantId = scenario.tenantId;
     const severity = severityFor(scenario.kind);
-    // First pass over the closure to learn which services and components the simulation will touch.
-    const closureIds = new Set<string>(scenario.failedCiIds);
-    const serviceIds = new Set<string>();
-    for (const rootId of scenario.failedCiIds) {
-      const r = await this.graph.repo.impact(tenantId, rootId, { direction: 'upstream', maxDepth: scenario.options.maxDepth, asOf: scenario.options.at, edgeTypes: [] });
-      for (const n of r.nodes) closureIds.add(n.ci.id);
-      for (const s of r.services) serviceIds.add(s.ci.id);
-    }
-    const services = (await this.cis.findByIds(tenantId, [...serviceIds])).filter((c) => c.type === 'business_service');
+    // The closure is walked once: it says which services and components the simulation touches, and simulate reuses it.
+    const closure = await scenarioClosure(this.graph.repo, scenario);
+    const closureIds = new Set<string>([...scenario.failedCiIds, ...closure.nodes.keys()]);
+    const services = (await this.cis.findByIds(tenantId, [...closure.serviceIds])).filter((c) => c.type === 'business_service');
     const models = await this.facts.modelsFor(tenantId, services.map((s) => s.id));
     const memberIds = [...models.values()].flatMap((m) => m.groups.flatMap((g) => g.memberCiIds));
     const health = await this.facts.healthMap(tenantId, [...new Set([...closureIds, ...memberIds, ...services.map((s) => s.id)])]);
@@ -76,8 +79,16 @@ export class ImpactService {
     // A scenario with a runbook recovers in the runbook's time (ADR-048); otherwise the slowest service recovery.
     const runbookEstimate = scenario.runbook === null ? null : runbookMinutes(scenario.runbook);
     const outageMinutes = runbookEstimate ?? Math.max(0, ...[...facts.values()].map((f) => f.recovery?.estimatedMinutes ?? 0));
-    const result = await simulate(this.graph.repo, { scenario, severity, health, models, facts, outageMinutes });
+    const loadHealth = (ids: readonly string[]) => this.facts.healthMap(tenantId, ids);
+    const result = await simulate(this.graph.repo, { scenario, severity, health, models, facts, outageMinutes, closure, loadHealth });
     result.recommendations = recommendationsFor(result, models, scenario.runbook);
+    return { simulation: result, reached: closure.nodes.size };
+  }
+
+  async runSimulation(tenantId: string, actor: string, scenarioId: string): Promise<ImpactSimulationView> {
+    const scenario = await this.repo.scenario(tenantId, scenarioId);
+    if (!scenario) throw new NotFoundException('scenario ' + scenarioId + ' not found');
+    const result = await this.predict(scenario);
     const saved = await this.outbox.transaction(tenantId, async ({ tx, emit }) => {
       const sim = await this.repo.saveSimulation(tx, result);
       await emit({
@@ -111,29 +122,36 @@ export class ImpactService {
     };
   }
 
+  /** The saved scenario as the engine sees it (with its runbook), or null. */
+  scenarioRecord(tenantId: string, id: string): Promise<ImpactScenario | null> {
+    return this.repo.scenario(tenantId, id);
+  }
+
   cisByIds(tenantId: string, ids: readonly string[]): Promise<CiRecord[]> {
     return this.cis.findByIds(tenantId, ids);
   }
 }
 
 /**
- * The attached runbook first, then recovery steps for services predicted down, and a redundancy recommendation where no
- * group model protects them.
+ * The attached runbook first, then recovery steps for services predicted down or degraded, and a redundancy
+ * recommendation for each such service none of whose groups has a member to spare (every part a single point of
+ * failure). Each carries its kind and subject so the console words it in the reader's language (ADR-082).
  */
 export function recommendationsFor(
   sim: ImpactSimulation,
-  models: ReadonlyMap<string, { groups: readonly unknown[] }>,
+  models: ReadonlyMap<string, { groups: ReadonlyArray<{ memberCiIds: readonly string[]; minHealthy: number }> }>,
   runbook: ImpactScenario['runbook'] = null,
 ): ImpactSimulation['recommendations'] {
   const out: ImpactSimulation['recommendations'] = [];
   // The attached procedure leads (ADR-048): its steps in order, its estimate the sum of their minutes.
-  if (runbook !== null) out.push({ title: 'Follow runbook ' + runbook.code + ': ' + runbook.title, rationale: runbook.steps.map((s) => String(s.order) + '. ' + s.instruction).join(' '), estimatedMinutes: runbookMinutes(runbook) });
+  if (runbook !== null) out.push({ title: 'Follow runbook ' + runbook.code + ': ' + runbook.title, rationale: runbook.steps.map((s) => String(s.order) + '. ' + s.instruction).join(' '), estimatedMinutes: runbookMinutes(runbook), kind: 'runbook', subject: runbook.code + ': ' + runbook.title });
   for (const s of sim.services) {
     if (s.predicted !== 'down' && s.predicted !== 'degraded') continue;
-    if (s.recovery) out.push({ title: 'Recover ' + s.name, rationale: s.recovery.description, estimatedMinutes: s.recovery.estimatedMinutes });
+    if (s.recovery) out.push({ title: 'Recover ' + s.name, rationale: s.recovery.description, estimatedMinutes: s.recovery.estimatedMinutes, kind: 'recover', subject: s.name });
     const model = models.get(s.serviceCiId);
-    if (!model || model.groups.length === 0) {
-      out.push({ title: 'Model redundancy for ' + s.name, rationale: 'No redundancy groups are declared for this service, so any failed dependency is predicted to take it down.', estimatedMinutes: null });
+    const spare = model?.groups.some((g) => g.memberCiIds.length > g.minHealthy) ?? false;
+    if (!spare) {
+      out.push({ title: 'Declare redundancy for ' + s.name, rationale: 'None of this service\'s parts has a declared alternative, so each one it needs is a single point of failure.', estimatedMinutes: null, kind: 'redundancy', subject: s.name });
     }
   }
   return out;

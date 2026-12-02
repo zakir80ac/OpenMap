@@ -48,6 +48,11 @@ export interface Entities {
   range: RangeSpec | null;
   /** "top 5": how many rows a ranking should list. */
   topN: number | null;
+  /**
+   * ADR-082: "which PDUs power the most hosts" ranks the second type by how many of the first each holds (`types[0]` is
+   * counted per `groupBy`), rather than reading "power" as a measurement.
+   */
+  rank: boolean;
 }
 
 export interface Classification {
@@ -140,13 +145,35 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
 ]);
 
 /** Something that looks like an identifier: a token with a letter that also carries a digit, dash, dot or underscore. */
-const CODE_LIKE = new RegExp('^[a-z0-9][a-z0-9._-]*$');
+const CODE_LIKE = new RegExp('^[a-z0-9][a-z0-9._/-]*$');
+/** An IPv4 address or prefix (four dotted numbers, an optional /length): a subnet's or an address's name, though it has no letter. */
+const ADDRESS_LIKE = new RegExp('^[0-9]{1,3}(?:[.][0-9]{1,3}){3}(?:/[0-9]{1,2})?$');
 const HAS_LETTER = new RegExp('[a-z]');
 const HAS_DIGIT = new RegExp('[0-9._-]');
 const QUOTED = new RegExp('["“”«»\'‘’]([^"“”«»\'‘’]{2,})["“”«»\'‘’]', 'g');
-const TOP_N = new RegExp('(?:^|\\s)(?:top|first|اعلى|أعلى|اكبر|أكبر|اول|أول)\\s+([0-9]+)(?:\\s|$)');
+// Matched on normalised text, where alef forms are folded to ا and ى to ي.
+const TOP_N = new RegExp('(?:^|\\s)(?:top|first|اعلي|اكبر|اول)\\s+([0-9]+)(?:\\s|$)');
 
 const CONFIDENCE = ASSISTANT.intentConfidence;
+
+/** The superlative that makes "which X ... the most Y" a ranking of X by their Y (normalised: أكثر is اكثر). */
+const MOST = new RegExp('(?:^|\\s)(?:most|اكثر)\\s+(?:من\\s+)?$');
+
+/**
+ * "Which PDUs power the most hosts", "which subnets hold the most IP addresses", "أي الرفوف تضم أكثر المضيفين": the
+ * type right after the superlative is counted, per the first other type the question names, which is ranked.
+ */
+function rankingOf(
+  normalised: string,
+  found: ReadonlyArray<{ type: CiType; index: number }>,
+): { counted: CiType; ranked: CiType } | null {
+  for (const f of found) {
+    if (!MOST.test(normalised.slice(0, f.index))) continue;
+    const other = found.find((o) => o.type !== f.type);
+    if (other !== undefined) return { counted: f.type, ranked: other.type };
+  }
+  return null;
+}
 
 function tokensOf(text: string): string[] {
   return text.split(' ').filter((t) => t.length > 0);
@@ -190,7 +217,11 @@ function groupByOf(
     return {
       groupBy: { kind: 'attribute', family: attribute.key },
       matched: [marker.term, attribute.hit.term],
-      attributeHit: { ...attribute.hit, index: attribute.hit.index + offset, start: attribute.hit.start + offset },
+      attributeHit: {
+        ...attribute.hit,
+        index: attribute.hit.index + offset,
+        start: attribute.hit.start + offset,
+      },
     };
   }
   if (type !== undefined) {
@@ -220,12 +251,8 @@ function namesOf(original: string, normalised: string, consumed: ReadonlySet<str
   }
   for (const token of tokensOf(normalised)) {
     if (consumed.has(token) || STOP_WORDS.has(token)) continue;
-    if (
-      CODE_LIKE.test(token) &&
-      HAS_LETTER.test(token) &&
-      HAS_DIGIT.test(token) &&
-      !names.some((n) => normalise(n) === token)
-    )
+    const codeLike = CODE_LIKE.test(token) && HAS_LETTER.test(token) && HAS_DIGIT.test(token);
+    if ((codeLike || ADDRESS_LIKE.test(token)) && !names.some((n) => normalise(n) === token))
       names.push(token);
   }
   const marker = matchTerms(normalised, NAME_MARKERS);
@@ -262,6 +289,8 @@ export function intentMarker(text: string): { intent: AssistantIntent; term: str
     'incidents',
     'availability',
     'history',
+    // Last: "how is the uptime" is availability, "state of the incident" an incident question (ADR-082).
+    'health',
   ];
   for (const intent of order) {
     const hit = matchTerms(text, INTENT_TERMS[intent]);
@@ -326,8 +355,16 @@ export function classify(question: string): Classification {
   const typed = typesInOrder(normalised);
   typed.matched.forEach(remember);
   let types = typed.types;
+  const ranking = rankingOf(normalised, typed.found);
+  if (ranking !== null)
+    types = [
+      ranking.counted,
+      ranking.ranked,
+      ...types.filter((x) => x !== ranking.counted && x !== ranking.ranked),
+    ];
 
-  const measured = measurementOf(normalised, types);
+  // Read on the text with the type terms masked: "load balancers" is a type, not the "load" measurement.
+  const measured = measurementOf(typed.masked, types);
   remember(measured.term);
   if (measured.subject !== null && !types.includes(measured.subject)) types = [measured.subject, ...types];
 
@@ -363,17 +400,18 @@ export function classify(question: string): Classification {
   const entities: Entities = {
     types,
     attribute: attributeHit?.key ?? null,
-    measurement: measured.measurement,
-    aggregate: aggregateHit?.key ?? null,
-    groupBy: grouped.groupBy,
+    measurement: ranking === null ? measured.measurement : null,
+    aggregate: ranking === null ? (aggregateHit?.key ?? null) : 'count',
+    groupBy: ranking === null ? grouped.groupBy : { kind: 'type', type: ranking.ranked },
     names,
     filters,
     health: health.health,
     period: period.period,
     range,
     topN,
+    rank: ranking !== null,
   };
-  const derived = deriveIntent(entities, marker?.intent ?? null);
+  const derived = deriveIntent(entities, ranking === null ? (marker?.intent ?? null) : null);
   return { intent: derived.intent, confidence: derived.confidence, locale, entities, matched, normalised };
 }
 
@@ -404,6 +442,10 @@ export function deriveIntent(
   } else if (entities.groupBy !== null && subject !== null) {
     intent = 'count';
     confidence += CONFIDENCE.aggregate;
+  } else if (entities.health !== null && entities.aggregate !== 'count') {
+    // "Which services are down?", "Is SWIFT Payments healthy?": the live state, read where the Services screen reads it.
+    intent = 'health';
+    confidence += CONFIDENCE.health;
   } else if (subject !== null || entities.names.length > 0) {
     intent = 'lookup';
   } else {

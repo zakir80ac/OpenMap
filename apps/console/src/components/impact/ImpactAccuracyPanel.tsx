@@ -132,7 +132,7 @@ export function ImpactAccuracyPanel({ locale }: ImpactAccuracyPanelProps): React
         ) : (
           <>
             <div
-              className="grid grid-cols-2 gap-om-8 md:grid-cols-5"
+              className="grid grid-cols-2 gap-om-8 md:grid-cols-6"
               role="group"
               aria-label={t('impact.accuracy.summary')}
             >
@@ -150,6 +150,10 @@ export function ImpactAccuracyPanel({ locale }: ImpactAccuracyPanelProps): React
               <Stat
                 label={t('impact.accuracy.withoutRootCause')}
                 value={format.integer(accuracy.data.withoutRootCause)}
+              />
+              <Stat
+                label={t('impact.accuracy.withoutServiceImpact')}
+                value={format.integer(accuracy.data.withoutServiceImpact)}
               />
             </div>
             {accuracy.data.recent.length === 0 ? (

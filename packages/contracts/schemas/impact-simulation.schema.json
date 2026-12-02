@@ -239,6 +239,18 @@
                 "type": "null"
               }
             ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "runbook",
+              "recover",
+              "redundancy"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [

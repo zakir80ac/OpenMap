@@ -1,4 +1,4 @@
-// REQ-AI-007 REQ-AI-008 (ADR-028) — the assistant contract (0.2.0): the intents a question is classified into, the
+// REQ-AI-007 REQ-AI-008 (ADR-028) — the assistant contract (0.4.0): the intents a question is classified into, the
 // retrieval skills a plan is made of, the stores they read and the aggregate functions an attribute or
 // measurement question may ask for. The GraphQL enums mirror these lists; the console labels them through i18n.
 import { z } from 'zod';
@@ -17,6 +17,10 @@ export const ASSISTANT_INTENTS = [
   'report',
   /** REQ-AI-006: the open anomaly findings (ADR-053). */
   'anomalies',
+  /** REQ-AI-004 (ADR-082): a briefing on a what-if simulation the person ran, asked from the What-if screen. */
+  'scenario',
+  /** ADR-082: the live health of named CIs, or of a type's CIs by state ("which services are down?"). */
+  'health',
   'unknown',
 ] as const;
 export type AssistantIntent = (typeof ASSISTANT_INTENTS)[number];
@@ -34,6 +38,10 @@ export const ASSISTANT_SKILLS = [
   'history',
   'howto',
   'anomalies',
+  /** REQ-AI-004 (ADR-082): reads one saved simulation and briefs on it. */
+  'impact.scenario',
+  /** ADR-082: live health from the graph, the state the Services screen shows. */
+  'health',
 ] as const;
 export type AssistantSkill = (typeof ASSISTANT_SKILLS)[number];
 export const assistantSkillSchema = z.enum(ASSISTANT_SKILLS);

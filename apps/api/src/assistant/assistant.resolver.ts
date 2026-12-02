@@ -1,5 +1,6 @@
-// REQ-AI-001 REQ-AI-007 REQ-AI-008 — Mutation.askAssistant(question, locale, conversationId), the conversation
-// queries (`conversations`, `conversation`) and `deleteConversation`. A conversation belongs to the user who asked.
+// REQ-AI-001 REQ-AI-004 REQ-AI-007 REQ-AI-008 — Mutation.askAssistant(question, locale, conversationId, simulationId),
+// the conversation queries (`conversations`, `conversation`) and `deleteConversation`. A conversation belongs to the
+// user who asked.
 import { Args, Mutation, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql';
 import { z } from 'zod';
 import { ASSISTANT, LOCALES } from '@openmap/constants';
@@ -30,6 +31,7 @@ export class AssistantResolver {
     @Args('question') question: unknown,
     @Args('locale') locale: unknown,
     @Args('conversationId') conversationId: unknown,
+    @Args('simulationId') simulationId: unknown,
   ): Promise<AssistantAnswerView> {
     return this.service.ask(
       this.tenant.tenantId,
@@ -37,6 +39,7 @@ export class AssistantResolver {
       parseInput(questionArg, question, 'question'),
       parseInput(localeArg, locale, 'locale') ?? null,
       parseInput(optionalIdArg, conversationId, 'conversationId') ?? null,
+      parseInput(optionalIdArg, simulationId, 'simulationId') ?? null,
     );
   }
 
@@ -49,13 +52,21 @@ export class AssistantResolver {
   @Query('conversation')
   @Roles(ROLES.analyst)
   conversation(@Args('id') id: unknown): Promise<ConversationView | null> {
-    return this.conversations.get(this.tenant.tenantId, this.tenant.username, parseInput(idArg, id, 'conversation id'));
+    return this.conversations.get(
+      this.tenant.tenantId,
+      this.tenant.username,
+      parseInput(idArg, id, 'conversation id'),
+    );
   }
 
   @Mutation('deleteConversation')
   @Roles(ROLES.analyst)
   deleteConversation(@Args('id') id: unknown): Promise<boolean> {
-    return this.conversations.remove(this.tenant.tenantId, this.tenant.username, parseInput(idArg, id, 'conversation id'));
+    return this.conversations.remove(
+      this.tenant.tenantId,
+      this.tenant.username,
+      parseInput(idArg, id, 'conversation id'),
+    );
   }
 }
 

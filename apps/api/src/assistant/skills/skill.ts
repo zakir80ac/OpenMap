@@ -67,11 +67,22 @@ export function nameClarification(resolution: NameResolution, question: string):
     .slice(0, ASSISTANT.clarificationChoices)
     .map((ci: CiRecord) => ({
       label: ci.displayName + ' (' + ci.code + ')',
-      value: question.replace(resolution.name, ci.code),
+      value: replaceName(question, resolution.name, ci.code),
     }));
-  return resolution.exact.length > 1
-    ? { key: 'assistant.clarify.which', params: { name: resolution.name }, options }
-    : { key: 'assistant.clarify.noMatch', params: { name: resolution.name }, options };
+  if (resolution.exact.length > 1) return { key: 'assistant.clarify.which', params: { name: resolution.name }, options };
+  // "Did you mean one of these?" only when there is something to choose from.
+  return options.length > 0
+    ? { key: 'assistant.clarify.noMatch', params: { name: resolution.name }, options }
+    : { key: 'assistant.clarify.noMatchNone', params: { name: resolution.name }, options };
+}
+
+/**
+ * The question with the name replaced by the chosen code, whatever case the person typed it in (the resolver works on
+ * the lower-cased name), so choosing an option asks the question again about that CI.
+ */
+export function replaceName(question: string, name: string, code: string): string {
+  const at = question.toLowerCase().indexOf(name.toLowerCase());
+  return at < 0 ? question + ' (' + code + ')' : question.slice(0, at) + code + question.slice(at + name.length);
 }
 
 /** The one CI a name settles on, or null when the person has to choose. */

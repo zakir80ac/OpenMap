@@ -141,16 +141,18 @@ export class ServicesService {
   /**
    * Incidents whose business service still exists. An incident that names a CI the estate no longer has (a replay
    * reset recreates CIs under new ids) would break the whole list through the non-null `Incident.service`, so it is
-   * left out and counted in the log instead.
+   * left out and counted in the log instead. `withoutService` also keeps the incidents that name no service at all (a
+   * site's DR readiness, an environment check): the assistant lists them; the GraphQL list cannot.
    */
-  async incidents(tenantId: string, open: boolean, serviceId: string | null): Promise<IncidentRecord[]> {
+  async incidents(tenantId: string, open: boolean, serviceId: string | null, withoutService = false): Promise<IncidentRecord[]> {
     const all = await this.bsm.incidents(tenantId, { open, serviceCiId: serviceId });
     const serviceIds = [...new Set(all.map((i) => i.serviceCiId).filter((id): id is string => id !== null))];
     const present = new Set((await this.cis.findByIds(tenantId, serviceIds)).map((c) => c.id));
-    const kept = all.filter((i) => i.serviceCiId !== null && present.has(i.serviceCiId));
-    if (kept.length !== all.length)
+    const kept = all.filter((i) => (i.serviceCiId === null ? withoutService : present.has(i.serviceCiId)));
+    const orphaned = all.filter((i) => i.serviceCiId !== null && !present.has(i.serviceCiId)).length;
+    if (orphaned > 0)
       this.logger.warn(
-        { tenantId, orphaned: all.length - kept.length },
+        { tenantId, orphaned },
         'incidents name business services the estate no longer has',
       );
     return kept;

@@ -186,14 +186,16 @@ export const EVAL_QUESTIONS: readonly EvalQuestion[] = [
     locale: 'en',
     question: 'Which business services are down?',
     nameOf: null,
-    expect: { intent: 'lookup', skill: 'graph.query', figure: false, queryMentions: 'BusinessService' },
+    // ADR-082: read from the live health the Services screen shows, not written as Cypher by the model.
+    expect: { intent: 'health', skill: 'health', figure: false, queryMentions: 'BusinessService' },
   },
   {
     id: 'racks-most-hosts',
     locale: 'en',
     question: 'Which racks hold the most hosts?',
     nameOf: null,
-    expect: { intent: 'lookup', skill: 'graph.query', figure: true, queryMentions: 'Rack' },
+    // ADR-082: a ranking, counted per rack in Postgres and listed, not written as Cypher by the model.
+    expect: { intent: 'count', skill: 'cmdb.attributes', figure: true, queryMentions: 'relationships' },
   },
   {
     id: 'small-talk',
@@ -283,7 +285,8 @@ export const EVAL_QUESTIONS: readonly EvalQuestion[] = [
     locale: 'ar',
     question: 'أي خدمات الأعمال معطلة؟',
     nameOf: null,
-    expect: { intent: 'lookup', skill: 'graph.query', figure: false, queryMentions: 'BusinessService' },
+    // ADR-082: read from the live health the Services screen shows, not written as Cypher by the model.
+    expect: { intent: 'health', skill: 'health', figure: false, queryMentions: 'BusinessService' },
   },
   {
     id: 'ar-hosts-per-os',
@@ -335,7 +338,12 @@ export const EVAL_CONVERSATIONS: readonly EvalConversation[] = [
         locale: 'en',
         question: 'What is the average memory of the hosts?',
         nameOf: null,
-        expect: { intent: 'attribute_stats', skill: 'cmdb.attributes', figure: true, queryMentions: 'memoryGb' },
+        expect: {
+          intent: 'attribute_stats',
+          skill: 'cmdb.attributes',
+          figure: true,
+          queryMentions: 'memoryGb',
+        },
       },
       {
         id: 'and-for-vms',

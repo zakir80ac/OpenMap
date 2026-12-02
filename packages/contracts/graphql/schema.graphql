@@ -1,4 +1,4 @@
-# REQ-CORE-006 — OpenMap GraphQL contract, version 1.51.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
+# REQ-CORE-006 — OpenMap GraphQL contract, version 1.52.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
 # Served by apps/api (Mercurius). Breaking changes require an ADR and a tracker row.
 
 scalar DateTime
@@ -264,6 +264,8 @@ type ImpactSimulation {
   services: [AffectedService!]!
   totals: ImpactTotals!
   recommendations: [Recommendation!]!
+  "Every CI on the services' propagation paths, so a chain reads by name (ADR-082)."
+  pathCis: [Ci!]!
 }
 "A resolved incident compared with the simulation of its root cause (REQ-BSM-004, ADR-047)."
 type ImpactValidation {
@@ -288,10 +290,12 @@ type ImpactAccuracy {
   meanAccuracy: Float
   "Validations whose prediction matched the incident exactly."
   exact: Int!
-  "Resolved incidents with a root cause that are not validated yet."
+  "Resolved incidents with a root cause that are not validated yet, or were validated by an older prediction model."
   pending: Int!
   "Resolved incidents the sweep cannot compare because they name no root cause."
   withoutRootCause: Int!
+  "Validated incidents that hit no business service and for which the model predicted none: they agree, but say nothing about the model, so they are left out of validated, meanAccuracy, exact and recent (ADR-082)."
+  withoutServiceImpact: Int!
   recent: [ImpactValidation!]!
 }
 "A DNS zone kept in sync both ways (REQ-IPAM-003, ADR-055): transferred from its server and updated through it."
@@ -468,10 +472,19 @@ type ImpactTotals {
   usersAffected: Int!
   revenueAtRiskPerHour: Money
 }
+"What a recommendation asks for (ADR-082); null on simulations saved before it was recorded."
+enum RecommendationKind {
+  runbook
+  recover
+  redundancy
+}
 type Recommendation {
   title: String!
   rationale: String!
   estimatedMinutes: Int
+  "The console words a recommendation of a known kind in the reader's language, about this subject."
+  kind: RecommendationKind
+  subject: String
 }
 
 # REQ-BSM-006 REQ-BSM-008 (ADR-024) — SLAs, availability by period and incident response with RCA.
@@ -2516,6 +2529,8 @@ enum AssistantIntent {
   howto
   report
   anomalies
+  scenario
+  health
   unknown
 }
 enum AssistantStore {
@@ -3816,9 +3831,11 @@ type Mutation {
   """
   assignSla(serviceId: UUID!, slaId: UUID): ServiceHealth!
   """
-  Answers in `locale` (en or ar; the tenant's locale when omitted) over Postgres, Memgraph and ClickHouse.
+  Answers in `locale` (en or ar; the tenant's locale when omitted) over Postgres, Memgraph and ClickHouse. With
+  `simulationId` the answer is a briefing on that saved what-if simulation (REQ-AI-004, ADR-082); the question is kept
+  as the turn's text.
   """
-  askAssistant(question: String!, locale: String, conversationId: UUID): AssistantAnswer!
+  askAssistant(question: String!, locale: String, conversationId: UUID, simulationId: UUID): AssistantAnswer!
   deleteConversation(id: UUID!): Boolean!
   updateTenantSettings(input: TenantSettingsInput!): TenantSettings!
   updateOrganization(input: OrganizationInput!): Organization!

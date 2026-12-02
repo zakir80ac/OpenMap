@@ -32,6 +32,11 @@ test('the accuracy panel validates incidents and shows the result', async ({ pag
   await expect(table.getByRole('row').nth(1)).toBeVisible({ timeout: VALIDATE_TIMEOUT_MS });
   // Every replayed incident names its root cause: the first row links it.
   await expect(table.getByRole('row').nth(1).getByRole('link').first()).toBeVisible();
+  // ADR-082: incidents that hit no service and for which none was predicted are counted apart, not listed as rows of
+  // "None": a listed row names a service it hit, or one the model predicted (the "predicted, not hit" column).
+  await expect(summary.getByText(translate(locale, 'impact.accuracy.withoutServiceImpact'))).toBeVisible();
+  const cells = table.getByRole('row').nth(1).getByRole('cell');
+  await expect(cells.nth(2).getByRole('link').or(cells.nth(4).getByRole('link')).first()).toBeVisible();
   await expect(page.getByRole('alert').filter({ hasText: translate(locale, 'common.error') })).toHaveCount(0);
 
   await panel.scrollIntoViewIfNeeded();

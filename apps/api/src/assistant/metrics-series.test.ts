@@ -105,6 +105,7 @@ describe('metrics.series', () => {
       context,
     );
     expect(unknown.results).toEqual([]);
-    expect(unknown.clarification?.key).toBe('assistant.clarify.noMatch');
+    // Nothing close to choose from: the answer says so rather than offering an empty "did you mean".
+    expect(unknown.clarification?.key).toBe('assistant.clarify.noMatchNone');
   });
 });

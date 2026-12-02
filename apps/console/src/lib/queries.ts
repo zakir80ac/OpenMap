@@ -733,6 +733,9 @@ export interface Recommendation {
   title: string;
   rationale: string;
   estimatedMinutes: number | null;
+  /** ADR-082: worded by the console when known; null on simulations saved before it was recorded. */
+  kind: 'runbook' | 'recover' | 'redundancy' | null;
+  subject: string | null;
 }
 
 export interface ImpactSimulation {
@@ -742,6 +745,8 @@ export interface ImpactSimulation {
   durationMs: number;
   failedCis: CiSummary[];
   affectedApplications: CiSummary[];
+  /** Every CI on the services' paths (ADR-082). */
+  pathCis: CiSummary[];
   services: AffectedService[];
   totals: ImpactTotals;
   recommendations: Recommendation[];
@@ -754,9 +759,10 @@ const SIMULATION_FIELDS = [
   'scenario { ' + SCENARIO_FIELDS + ' }',
   'failedCis { ' + CI_SUMMARY_FIELDS + ' }',
   'affectedApplications { ' + CI_SUMMARY_FIELDS + ' }',
+  'pathCis { ' + CI_SUMMARY_FIELDS + ' }',
   'services { ' + AFFECTED_SERVICE_FIELDS + ' }',
   'totals { servicesDown servicesDegraded usersAffected revenueAtRiskPerHour { amount currency } }',
-  'recommendations { title rationale estimatedMinutes }',
+  'recommendations { title rationale estimatedMinutes kind subject }',
 ].join(' ');
 
 const SCENARIOS_QUERY = [
@@ -964,6 +970,8 @@ export interface ImpactAccuracy {
   exact: number;
   pending: number;
   withoutRootCause: number;
+  /** Incidents that hit no business service and for which the model predicted none: left out of the measure. */
+  withoutServiceImpact: number;
   recent: ImpactValidation[];
 }
 
@@ -987,7 +995,7 @@ const VALIDATION_FIELDS = [
   'unexpectedServices { ' + CI_SUMMARY_FIELDS + ' }',
   'accuracy validatedAt',
 ].join(' ');
-const ACCURACY_FIELDS = 'validated meanAccuracy exact pending withoutRootCause recent { ' + VALIDATION_FIELDS + ' }';
+const ACCURACY_FIELDS = 'validated meanAccuracy exact pending withoutRootCause withoutServiceImpact recent { ' + VALIDATION_FIELDS + ' }';
 const SUGGESTION_FIELDS =
   'id type occurrences state updatedAt from { ' + CI_SUMMARY_FIELDS + ' } to { ' + CI_SUMMARY_FIELDS + ' } lastIncident { id title }';
 
@@ -1053,15 +1061,20 @@ export interface AssistantAnswer {
 }
 
 const ASK_ASSISTANT_MUTATION = [
-  'mutation AskAssistant($question: String!, $locale: String) {',
-  '  askAssistant(question: $question, locale: $locale) { text cypher rows intent confidence grounded figures { label value unit } evidence { skill store query params rows durationMs error } followUps clarification { question options { label value } } cis { ' +
+  'mutation AskAssistant($question: String!, $locale: String, $simulationId: UUID) {',
+  '  askAssistant(question: $question, locale: $locale, simulationId: $simulationId) { text cypher rows intent confidence grounded figures { label value unit } evidence { skill store query params rows durationMs error } followUps clarification { question options { label value } } cis { ' +
     CI_SUMMARY_FIELDS +
     ' } }',
   '}',
 ].join('\n');
 
-export function askAssistant(question: string, locale: Locale): Promise<AssistantAnswer> {
-  return gql<{ askAssistant: AssistantAnswer }>(ASK_ASSISTANT_MUTATION, { question, locale }).then(
+/** With a simulation id the answer is the assistant's briefing on that saved what-if (REQ-AI-004, ADR-082). */
+export function askAssistant(
+  question: string,
+  locale: Locale,
+  simulationId: string | null = null,
+): Promise<AssistantAnswer> {
+  return gql<{ askAssistant: AssistantAnswer }>(ASK_ASSISTANT_MUTATION, { question, locale, simulationId }).then(
     (data) => data.askAssistant,
   );
 }

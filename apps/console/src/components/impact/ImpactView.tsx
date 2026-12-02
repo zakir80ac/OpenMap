@@ -39,6 +39,7 @@ import {
   type CiSummary,
   type ImpactScenario,
   type ImpactSimulation,
+  type Recommendation,
 } from '@/lib/queries';
 import { useFormatters, useT, type Translate } from '@/providers';
 import { HiddenLayersNotice, visibleLayersFilter } from '@/components/common/HiddenLayersNotice';
@@ -70,6 +71,54 @@ function ciHref(locale: Locale, ci: Pick<CiSummary, 'id'>): string {
 interface RunOutcome {
   simulation: ImpactSimulation;
   condition: ImpactCondition;
+}
+
+/**
+ * What the affected services put at risk: users and revenue are summed over the services predicted down or degraded
+ * that record them, and stay null when none does, so an unrecorded figure reads "not recorded" rather than 0.
+ */
+interface Exposure {
+  /** Whether any service is predicted down or degraded. */
+  hit: boolean;
+  users: number | null;
+  revenue: { amount: number; currency: string } | null;
+}
+
+function exposureOf(simulation: ImpactSimulation): Exposure {
+  const hit = simulation.services.filter((s) => s.predicted === 'down' || s.predicted === 'degraded');
+  const usersRecorded = hit.some((s) => s.usersAffected !== null);
+  return {
+    hit: hit.length > 0,
+    users: usersRecorded ? simulation.totals.usersAffected : null,
+    revenue: simulation.totals.revenueAtRiskPerHour,
+  };
+}
+
+/**
+ * A recommendation in the reader's language (ADR-082): a known kind is worded here about its subject; the runbook's
+ * steps and a service's recovery procedure are the owner's own words and stay as written.
+ */
+function recommendationTitle(t: Translate, rec: Recommendation): string {
+  // A simulation saved before kinds were recorded carries none: its own words stand.
+  return !rec.kind || !rec.subject
+    ? rec.title
+    : t(`impact.recommendation.${rec.kind}.title`, { subject: rec.subject });
+}
+
+function exposureSentence(
+  t: Translate,
+  format: ReturnType<typeof useFormatters>,
+  exposure: Exposure,
+): string {
+  const users = exposure.users === null ? null : format.integer(exposure.users);
+  const revenue =
+    exposure.revenue === null
+      ? null
+      : format.number(exposure.revenue.amount) + ' ' + exposure.revenue.currency;
+  if (users !== null && revenue !== null) return t('impact.result.exposureBoth', { users, revenue });
+  if (users !== null) return t('impact.result.exposureUsers', { users });
+  if (revenue !== null) return t('impact.result.exposureRevenue', { revenue });
+  return t('impact.result.exposureNone');
 }
 
 export function ImpactView({ locale }: ImpactViewProps): ReactNode {
@@ -111,7 +160,12 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
 
   const can = useCan();
   const allowed = can(ROLES.operator);
-  const assistant = useMutation({ mutationFn: (question: string) => askAssistant(question, locale) });
+  // REQ-AI-004 (ADR-082): the suggestions are the assistant's briefing on the simulation just run, read by its id; the
+  // question is only the turn's text in the conversation.
+  const assistant = useMutation({
+    mutationFn: (input: { question: string; simulationId: string }) =>
+      askAssistant(input.question, locale, input.simulationId),
+  });
   const askAbout = (outcome: RunOutcome): void => {
     const question = t('impact.assistant.question', {
       components: componentsLabel(t, outcome.simulation.failedCis),
@@ -119,7 +173,7 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
       down: format.integer(outcome.simulation.totals.servicesDown),
       degraded: format.integer(outcome.simulation.totals.servicesDegraded),
     });
-    assistant.mutate(question);
+    assistant.mutate({ question, simulationId: outcome.simulation.id });
   };
 
   const run = useMutation({
@@ -158,6 +212,12 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
   });
 
   const outcome = rerun.data ?? run.data;
+  // The services the scenario changes; the ones it reaches but predicts to keep running are counted, not listed.
+  const affected = outcome ? outcome.simulation.services.filter((s) => s.predicted !== 'unaffected') : [];
+  const spared = outcome ? outcome.simulation.services.length - affected.length : 0;
+  const exposure: Exposure = outcome
+    ? exposureOf(outcome.simulation)
+    : { hit: false, users: null, revenue: null };
   const running = run.isPending || rerun.isPending;
   const canRun = chosen.length > 0 && activeCondition !== undefined && !running;
 
@@ -183,6 +243,7 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
       ...simulation.failedCis,
       ...simulation.affectedApplications,
       ...simulation.services.map((s) => s.service),
+      ...simulation.pathCis,
     ].find((ci) => ci.id === id)?.displayName ?? id;
 
   return (
@@ -485,15 +546,22 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                   <p className="text-om-2xs font-semibold uppercase tracking-[0.08em] text-om-muted">
                     {t('impact.result.usersRevenue')}
                   </p>
-                  <p className="font-om-display text-om-lg font-extrabold text-om-primary">
-                    {format.integer(outcome.simulation.totals.usersAffected)}
-                    {outcome.simulation.totals.revenueAtRiskPerHour !== null
-                      ? ' · ' +
-                        format.number(outcome.simulation.totals.revenueAtRiskPerHour.amount) +
-                        ' ' +
-                        outcome.simulation.totals.revenueAtRiskPerHour.currency
-                      : ''}
-                  </p>
+                  {exposure.users === null && exposure.revenue === null ? (
+                    // Neither is recorded: said once, in the card's quieter size.
+                    <p className="font-om-display text-om-md font-bold text-om-secondary">
+                      {t('impact.result.notRecorded')}
+                    </p>
+                  ) : (
+                    <p className="font-om-display text-om-lg font-extrabold text-om-primary">
+                      {exposure.users === null
+                        ? t('impact.result.notRecorded')
+                        : format.integer(exposure.users)}
+                      {' · '}
+                      {exposure.revenue === null
+                        ? t('impact.result.notRecorded')
+                        : format.number(exposure.revenue.amount) + ' ' + exposure.revenue.currency}
+                    </p>
+                  )}
                 </Card>
               </section>
 
@@ -515,14 +583,8 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                     condition: conditionLabel(t, outcome.condition),
                     down: format.integer(outcome.simulation.totals.servicesDown),
                     degraded: format.integer(outcome.simulation.totals.servicesDegraded),
-                    users: format.integer(outcome.simulation.totals.usersAffected),
-                    revenue:
-                      outcome.simulation.totals.revenueAtRiskPerHour === null
-                        ? t('common.none')
-                        : format.number(outcome.simulation.totals.revenueAtRiskPerHour.amount) +
-                          ' ' +
-                          outcome.simulation.totals.revenueAtRiskPerHour.currency,
                   })}
+                  {exposure.hit ? ' ' + exposureSentence(t, format, exposure) : ''}
                 </p>
                 <p className="text-om-xs text-om-secondary">
                   {t('impact.result.applications', {
@@ -533,11 +595,11 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                 <h3 className="text-om-2xs font-semibold uppercase tracking-[0.08em] text-om-muted">
                   {t('impact.result.propagation')}
                 </h3>
-                {outcome.simulation.services.length === 0 ? (
+                {affected.length === 0 ? (
                   <p className="text-om-sm text-om-secondary">{t('impact.result.noServices')}</p>
                 ) : (
                   <ul className="flex flex-col gap-om-6">
-                    {outcome.simulation.services.map((service) => (
+                    {affected.map((service) => (
                       <li
                         key={service.service.id}
                         className="flex flex-wrap items-center gap-om-6 rounded-om-panel border border-om-border-glass bg-om-surface2/60 px-om-10 py-om-8 text-om-xs"
@@ -545,7 +607,7 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                         {service.path.map((id, index) => (
                           <span key={id + String(index)} className="flex items-center gap-om-6">
                             {index > 0 ? (
-                              <span aria-hidden="true" className="text-om-muted">
+                              <span aria-hidden="true" className="inline-block text-om-muted rtl:-scale-x-100">
                                 →
                               </span>
                             ) : null}
@@ -572,7 +634,12 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                 <h3 className="text-om-2xs font-semibold uppercase tracking-[0.08em] text-om-muted">
                   {t('impact.result.affected')}
                 </h3>
-                {outcome.simulation.services.length > 0 ? (
+                {spared > 0 ? (
+                  <p className="text-om-xs text-om-secondary">
+                    {t('impact.result.spared', { count: format.integer(spared) })}
+                  </p>
+                ) : null}
+                {affected.length > 0 ? (
                   <table className="w-full border-collapse text-om-sm">
                     <thead>
                       <tr className="border-b border-om-border-glass text-om-2xs font-semibold uppercase tracking-[0.08em] text-om-muted">
@@ -591,7 +658,7 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                       </tr>
                     </thead>
                     <tbody>
-                      {outcome.simulation.services.map((service) => (
+                      {affected.map((service) => (
                         <tr
                           key={service.service.id}
                           className="border-b border-om-border-glass align-top last:border-b-0"
@@ -680,8 +747,14 @@ export function ImpactView({ locale }: ImpactViewProps): ReactNode {
                             {format.integer(index + 1)}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-om-sm font-medium text-om-primary">{rec.title}</span>
-                            <span className="block text-om-xs text-om-secondary">{rec.rationale}</span>
+                            <span className="block text-om-sm font-medium text-om-primary">
+                              {recommendationTitle(t, rec)}
+                            </span>
+                            <span className="block text-om-xs text-om-secondary">
+                              {rec.kind === 'redundancy'
+                                ? t('impact.recommendation.redundancy.rationale')
+                                : rec.rationale}
+                            </span>
                           </span>
                           {rec.estimatedMinutes !== null ? (
                             <Tag>

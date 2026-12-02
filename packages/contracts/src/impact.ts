@@ -12,6 +12,14 @@ import { relationshipTypeSchema } from './ci.js';
  * a real incident's root cause to measure the prediction, and stay out of the saved list.
  */
 export const SCENARIO_ORIGINS = ['user', 'incident'] as const;
+
+/**
+ * ADR-082 — what a recommendation asks for, so the console words it in the reader's language: follow the attached
+ * runbook, recover a service by its own procedure, or declare the redundancy a service lacks. `subject` is the runbook
+ * (code and title) or the service name; `title` and `rationale` stay as written for any other reader.
+ */
+export const RECOMMENDATION_KINDS = ['runbook', 'recover', 'redundancy'] as const;
+export type RecommendationKind = (typeof RECOMMENDATION_KINDS)[number];
 export const scenarioOriginSchema = z.enum(SCENARIO_ORIGINS);
 export type ScenarioOrigin = z.infer<typeof scenarioOriginSchema>;
 
@@ -197,7 +205,13 @@ export const impactSimulationSchema = z.object({
     revenueAtRiskPerHour: z.object({ amount: z.number().min(0), currency: z.string().length(3) }).nullable(),
   }),
   recommendations: z.array(
-    z.object({ title: z.string().min(1), rationale: z.string().min(1), estimatedMinutes: z.number().int().min(0).nullable() }),
+    z.object({
+      title: z.string().min(1),
+      rationale: z.string().min(1),
+      estimatedMinutes: z.number().int().min(0).nullable(),
+      kind: z.enum(RECOMMENDATION_KINDS).optional(),
+      subject: z.string().min(1).optional(),
+    }),
   ),
 });
 export type ImpactSimulation = z.infer<typeof impactSimulationSchema>;

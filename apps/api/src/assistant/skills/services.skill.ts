@@ -2,7 +2,7 @@
 // through the same services module (ADR-024) so the assistant's uptime figure is the one on the report. A named
 // service narrows both; a name that matches nothing or several services comes back as a clarification.
 import { Inject, Injectable } from '@nestjs/common';
-import { ASSISTANT, SLA } from '@openmap/constants';
+import { ASSISTANT, SLA, TIME } from '@openmap/constants';
 import type { AvailabilityLine, IncidentLine, SkillParams, Summary } from '@openmap/assistant';
 import { CI_REPOSITORY, type CiRepository } from '../../ci/ci.repository.js';
 import type { CiRecord } from '../../ci/ci.types.js';
@@ -83,11 +83,21 @@ export class ServicesSkill {
     const query = 'incidents(open=' + String(step.open) + (service === null ? '' : ', serviceId=' + service.id) + ')';
     const params = { open: step.open, service: service?.displayName ?? null };
     try {
-      const incidents = await this.services.incidents(context.tenantId, step.open, service?.id ?? null);
+      // Every incident, also those that name no service (a site's DR readiness): "which incidents are open" means all.
+      const listed = await this.services.incidents(context.tenantId, step.open, service?.id ?? null, service === null);
+      // The store's "not open" is every incident; a question about closed ones means those resolved or closed.
+      const all = step.open ? listed : listed.filter((i) => i.resolvedAt !== null || i.closedAt !== null);
+      // A named window ("resolved last week") keeps the incidents opened (open ones) or resolved (closed ones) in it.
+      const end = Date.now() - step.offsetHours * TIME.msPerHour;
+      const start = step.hours === null ? null : end - step.hours * TIME.msPerHour;
+      const incidents = start === null ? all : all.filter((i) => {
+        const at = Date.parse(step.open ? i.openedAt : (i.resolvedAt ?? i.closedAt ?? i.openedAt));
+        return at >= start && at <= end;
+      });
       const serviceIds = [...new Set(incidents.map((i) => i.serviceCiId).filter((id): id is string => id !== null))];
       const names = new Map((await this.cis.findByIds(context.tenantId, serviceIds)).map((c) => [c.id, c.displayName]));
       const lines: IncidentLine[] = incidents.slice(0, ASSISTANT.skillRowLimit).map((i) => ({ id: i.id, title: i.title, severity: i.severity, state: i.state, serviceName: i.serviceCiId === null ? null : (names.get(i.serviceCiId) ?? null) }));
-      const summary: Summary = { kind: 'incidents', open: step.open, lines, scopeName: service?.displayName ?? null };
+      const summary: Summary = { kind: 'incidents', open: step.open, lines, total: incidents.length, scopeName: service?.displayName ?? null, days: step.hours === null ? null : step.hours / TIME.hoursPerDay };
       const rows = lines.map((l) => ({ title: l.title, severity: l.severity, state: l.state, service: l.serviceName }));
       return { results: [result(step, 'postgres', query, params, rows, elapsed(), summary, serviceIds)], clarification: null };
     } catch (err) {

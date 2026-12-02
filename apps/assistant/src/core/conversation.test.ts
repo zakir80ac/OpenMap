@@ -153,11 +153,14 @@ describe('plan', () => {
       groupBy: null,
     });
   });
-  it('routes health questions and open-ended lookups to the graph', () => {
-    expect(plan(classify('how many hosts are down'), 'how many hosts are down').steps[0]?.skill).toBe(
-      'graph.query',
-    );
-    expect(plan(classify('which racks hold the most hosts'), 'q').steps[0]?.skill).toBe('graph.query');
+  it('reads health from the live state and a ranking as a count per group (ADR-082)', () => {
+    expect(plan(classify('how many hosts are down'), 'how many hosts are down').steps[0]).toMatchObject({ skill: 'health', type: 'host', health: 'down' });
+    expect(plan(classify('which racks hold the most hosts'), 'q').steps[0]).toMatchObject({
+      skill: 'cmdb.attributes',
+      type: 'host',
+      groupBy: { kind: 'type', type: 'rack' },
+      rank: true,
+    });
   });
   it('finds the how-to topic by the screen words', () => {
     expect(howtoTopic(normalise('How do I add a subnet?'))).toBe('ipam');
@@ -202,6 +205,7 @@ const summaries: Summary[] = [
     groups: 125,
     total: 1500,
     filters: ['vmware'],
+    top: [{ name: 'esx-01', count: 24 }],
   },
   {
     kind: 'measurement',
@@ -279,9 +283,11 @@ const summaries: Summary[] = [
     lines: [
       { id: 'i1', title: 'Core switch down', severity: 'critical', state: 'open', serviceName: 'Payments' },
     ],
+    total: 1,
     scopeName: null,
+    days: 7,
   },
-  { kind: 'incidents', open: true, lines: [], scopeName: 'Payments' },
+  { kind: 'incidents', open: true, lines: [], total: 0, scopeName: 'Payments', days: null },
   {
     kind: 'impact',
     root: { ciId: 'h1', name: 'ledger-db' },
@@ -290,6 +296,17 @@ const summaries: Summary[] = [
     down: 1,
     degraded: 0,
     nodes: 7,
+    dependencies: [],
+  },
+  {
+    kind: 'impact',
+    root: { ciId: 'h1', name: 'ledger-db' },
+    direction: 'downstream',
+    services: [{ ciId: 's1', name: 'Online banking', predicted: 'unaffected' }],
+    down: 0,
+    degraded: 0,
+    nodes: 9,
+    dependencies: [{ name: 'RYD-DH01-A-04 PDU-A', type: 'pdu' }],
   },
   {
     kind: 'impact',
@@ -299,6 +316,7 @@ const summaries: Summary[] = [
     down: 0,
     degraded: 0,
     nodes: 0,
+    dependencies: [],
   },
   {
     kind: 'history',
@@ -388,7 +406,7 @@ describe.each(LOCALES)('compose (%s)', (locale) => {
     expect(estate.text).toContain(t('assistant.answer.notMeasured'));
     expect(estate.figures.map((f) => f.label)).not.toContain(t('assistant.answer.estateAvailabilityLabel'));
   });
-  it('joins several summaries and words a failed step with its reason', () => {
+  it('joins several summaries and words a failed step in the answer language, its reason left to the evidence', () => {
     const all = composeAll(
       [
         { summary: summaries[0] ?? null, error: null },
@@ -397,7 +415,8 @@ describe.each(LOCALES)('compose (%s)', (locale) => {
       t,
       locale,
     );
-    expect(all.text).toContain('timed out');
+    expect(all.text).not.toContain('timed out');
+    expect(all.text).toContain(t('assistant.answer.failed'));
     expect(all.figures).toHaveLength(1);
     expect(composeAll([], t, locale).text).toBe(t('assistant.answer.none'));
     expect(listItems(t, ['a', 'b', 'c'], 2)).toContain(t('assistant.answer.more', { count: 1 }));

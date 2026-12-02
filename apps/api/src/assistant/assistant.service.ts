@@ -15,6 +15,7 @@ import {
   createLlmClient,
   hasContent,
   extractProse,
+  proseRequirements,
   intentMessages,
   isSmallTalk,
   parseVerdict,
@@ -45,16 +46,29 @@ import { OutboxService } from '../outbox/outbox.service.js';
 import { TenantSettingsService } from '../tenant/tenant-settings.service.js';
 import type { AssistantAnswerView } from './assistant.types.js';
 import { ConversationsService } from './conversations.service.js';
+import { EntityResolver } from './entity.resolver.js';
 import { AttributesSkill } from './skills/attributes.skill.js';
 import { ciIdsIn, GraphSkill } from './skills/graph.skill.js';
 import { MetricsSkill } from './skills/metrics.skill.js';
 import { AnomaliesSkill } from './skills/anomalies.skill.js';
+import { ScenarioSkill } from './skills/scenario.skill.js';
+import { HealthSkill } from './skills/health.skill.js';
 import { ServicesSkill } from './skills/services.skill.js';
 import type { SkillContext, SkillOutcome } from './skills/skill.js';
 
 export { ciIdsIn };
 
 type Outcome = AssistantTurnOutcome;
+
+/** Intents whose answer is about a named CI; their unmarked names are looked up (ADR-082). */
+const NAMED_INTENTS: ReadonlySet<AssistantIntent> = new Set([
+  'impact',
+  'history',
+  'availability',
+  'incidents',
+  'measurement',
+  'health',
+]);
 
 /** Where a turn is recorded: the conversation it continues (null opens a new one) and the locale it was asked in. */
 interface Thread {
@@ -92,6 +106,9 @@ export class AssistantService {
     private readonly graph: GraphSkill,
     private readonly conversations: ConversationsService,
     private readonly anomalies: AnomaliesSkill,
+    private readonly scenarios: ScenarioSkill,
+    private readonly healthSkill: HealthSkill,
+    private readonly entities: EntityResolver,
   ) {
     this.llm = createLlmClient(env);
   }
@@ -102,6 +119,7 @@ export class AssistantService {
     question: string,
     requestedLocale: Locale | null,
     conversationId: string | null = null,
+    simulationId: string | null = null,
   ): Promise<AssistantAnswerView> {
     if (!this.env.FEATURE_ASSISTANT)
       throw new ForbiddenException('the assistant is disabled in this deployment (FEATURE_ASSISTANT)');
@@ -113,6 +131,27 @@ export class AssistantService {
     const thread: Thread = { conversationId, locale };
 
     let c = classify(question);
+    // REQ-AI-004 (ADR-082): asked from the What-if screen about a simulation, the answer is the briefing on it; the
+    // question is the turn's text and is not read for an intent or names.
+    if (simulationId !== null) {
+      c = { ...c, intent: 'scenario', confidence: 1, matched: ['simulation:' + simulationId] };
+      const context: SkillContext = { tenantId, locale, question, types: [] };
+      const outcome = await this.runStep({ skill: 'impact.scenario', simulationId }, context);
+      return this.compose(tenantId, actor, question, c, outcome.results, started, thread, locale, t);
+    }
+    // ADR-082: a name the question does not mark ("availability of Mobile Banking last month") is looked up among the
+    // CI names before the question is read as a follow-up, which would otherwise borrow the previous turn's name.
+    if (c.entities.names.length === 0 && NAMED_INTENTS.has(c.intent)) {
+      const names = await this.entities.namesIn(tenantId, question);
+      if (names.length > 0)
+        // A name found raises the reading's confidence as a marked one would, so the model is not asked to break a tie.
+        c = {
+          ...c,
+          entities: { ...c.entities, names },
+          confidence: Math.min(1, c.confidence + ASSISTANT.intentConfidence.name),
+          matched: [...c.matched, ...names.map((n) => 'name:' + n)],
+        };
+    }
     // REQ-AI-008: "and last month?" is read against what the conversation's previous turn resolved to.
     if (conversationId !== null) {
       const previous = await this.conversations.previousContext(tenantId, actor, conversationId);
@@ -166,6 +205,21 @@ export class AssistantService {
       results.push(...outcome.results);
     }
 
+    return this.compose(tenantId, actor, question, c, results, started, thread, locale, t);
+  }
+
+  /** Words the skills' results, rewords them through the model when allowed, and records the turn. */
+  private async compose(
+    tenantId: string,
+    actor: string,
+    question: string,
+    c: Classification,
+    results: SkillResult[],
+    started: number,
+    thread: Thread,
+    locale: Locale,
+    t: ReturnType<typeof createTranslator>,
+  ): Promise<AssistantAnswerView> {
     const summaries = results.map((r) => r.summary);
     const composed = composeAll(results, t, locale);
     const cis = await this.cis.findByIds(tenantId, [
@@ -176,8 +230,12 @@ export class AssistantService {
     // The model rewords only answers with content, and only in the locales the deployment trusts it with: the CPU
     // profile's small model writes English well and Arabic poorly, so ASSISTANT_PROSE_LOCALES keeps Arabic deterministic.
     const proseLocales = this.env.ASSISTANT_PROSE_LOCALES.split(',').map((l) => l.trim());
+    // Only answers whose every summary may be reworded are (proseRequirements: breakdowns, rows, impact lists and the
+    // what-if briefing stay as composed), and the rewording must keep the subject and the names listed.
+    const requirements = results.map((r) => (r.summary === null ? [] : proseRequirements(r.summary, t)));
     if (
       this.env.ASSISTANT_PROSE &&
+      requirements.every((req) => req !== null) &&
       proseLocales.includes(locale) &&
       results.some((r) => r.summary !== null && hasContent(r.summary))
     ) {
@@ -189,6 +247,7 @@ export class AssistantService {
         summaries,
         results,
         cis.map((ci) => ci.displayName),
+        requirements.flatMap((req) => req ?? []),
       );
       if (prose !== null) text = prose;
       else grounded = false;
@@ -197,7 +256,16 @@ export class AssistantService {
     const answer = this.answer(c, text, results, followUps, null, grounded, cis);
     answer.figures = composed.figures;
     const allFailed = results.length > 0 && results.every((r) => r.error !== null);
-    return this.finish(tenantId, actor, question, c, answer, started, allFailed ? 'failed' : 'answered', thread);
+    return this.finish(
+      tenantId,
+      actor,
+      question,
+      c,
+      answer,
+      started,
+      allFailed ? 'failed' : 'answered',
+      thread,
+    );
   }
 
   private async consultModel(c: Classification, question: string): Promise<Classification> {
@@ -230,6 +298,10 @@ export class AssistantService {
           return this.services.incidents(step, context);
         case 'anomalies':
           return this.anomalies.run(step, context);
+        case 'impact.scenario':
+          return this.scenarios.run(step, context);
+        case 'health':
+          return this.healthSkill.run(step, context);
         case 'impact':
           return this.graph.impact(step, context);
         case 'history':
@@ -287,6 +359,7 @@ export class AssistantService {
     summaries: SkillResult['summary'][],
     results: SkillResult[],
     names: string[],
+    required: string[],
   ): Promise<string | null> {
     try {
       const reply = await withTimeout(
@@ -300,6 +373,7 @@ export class AssistantService {
         rows: results.flatMap((r) => r.rows),
         names: [...names, ...figures.map((f) => f.label)],
         question,
+        required,
       });
       return verdict.ok ? prose : null;
     } catch {
@@ -367,20 +441,28 @@ export class AssistantService {
     this.metrics.assistantQuestions.inc({ intent, outcome });
     this.metrics.assistantDuration.observe({ intent }, (Date.now() - started) / TIME.msPerSecond);
     // REQ-AI-008: the turn is persisted as returned, with the resolved reading the next question may lean on.
-    const recorded = await this.conversations.record(tenantId, actor, thread.conversationId, question, thread.locale, outcome, {
-      text: answer.text,
-      cypher: answer.cypher,
-      rows: answer.rows,
-      ciIds: answer.cis.map((ci) => ci.id),
-      intent: answer.intent,
-      confidence: answer.confidence,
-      figures: answer.figures,
-      evidence: answer.evidence,
-      followUps: answer.followUps,
-      clarification: answer.clarification,
-      grounded: answer.grounded,
-      context: { intent: c.intent, entities: { ...turnContextOf(c).entities } },
-    });
+    const recorded = await this.conversations.record(
+      tenantId,
+      actor,
+      thread.conversationId,
+      question,
+      thread.locale,
+      outcome,
+      {
+        text: answer.text,
+        cypher: answer.cypher,
+        rows: answer.rows,
+        ciIds: answer.cis.map((ci) => ci.id),
+        intent: answer.intent,
+        confidence: answer.confidence,
+        figures: answer.figures,
+        evidence: answer.evidence,
+        followUps: answer.followUps,
+        clarification: answer.clarification,
+        grounded: answer.grounded,
+        context: { intent: c.intent, entities: { ...turnContextOf(c).entities } },
+      },
+    );
     answer.conversationId = recorded.conversationId;
     answer.turnId = recorded.turnId;
     const failures = answer.evidence.filter((e) => e.error !== null);

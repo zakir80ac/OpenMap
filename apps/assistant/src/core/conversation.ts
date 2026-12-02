@@ -3,7 +3,13 @@
 // resolved reading, and the intent is derived again from the merged entities with the same ladder the classifier
 // uses. Deterministic and unit-tested; the API persists the reading on every turn and hands the last one back here.
 import { ASSISTANT } from '@openmap/constants';
-import { ASSISTANT_INTENTS, CI_TYPES, HEALTH_STATES, type AssistantIntent, type CiType } from '@openmap/contracts';
+import {
+  ASSISTANT_INTENTS,
+  CI_TYPES,
+  HEALTH_STATES,
+  type AssistantIntent,
+  type CiType,
+} from '@openmap/contracts';
 import { z } from 'zod';
 import { deriveIntent, intentMarker, type Classification, type Entities } from './intent.js';
 import {
@@ -79,6 +85,8 @@ export function parseTurnContext(value: unknown): TurnContext | null {
             ? { kind: 'attribute', family: e.groupBy.family as NonNullable<Entities['attribute']> }
             : e.groupBy,
       period,
+      // A ranking is the question's own reading; a follow-up does not inherit it.
+      rank: false,
     },
   };
 }
@@ -108,7 +116,9 @@ export function isFollowUp(c: Classification): boolean {
   if (wordCount(c.normalised) > ASSISTANT.followUpMaxWords) return false;
   if (c.intent !== 'unknown' && c.intent !== 'lookup') return false;
   const e = c.entities;
-  if (e.names.length > 0) return false;
+  // A name or a health word makes the question its own: "which hosts are down?" after a CPU question asks about
+  // health, not about CPU.
+  if (e.names.length > 0 || e.health !== null) return false;
   return (
     e.types.length > 0 ||
     e.period !== null ||
@@ -185,6 +195,7 @@ export function resolveFollowUp(c: Classification, previous: TurnContext | null)
     period,
     range,
     topN: take('topN', cur.topN !== null),
+    rank: cur.rank,
   };
   const ownMarker = intentMarker(c.normalised)?.intent ?? null;
   const previousMarker =

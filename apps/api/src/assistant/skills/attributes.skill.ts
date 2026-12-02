@@ -97,7 +97,19 @@ export class AttributesSkill {
             GROUP BY 1)
           SELECT avg(n)::float AS "avg", max(n)::int AS "max", count(*)::int AS "groups", coalesce(sum(n), 0)::int AS "total" FROM per`;
         const [row] = await this.prisma.client.$queryRaw<DensityRow[]>(statement);
-        summary = { kind: 'density', type: step.type, counterpart: step.groupBy.type, relationship: link?.type ?? 'any', avg: row?.avg ?? 0, max: row?.max ?? 0, groups: row?.groups ?? 0, total: row?.total ?? 0, filters: filterTerms };
+        // ADR-082: a ranking question ("which PDUs power the most hosts") also lists the groups holding the most.
+        const top = step.rank
+          ? await this.prisma.client.$queryRaw<Array<{ name: string; count: number }>>(Prisma.sql`
+              SELECT coalesce(g."displayName", g.name) AS "name", count(*)::int AS "count"
+              FROM relationships r
+              JOIN cis c ON c.id = ${subjectSide}
+              JOIN cis g ON g.id = ${groupSide}
+              WHERE r."tenantId" = ${context.tenantId}::uuid AND r."validTo" IS NULL${relFilter}
+                AND ${base}
+                AND g."validTo" IS NULL AND g.type = ${step.groupBy.type}::"CiType"
+              GROUP BY g.id, g."displayName", g.name ORDER BY "count" DESC, "name" LIMIT ${Math.min(step.topN, ASSISTANT.skillRowLimit)}`)
+          : [];
+        summary = { kind: 'density', type: step.type, counterpart: step.groupBy.type, relationship: link?.type ?? 'any', avg: row?.avg ?? 0, max: row?.max ?? 0, groups: row?.groups ?? 0, total: row?.total ?? 0, filters: filterTerms, top };
         return { results: [result(step, 'postgres', statement.sql, paramsOf(statement.values), row === undefined ? [] : [row as unknown as Record<string, unknown>], elapsed(), summary), ...notes.map((n) => result(step, 'catalogue', 'resolveFilters', { filters: step.filters }, [], 0, n))], clarification: null };
       }
 
@@ -105,8 +117,12 @@ export class AttributesSkill {
       const groupKey = step.groupBy?.kind === 'attribute' ? await this.catalogue.keyFor(context.tenantId, step.type, step.groupBy.family) : null;
       const groupFamily = step.groupBy?.kind === 'attribute' ? step.groupBy.family : null;
 
-      if (step.family !== null && familyKey === null) {
-        return { results: [failed(step, 'postgres', 'catalogue.keyFor', { type: step.type, family: step.family }, elapsed(), 'the ' + step.type + ' CIs of this estate carry no ' + step.family + ' attribute')], clarification: null };
+      // A family, or a grouping, the CIs of the type do not carry is said as such: not an error, and never a plain count
+      // that answers another question ("racks per site" when racks reach their site only through a relationship).
+      const missing = step.family !== null && familyKey === null ? step.family : groupFamily !== null && groupKey === null ? groupFamily : null;
+      if (missing !== null) {
+        const params = { type: step.type, family: missing };
+        return { results: [result(step, 'postgres', 'catalogue.keyFor', params, [], elapsed(), { kind: 'missingAttribute', type: step.type, family: missing })], clarification: null };
       }
 
       if (step.aggregate === 'count' || step.aggregate === 'distribution') {

@@ -39,6 +39,7 @@ describe('hasContent', () => {
         groups: 0,
         total: 0,
         filters: [],
+        top: [],
       },
       {
         kind: 'measurement',
@@ -62,8 +63,8 @@ describe('hasContent', () => {
         belowTarget: 0,
         downtimeMinutes: 0,
       },
-      { kind: 'incidents', open: true, lines: [], scopeName: null },
-      { kind: 'impact', root, direction: 'upstream', services: [], down: 0, degraded: 0, nodes: 0 },
+      { kind: 'incidents', open: true, lines: [], total: 0, scopeName: null, days: null },
+      { kind: 'impact', root, direction: 'upstream', services: [], down: 0, degraded: 0, nodes: 0, dependencies: [] },
       { kind: 'history', ci: root, versions: 1, latestAt: '2026-10-01T00:00:00.000Z', changedKeys: [] },
       { kind: 'graph', rows: [], truncated: false },
       { kind: 'howto', topic: 'ipam' },
@@ -82,6 +83,7 @@ describe('hasContent', () => {
         down: 1,
         degraded: 0,
         nodes: 3,
+        dependencies: [],
       }),
     ).toBe(true);
     expect(

@@ -2,7 +2,13 @@
 // locales through the message catalogue, with the figures the sentence rests on listed beside it. The model's prose,
 // when enabled, is checked against these figures by the grounding guard and falls back to this text.
 import { ASSISTANT, TIME, type Locale } from '@openmap/constants';
-import type { AnomalyRule, AssistantAggregate, AssistantFigure, AssistantIntent, CiType } from '@openmap/contracts';
+import type {
+  AnomalyRule,
+  AssistantAggregate,
+  AssistantFigure,
+  AssistantIntent,
+  CiType,
+} from '@openmap/contracts';
 import { isMessageKey, type MessageKey, type Params } from '@openmap/i18n';
 import type { AvailabilityLine, GroupCount, HowtoTopic, Summary } from './types.js';
 import { MEASUREMENTS, type AttributeFamilyId, type MeasurementName } from './vocabulary.js';
@@ -48,6 +54,167 @@ export function intentLabel(t: Translate, intent: AssistantIntent): string {
   return keyOr('assistant.intent.' + intent, intent, t);
 }
 
+/** A predicted service state in the answer's language ("Down", "Degraded"), never the raw enum value. */
+export function predictedLabel(t: Translate, predicted: string): string {
+  return keyOr('impact.predicted.' + predicted, predicted, t);
+}
+
+/**
+ * REQ-AI-004 (ADR-082) — the briefing on a what-if: what it predicts, which failed component to restore first and what
+ * each reaches, the components several services fail through (the shared root cause), the attached runbook, and the
+ * services the model spares.
+ */
+function composeScenario(
+  summary: Extract<Summary, { kind: 'scenario' }>,
+  t: Translate,
+  locale: Locale,
+  topN: number,
+): Composed {
+  const components = listItems(t, summary.components, ASSISTANT.summaryNames);
+  const condition = keyOr('impact.condition.' + summary.condition + '.label', summary.condition, t);
+  const figures: AssistantFigure[] = [
+    { label: t('assistant.answer.downLabel'), value: summary.down, unit: '' },
+    { label: t('assistant.answer.degradedLabel'), value: summary.degraded, unit: '' },
+  ];
+  if (summary.roots.length === 0)
+    return {
+      text: t('assistant.answer.scenarioNone', {
+        components,
+        condition,
+        spared: formatNumber(locale, summary.spared),
+      }),
+      figures,
+    };
+  const down = formatNumber(locale, summary.down);
+  const degraded = formatNumber(locale, summary.degraded);
+  const parts = [
+    summary.atRisk
+      ? t('assistant.answer.scenarioAtRisk', {
+          components,
+          condition,
+          count: formatNumber(locale, summary.exposed),
+        })
+      : summary.down === 0
+        ? t('assistant.answer.scenarioDegradedOnly', { components, condition, degraded })
+        : summary.degraded === 0
+          ? t('assistant.answer.scenarioDownOnly', { components, condition, down })
+          : t('assistant.answer.scenario', { components, condition, down, degraded }),
+  ];
+  // One failed component that reaches services restores them all; several are put in order.
+  const single = summary.roots.length === 1;
+  summary.roots.forEach((root, index) => {
+    const items = listItems(
+      t,
+      root.services.map((s) =>
+        t('assistant.answer.impactItem', { name: s.name, predicted: predictedLabel(t, s.predicted) }),
+      ),
+      topN,
+    );
+    const key = single
+      ? summary.atRisk
+        ? 'assistant.answer.scenarioOnlyAtRisk'
+        : 'assistant.answer.scenarioOnly'
+      : summary.atRisk
+        ? index === 0
+          ? 'assistant.answer.scenarioFirstAtRisk'
+          : 'assistant.answer.scenarioThenAtRisk'
+        : index === 0
+          ? 'assistant.answer.scenarioFirst'
+          : 'assistant.answer.scenarioThen';
+    parts.push(t(key, { ci: root.name, count: formatNumber(locale, root.services.length), items }));
+  });
+  for (const s of summary.shared)
+    parts.push(
+      t('assistant.answer.scenarioShared', {
+        ci: s.name,
+        count: formatNumber(locale, s.services.length),
+        items: listItems(t, s.services, topN),
+      }),
+    );
+  if (summary.runbook !== null) {
+    const runbook = {
+      code: summary.runbook.code,
+      title: summary.runbook.title,
+      steps: formatNumber(locale, summary.runbook.steps),
+    };
+    parts.push(
+      summary.runbook.minutes === null
+        ? t('assistant.answer.scenarioRunbookUntimed', runbook)
+        : t('assistant.answer.scenarioRunbook', {
+            ...runbook,
+            minutes: formatNumber(locale, summary.runbook.minutes),
+          }),
+    );
+  }
+  if (summary.spared > 0)
+    parts.push(t('assistant.answer.scenarioSpared', { count: formatNumber(locale, summary.spared) }));
+  return { text: parts.join(' '), figures };
+}
+
+/** A health state in the answer's language, in lower case: it sits inside a sentence ("are down"). */
+function healthLabel(t: Translate, health: string, locale: Locale): string {
+  return keyOr('health.' + health, health, t).toLocaleLowerCase(locale);
+}
+
+/** ADR-082 — named CIs' live health, a type's CIs in one state, or a type counted by state. */
+function composeHealth(
+  summary: Extract<Summary, { kind: 'health' }>,
+  t: Translate,
+  locale: Locale,
+  topN: number,
+): Composed {
+  const subject = typeLabel(t, summary.type ?? 'business_service');
+  if (summary.state === null && summary.lines.length > 0)
+    return {
+      text: summary.lines
+        .map((l) =>
+          l.health === 'unknown'
+            ? t('assistant.answer.healthUnknown', { name: l.name })
+            : t('assistant.answer.healthOf', { name: l.name, state: healthLabel(t, l.health, locale) }),
+        )
+        .join(' '),
+      figures: [],
+    };
+  if (summary.state !== null) {
+    const state = healthLabel(t, summary.state, locale);
+    if (summary.total === 0)
+      return {
+        text: t('assistant.answer.healthNone', { subject, state }),
+        figures: [{ label: subject, value: 0, unit: '' }],
+      };
+    return {
+      text: t('assistant.answer.healthList', {
+        count: formatNumber(locale, summary.total),
+        subject,
+        state,
+        items: listItems(
+          t,
+          summary.lines.map((l) => l.name),
+          topN,
+        ),
+      }),
+      figures: [{ label: subject, value: summary.total, unit: '' }],
+    };
+  }
+  const items = listItems(
+    t,
+    summary.counts.map((c) =>
+      t('assistant.answer.groupItem', {
+        label: healthLabel(t, c.health, locale),
+        count: formatNumber(locale, c.count),
+      }),
+    ),
+    topN,
+  );
+  return {
+    text: t('assistant.answer.healthCounts', { count: formatNumber(locale, summary.total), subject, items }),
+    figures: [
+      { label: subject, value: summary.total, unit: '' },
+      ...summary.counts.map((c) => ({ label: healthLabel(t, c.health, locale), value: c.count, unit: '' })),
+    ],
+  };
+}
+
 function periodLabel(t: Translate, granularity: 'month' | 'quarter' | 'year', back: number): string {
   const when = back === 0 ? t('assistant.period.current') : t('assistant.period.previous');
   return t(`assistant.period.${granularity}`, { when });
@@ -58,7 +225,10 @@ function windowLabel(t: Translate, locale: Locale, hours: number, to: string): s
   const days = hours / TIME.hoursPerDay;
   const endsNow = Date.now() - new Date(to).getTime() < TIME.msPerDay;
   if (!endsNow)
-    return t('assistant.range.ending', { count: formatNumber(locale, Math.round(days)), to: formatDate(locale, to) });
+    return t('assistant.range.ending', {
+      count: formatNumber(locale, Math.round(days)),
+      to: formatDate(locale, to),
+    });
   return Number.isInteger(days) && days >= 1
     ? t('assistant.range.days', { count: formatNumber(locale, days) })
     : t('assistant.range.hours', { count: formatNumber(locale, hours) });
@@ -82,6 +252,11 @@ function unitSuffix(unit: string): string {
   return unit === '' ? '' : unit === '%' ? '%' : ' ' + unit;
 }
 
+/** A group's label; items with no value for the grouping ("no site") form a group of their own, named so. */
+function groupLabel(t: Translate, label: string): string {
+  return label.trim() === '' ? t('assistant.answer.notSet') : label;
+}
+
 function groupItems(
   t: Translate,
   locale: Locale,
@@ -93,9 +268,12 @@ function groupItems(
     t,
     groups.map((g) =>
       g.value === null
-        ? t('assistant.answer.groupItem', { label: g.label, count: formatNumber(locale, g.count) })
+        ? t('assistant.answer.groupItem', {
+            label: groupLabel(t, g.label),
+            count: formatNumber(locale, g.count),
+          })
         : t('assistant.answer.groupValueItem', {
-            label: g.label,
+            label: groupLabel(t, g.label),
             value: formatNumber(locale, g.value) + unitSuffix(unit),
             count: formatNumber(locale, g.count),
           }),
@@ -161,9 +339,11 @@ export function composeSummary(
       const unit = summary.unit;
       const figures: AssistantFigure[] = [
         { label: subject, value: summary.total, unit: '' },
-        ...summary.groups
-          .slice(0, topN)
-          .map((g) => ({ label: g.label, value: g.value ?? g.count, unit: g.value === null ? '' : unit })),
+        ...summary.groups.slice(0, topN).map((g) => ({
+          label: groupLabel(t, g.label),
+          value: g.value ?? g.count,
+          unit: g.value === null ? '' : unit,
+        })),
       ];
       return {
         text: t('assistant.answer.groups', {
@@ -202,16 +382,36 @@ export function composeSummary(
     case 'density': {
       const subject = typeLabel(t, summary.type);
       const counterpart = typeLabel(t, summary.counterpart);
+      // No relationship joins the two types ("hosts per vulnerability"): said, never "0 for each of 0".
+      if (summary.groups === 0)
+        return { text: t('assistant.answer.densityNone', { subject, counterpart }), figures: [] };
+      // A ranking question leads with the groups holding the most, then the spread.
+      const top =
+        summary.top.length === 0
+          ? ''
+          : t('assistant.answer.densityTop', {
+              counterpart,
+              subject,
+              items: listItems(
+                t,
+                summary.top.map((g) =>
+                  t('assistant.answer.groupItem', { label: g.name, count: formatNumber(locale, g.count) }),
+                ),
+                topN,
+              ),
+            }) + ' ';
       return {
-        text: t('assistant.answer.density', {
-          value: formatNumber(locale, summary.avg),
-          subject,
-          counterpart,
-          groups: formatNumber(locale, summary.groups),
-          max: formatNumber(locale, summary.max),
-          total: formatNumber(locale, summary.total),
-          scope: scopeOf(t, summary.filters),
-        }),
+        text:
+          top +
+          t('assistant.answer.density', {
+            value: formatNumber(locale, summary.avg),
+            subject,
+            counterpart,
+            groups: formatNumber(locale, summary.groups),
+            max: formatNumber(locale, summary.max),
+            total: formatNumber(locale, summary.total),
+            scope: scopeOf(t, summary.filters),
+          }),
         figures: [
           { label: t('assistant.answer.perLabel', { subject, counterpart }), value: summary.avg, unit: '' },
           { label: counterpart, value: summary.groups, unit: '' },
@@ -266,13 +466,16 @@ export function composeSummary(
     }
     case 'series': {
       const metric = metricLabel(t, summary.metric);
+      // "for 0 PDUs" says nothing: with no CI contributing, the subject is the type itself.
       const subject =
         summary.ci !== null
           ? summary.ci.name
-          : t('assistant.answer.seriesSubject', {
-              count: formatNumber(locale, summary.count),
-              subject: typeLabel(t, summary.type),
-            });
+          : summary.count === 0
+            ? typeLabel(t, summary.type)
+            : t('assistant.answer.seriesSubject', {
+                count: formatNumber(locale, summary.count),
+                subject: typeLabel(t, summary.type),
+              });
       const window = windowLabel(t, locale, summary.hours, summary.to);
       if (summary.samples === 0 || summary.avg === null)
         return { text: t('assistant.answer.seriesNone', { metric, subject, window }), figures: [] };
@@ -283,7 +486,9 @@ export function composeSummary(
           : Math.abs(summary.trendPercent) < ASSISTANT.seriesFlatPercent
             ? t('assistant.answer.trendFlat')
             : summary.trendPercent > 0
-              ? t('assistant.answer.trendUp', { percent: formatNumber(locale, Math.abs(summary.trendPercent)) })
+              ? t('assistant.answer.trendUp', {
+                  percent: formatNumber(locale, Math.abs(summary.trendPercent)),
+                })
               : t('assistant.answer.trendDown', {
                   percent: formatNumber(locale, Math.abs(summary.trendPercent)),
                 });
@@ -354,7 +559,13 @@ export function composeSummary(
         figures: [
           ...(summary.estatePercent === null
             ? []
-            : [{ label: t('assistant.answer.estateAvailabilityLabel'), value: summary.estatePercent, unit: '%' }]),
+            : [
+                {
+                  label: t('assistant.answer.estateAvailabilityLabel'),
+                  value: summary.estatePercent,
+                  unit: '%',
+                },
+              ]),
           { label: t('assistant.answer.belowTargetLabel'), value: summary.belowTarget, unit: '' },
           { label: t('assistant.answer.downtimeLabel'), value: summary.downtimeMinutes, unit: 'min' },
           { label: typeLabel(t, 'business_service'), value: summary.lines.length, unit: '' },
@@ -363,7 +574,12 @@ export function composeSummary(
     }
     case 'incidents': {
       const scope =
-        summary.scopeName === null ? '' : t('assistant.answer.scopeService', { service: summary.scopeName });
+        (summary.scopeName === null
+          ? ''
+          : t('assistant.answer.scopeService', { service: summary.scopeName })) +
+        (summary.days === null
+          ? ''
+          : t('assistant.answer.scopeDays', { days: formatNumber(locale, summary.days) }));
       if (summary.lines.length === 0)
         return {
           text: t(summary.open ? 'assistant.answer.incidentsNone' : 'assistant.answer.closedIncidentsNone', {
@@ -374,17 +590,21 @@ export function composeSummary(
       const items = listItems(
         t,
         summary.lines.map((l) =>
-          t('assistant.answer.incidentItem', { title: l.title, severity: l.severity, state: l.state }),
+          t('assistant.answer.incidentItem', {
+            title: l.title,
+            severity: keyOr('services.sla.severity.' + l.severity, l.severity, t),
+            state: keyOr('services.incidents.state.' + l.state, l.state, t),
+          }),
         ),
         topN,
       );
       return {
         text: t(summary.open ? 'assistant.answer.incidents' : 'assistant.answer.closedIncidents', {
-          count: formatNumber(locale, summary.lines.length),
+          count: formatNumber(locale, summary.total),
           scope,
           items,
         }),
-        figures: [{ label: t('assistant.answer.incidentsLabel'), value: summary.lines.length, unit: '' }],
+        figures: [{ label: t('assistant.answer.incidentsLabel'), value: summary.total, unit: '' }],
       };
     }
     case 'anomalies': {
@@ -404,6 +624,35 @@ export function composeSummary(
       };
     }
     case 'impact': {
+      // ADR-082: what a CI depends on is its dependencies, then the business services among them.
+      if (summary.direction === 'downstream' && summary.dependencies.length > 0) {
+        const direct = t(summary.rootType === 'business_service' ? 'assistant.answer.serviceParts' : 'assistant.answer.dependsOnItems', {
+          ci: summary.root.name,
+          count: formatNumber(locale, summary.dependencies.length),
+          nodes: formatNumber(locale, summary.nodes),
+          items: listItems(
+            t,
+            summary.dependencies.map((d) => d.name),
+            topN,
+          ),
+        });
+        return {
+          text:
+            summary.services.length === 0
+              ? direct
+              : direct +
+                ' ' +
+                t('assistant.answer.dependsOnServices', {
+                  count: formatNumber(locale, summary.services.length),
+                  items: listItems(
+                    t,
+                    summary.services.map((s) => s.name),
+                    topN,
+                  ),
+                }),
+          figures: [{ label: t('assistant.answer.nodesLabel'), value: summary.nodes, unit: '' }],
+        };
+      }
       if (summary.services.length === 0)
         return {
           text: t(
@@ -417,7 +666,7 @@ export function composeSummary(
       const items = listItems(
         t,
         summary.services.map((s) =>
-          t('assistant.answer.impactItem', { name: s.name, predicted: s.predicted }),
+          t('assistant.answer.impactItem', { name: s.name, predicted: predictedLabel(t, s.predicted) }),
         ),
         topN,
       );
@@ -455,6 +704,18 @@ export function composeSummary(
     }
     case 'howto':
       return { text: t(howtoKey(summary.topic)), figures: [] };
+    case 'scenario':
+      return composeScenario(summary, t, locale, topN);
+    case 'health':
+      return composeHealth(summary, t, locale, topN);
+    case 'missingAttribute':
+      return {
+        text: t('assistant.answer.missingAttribute', {
+          subject: typeLabel(t, summary.type),
+          attribute: attributeLabel(t, summary.family),
+        }),
+        figures: [],
+      };
     case 'graph': {
       if (summary.rows.length === 0) return { text: t('assistant.answer.graphNone'), figures: [] };
       const first = summary.rows[0] ?? {};
@@ -489,6 +750,40 @@ export function howtoKey(topic: HowtoTopic): MessageKey {
  * Whether a summary says something beyond "nothing found". An empty answer is one exact sentence already, and a
  * model rewording it has nothing to add and can invert it ("X depends on nothing" for "nothing depends on X").
  */
+/**
+ * What a rewording of the answer must keep, or null when the answer is not reworded at all. Breakdowns, series, rows,
+ * impact lists and briefings stay as composed: a model rewording them drops groups, reorders steps or turns "none"
+ * into a statement. The others must keep their subject noun and the names they list.
+ */
+export function proseRequirements(summary: Summary, t: Translate): string[] | null {
+  switch (summary.kind) {
+    case 'count':
+    case 'aggregate':
+      return [typeLabel(t, summary.type)];
+    case 'measurement':
+      return [typeLabel(t, summary.type), ...summary.ranked.map((r) => r.name)];
+    case 'availability':
+      return summary.lines.length <= ASSISTANT.topN ? summary.lines.map((l) => l.name) : null;
+    case 'incidents':
+    case 'anomalies':
+      // Lists of titles and findings: a rewording adds seconds on the CPU model and nothing the person needs.
+      return null;
+    case 'history':
+      return [summary.ci.name];
+    case 'groups':
+    case 'density':
+    case 'series':
+    case 'impact':
+    case 'scenario':
+    case 'graph':
+    case 'howto':
+    case 'unresolvedFilter':
+    case 'missingAttribute':
+    case 'health':
+      return null;
+  }
+}
+
 export function hasContent(summary: Summary): boolean {
   switch (summary.kind) {
     case 'count':
@@ -515,6 +810,12 @@ export function hasContent(summary: Summary): boolean {
       return summary.versions > 1;
     case 'graph':
       return summary.rows.length > 0;
+    case 'scenario':
+      return summary.roots.length > 0;
+    case 'missingAttribute':
+      return false;
+    case 'health':
+      return summary.lines.length > 0 || summary.counts.length > 0;
     case 'howto':
     case 'unresolvedFilter':
       return false;
@@ -535,7 +836,8 @@ export function composeAll(
       parts.push(c.text);
       figures.push(...c.figures);
     } else if (s.error !== null) {
-      parts.push(t('assistant.answer.failed', { reason: s.error }));
+      // The reason is technical and in English; it stays in the evidence, the answer says it in the person's language.
+      parts.push(t('assistant.answer.failed'));
     }
   }
   return { text: parts.length === 0 ? t('assistant.answer.none') : parts.join(' '), figures };

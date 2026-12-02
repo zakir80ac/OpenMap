@@ -103,6 +103,22 @@ export const TYPE_TERMS: Partial<Record<CiType, Terms>> = {
     en: ['database', 'databases', 'db', 'dbs'],
     ar: ['قاعدة بيانات', 'قواعد بيانات', 'قواعد البيانات'],
   },
+  // Longer than "database", so "database clusters" is a cluster count, not a database count (the longest term wins).
+  database_cluster: {
+    en: ['database cluster', 'database clusters', 'db cluster', 'db clusters'],
+    ar: ['عنقود قواعد البيانات', 'عناقيد قواعد البيانات', 'مجموعة قواعد البيانات'],
+  },
+  // Before the measurement catalogue reads "load": "load balancers" is a type.
+  load_balancer: {
+    en: ['load balancer', 'load balancers', 'lb', 'lbs'],
+    ar: ['موازن الحمل', 'موازنات الحمل', 'موازن تحميل'],
+  },
+  dns_record: { en: ['dns record', 'dns records'], ar: ['سجل dns', 'سجلات dns'] },
+  room: {
+    en: ['room', 'rooms', 'data hall', 'data halls'],
+    ar: ['غرفة', 'غرف', 'قاعة بيانات', 'قاعات البيانات'],
+  },
+  row: { en: ['rack row', 'rack rows'], ar: ['صف رفوف', 'صفوف الرفوف'] },
   application: { en: ['application', 'applications', 'app', 'apps'], ar: ['تطبيق', 'تطبيقات', 'التطبيقات'] },
   business_service: {
     en: ['business service', 'business services', 'service', 'services'],
@@ -497,7 +513,7 @@ export const GROUP_TERMS: Terms = {
 
 /** Words that decide the intent before any type or attribute is considered. */
 export const INTENT_TERMS: Record<
-  Exclude<AssistantIntent, 'lookup' | 'count' | 'attribute_stats' | 'measurement' | 'unknown'>,
+  Exclude<AssistantIntent, 'lookup' | 'count' | 'attribute_stats' | 'measurement' | 'scenario' | 'unknown'>,
   Terms
 > = {
   availability: {
@@ -526,9 +542,41 @@ export const INTENT_TERMS: Record<
       'ميزانية الخطأ',
     ],
   },
+  health: {
+    en: ['health', 'health of', 'status of', 'state of', 'how is', 'how are', 'is it up'],
+    ar: ['صحة', 'الصحة', 'حالة', 'الحالة'],
+  },
   anomalies: {
-    en: ['anomaly', 'anomalies', 'anomalous', 'ip conflict', 'ip conflicts', 'address conflict', 'duplicate ip', 'unmanaged device', 'unmanaged devices', 'rogue device', 'rogue devices', 'flapping', 'unusual'],
-    ar: ['شاذ', 'شاذة', 'الشاذة', 'حالة شاذة', 'حالات شاذة', 'الحالات الشاذة', 'تعارض', 'تعارض عنوان', 'عنوان مكرر', 'جهاز غير مدار', 'أجهزة غير مدارة', 'متذبذبة', 'تذبذب'],
+    en: [
+      'anomaly',
+      'anomalies',
+      'anomalous',
+      'ip conflict',
+      'ip conflicts',
+      'address conflict',
+      'duplicate ip',
+      'unmanaged device',
+      'unmanaged devices',
+      'rogue device',
+      'rogue devices',
+      'flapping',
+      'unusual',
+    ],
+    ar: [
+      'شاذ',
+      'شاذة',
+      'الشاذة',
+      'حالة شاذة',
+      'حالات شاذة',
+      'الحالات الشاذة',
+      'تعارض',
+      'تعارض عنوان',
+      'عنوان مكرر',
+      'جهاز غير مدار',
+      'أجهزة غير مدارة',
+      'متذبذبة',
+      'تذبذب',
+    ],
   },
   incidents: {
     en: ['incident', 'incidents', 'outage', 'outages', 'open issues', 'tickets'],
@@ -538,10 +586,21 @@ export const INTENT_TERMS: Record<
     en: [
       'impact',
       'impacted',
-      'affected',
+      // "affected" alone also reads "hosts affected by vulnerabilities"; only the failure sense is impact.
+      'affected if',
+      'affected when',
+      'affected by a failure',
+      'what happens if',
+      'what happens when',
+      'fails',
+      'failing',
+      'go down',
+      'outage of',
       'depend on',
       'depends on',
       'dependent on',
+      'rely on',
+      'relies on',
       'what breaks',
       'blast radius',
       'if it fails',
@@ -697,6 +756,8 @@ const PUNCTUATION = new RegExp('[?!؟،,;:()\\[\\]{}«»"“”‘’]', 'g');
 const SPACES = new RegExp('\\s+', 'g');
 /** Clitic prefixes an Arabic term may carry in a sentence (and, in, with, to, the, as). */
 const ARABIC_PREFIXES = ['', 'و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'بال', 'فال', 'كال', 'لل', 'ولل'];
+/** The Arabic definite article. */
+const ARTICLE = 'ال';
 
 function asciiDigit(d: string): string {
   const code = d.codePointAt(0) ?? 0;
@@ -750,9 +811,14 @@ export function locateTerm(normalisedText: string, term: string): TermHit | null
   // Each word of an Arabic term may carry its own clitic: "خدمات الأعمال" matches the term "خدمات أعمال".
   // ...and its own case or number ending: "جهازا افتراضيا" (accusative) matches the term "جهاز افتراضي".
   const suffixes = '(?:ات|ين|ون|ها|هم|ه|ي|ا|يا|ان)?';
+  // A word with the article also matches after a clitic that absorbs it: "للمعالج" is "ل" + "المعالج".
   const arabicBody = t
     .split(' ')
-    .map(escapeRegExp)
+    .map((w) =>
+      w.startsWith(ARTICLE) && w.length > ARTICLE.length + 1
+        ? '(?:' + ARTICLE + ')?' + escapeRegExp(w.slice(ARTICLE.length))
+        : escapeRegExp(w),
+    )
     .join(suffixes + '\\s+' + prefixes);
   const pattern = isArabic(t)
     ? new RegExp('(^|\\s)(' + prefixes + arabicBody + suffixes + ')(?=\\s|$)')
@@ -811,9 +877,12 @@ const RANGE_UNIT_HOURS: ReadonlyArray<{ terms: readonly string[]; hours: number 
   { terms: ['day', 'days', 'يوم', 'ايام', 'يومين'], hours: TIME.hoursPerDay },
   { terms: ['week', 'weeks', 'اسبوع', 'اسابيع', 'اسبوعين'], hours: TIME.hoursPerDay * ASSISTANT.weekDays },
 ];
-const RANGE_LEAD = '(?:over the last|over the past|in the last|in the past|during the last|for the last|last|past|previous|recent|اخر|خلال اخر|خلال|في اخر|على مدى اخر|على مدار اخر)';
+const RANGE_LEAD =
+  '(?:over the last|over the past|in the last|in the past|during the last|for the last|last|past|previous|recent|اخر|خلال اخر|خلال|في اخر|على مدى اخر|على مدار اخر)';
 const RANGE_NUMBERED = new RegExp(
-  '(?:^|\\s)' + RANGE_LEAD + '\\s+([0-9]+)\\s+(' +
+  '(?:^|\\s)' +
+    RANGE_LEAD +
+    '\\s+([0-9]+)\\s+(' +
     RANGE_UNIT_HOURS.flatMap((u) => u.terms).join('|') +
     ')(?=\\s|$)',
 );

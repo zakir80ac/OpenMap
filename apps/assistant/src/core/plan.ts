@@ -144,9 +144,27 @@ const CLOSED_TERMS: Terms = {
 };
 /** REQ-AI-006: words that narrow an anomaly question to one rule (ADR-053). */
 const ANOMALY_RULE_TERMS: Record<AnomalyRule, Terms> = {
-  ip_conflict: { en: ['ip conflict', 'ip conflicts', 'address conflict', 'address conflicts', 'duplicate ip', 'duplicate ips', 'same ip', 'same address'], ar: ['تعارض عنوان', 'تعارض العناوين', 'عنوان مكرر', 'عناوين مكررة', 'نفس العنوان'] },
-  unmanaged_device_in_datacenter: { en: ['unmanaged', 'rogue', 'unknown device', 'unknown devices', 'unidentified'], ar: ['غير مدار', 'غير مدارة', 'مجهول', 'مجهولة', 'غير معروف'] },
-  flapping_service: { en: ['flapping', 'flap', 'unstable service', 'unstable services', 'keeps failing'], ar: ['متذبذبة', 'متذبذب', 'تذبذب', 'غير مستقرة'] },
+  ip_conflict: {
+    en: [
+      'ip conflict',
+      'ip conflicts',
+      'address conflict',
+      'address conflicts',
+      'duplicate ip',
+      'duplicate ips',
+      'same ip',
+      'same address',
+    ],
+    ar: ['تعارض عنوان', 'تعارض العناوين', 'عنوان مكرر', 'عناوين مكررة', 'نفس العنوان'],
+  },
+  unmanaged_device_in_datacenter: {
+    en: ['unmanaged', 'rogue', 'unknown device', 'unknown devices', 'unidentified'],
+    ar: ['غير مدار', 'غير مدارة', 'مجهول', 'مجهولة', 'غير معروف'],
+  },
+  flapping_service: {
+    en: ['flapping', 'flap', 'unstable service', 'unstable services', 'keeps failing'],
+    ar: ['متذبذبة', 'متذبذب', 'تذبذب', 'غير مستقرة'],
+  },
 };
 
 function anomalyRuleOf(text: string): AnomalyRule | null {
@@ -154,11 +172,25 @@ function anomalyRuleOf(text: string): AnomalyRule | null {
   return null;
 }
 
-/** "What does X depend on" walks downstream; "what depends on X" walks upstream. */
+/**
+ * "What does X depend on" walks downstream; "what depends on X" walks upstream. A dependency verb counts only at the
+ * end of the question ("what does X rely on"): in the middle it names what is depended on ("which services rely on
+ * X"), and normalising has dropped the question mark that once told the two apart.
+ */
 const DOWNSTREAM_TERMS: Terms = {
-  en: ['what does', 'which does', 'rely on', 'relies on', 'built on', 'underneath', 'depend on?'],
+  en: ['what does', 'which does', 'built on', 'underneath'],
   ar: ['على ماذا يعتمد', 'على ماذا تعتمد', 'يعتمد عليها', 'تعتمد عليه', 'ماذا يحتاج'],
 };
+
+/** Dependency verbs that end a downstream question ("what does X depend on"). */
+const DOWNSTREAM_ENDINGS: readonly string[] = [
+  'depend on',
+  'depends on',
+  'rely on',
+  'relies on',
+  'need',
+  'needs',
+];
 
 export function howtoTopic(normalised: string): HowtoTopic {
   let best: { topic: HowtoTopic; length: number } | null = null;
@@ -208,6 +240,10 @@ export function plan(c: Classification, question: string): Plan {
   switch (c.intent) {
     case 'howto':
       return steps({ skill: 'howto', topic: howtoTopic(c.normalised) });
+    case 'scenario':
+      // A briefing needs the simulation it is about, which only the What-if screen passes (simulationId); a question
+      // read as one without it has nothing to brief on.
+      return clarify(unknownClarification());
     case 'report': {
       if (matchTerms(c.normalised, INTENT_TERMS.availability) !== null)
         return steps({
@@ -225,18 +261,28 @@ export function plan(c: Classification, question: string): Plan {
         back: e.period?.back ?? 0,
         names: e.names,
       });
-    case 'incidents':
+    case 'incidents': {
+      // "resolved last week": the window the question names, read like a measurement's (windowOf).
+      const window = windowOf(e);
       return steps({
         skill: 'incidents',
         open: matchTerms(c.normalised, CLOSED_TERMS) === null,
         names: e.names,
+        hours: window?.hours ?? null,
+        offsetHours: window?.offsetHours ?? 0,
       });
+    }
     case 'anomalies':
       return steps({ skill: 'anomalies', rule: anomalyRuleOf(c.normalised) });
+    case 'health':
+      return steps({ skill: 'health', type: subject, health: e.health, names: e.names, topN });
     case 'impact': {
       if (e.names.length === 0) return clarify(needName());
       const direction: ImpactDirection =
-        matchTerms(c.normalised, DOWNSTREAM_TERMS) !== null ? 'downstream' : 'upstream';
+        matchTerms(c.normalised, DOWNSTREAM_TERMS) !== null ||
+        DOWNSTREAM_ENDINGS.some((e) => c.normalised.endsWith(e))
+          ? 'downstream'
+          : 'upstream';
       return steps({ skill: 'impact', names: e.names, direction });
     }
     case 'history':
@@ -290,10 +336,13 @@ export function plan(c: Classification, question: string): Plan {
         filters: e.filters,
         health: e.health,
         topN,
+        rank: false,
       });
     }
     case 'count': {
-      if (e.health !== null) return graph(question);
+      // "How many hosts are down?": counted from the live health, not written as Cypher by the model.
+      if (e.health !== null)
+        return steps({ skill: 'health', type: subject, health: e.health, names: e.names, topN });
       const type = subject ?? (e.groupBy?.kind === 'type' ? e.groupBy.type : null);
       if (type === null) return graph(question);
       let groupBy = e.groupBy;
@@ -310,6 +359,7 @@ export function plan(c: Classification, question: string): Plan {
         filters: e.filters,
         health: null,
         topN,
+        rank: e.rank,
       });
     }
     case 'lookup':

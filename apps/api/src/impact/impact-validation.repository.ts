@@ -48,6 +48,7 @@ export interface AccuracyCounts {
   exact: number;
   pending: number;
   withoutRootCause: number;
+  withoutServiceImpact: number;
 }
 
 export interface ImpactValidationRepository {
@@ -71,6 +72,25 @@ export interface ImpactValidationRepository {
 }
 
 const RESOLVED_STATES = ['resolved', 'closed'] as const;
+
+/** A resolved incident with a root cause and no validation by the current prediction model (ADR-082). */
+const PENDING = {
+  state: { in: [...RESOLVED_STATES] },
+  rootCauseCiId: { not: null },
+  validations: { none: { modelVersion: { gte: IMPACT.modelVersion } } },
+} satisfies Prisma.IncidentWhereInput;
+
+/** Neither predicted nor hit any business service: the two agree but say nothing about the model (ADR-082). */
+const NO_SERVICE_IMPACT = {
+  predictedServiceCiIds: { isEmpty: true },
+  actualServiceCiIds: { isEmpty: true },
+} satisfies Prisma.ImpactValidationWhereInput;
+
+/** The validations the accuracy is measured over: by the current model, and about at least one service. */
+const MEASURED = {
+  modelVersion: IMPACT.modelVersion,
+  NOT: NO_SERVICE_IMPACT,
+} satisfies Prisma.ImpactValidationWhereInput;
 
 type IncidentRow = Prisma.IncidentGetPayload<{ select: typeof INCIDENT_SELECT }>;
 const INCIDENT_SELECT = { id: true, tenantId: true, title: true, rootCauseCiId: true, affectedServiceCiIds: true, openedAt: true } as const;
@@ -121,12 +141,12 @@ export class PrismaImpactValidationRepository implements ImpactValidationReposit
   constructor(private readonly prisma: PrismaService) {}
 
   private pendingWhere(tenantId: string): Prisma.IncidentWhereInput {
-    return { tenantId, state: { in: [...RESOLVED_STATES] }, rootCauseCiId: { not: null }, validations: { none: {} } };
+    return { tenantId, ...PENDING };
   }
 
   async tenantsWithPending(): Promise<string[]> {
     const rows = await this.prisma.client.incident.findMany({
-      where: { state: { in: [...RESOLVED_STATES] }, rootCauseCiId: { not: null }, validations: { none: {} } },
+      where: PENDING,
       distinct: ['tenantId'],
       select: { tenantId: true },
     });
@@ -159,6 +179,7 @@ export class PrismaImpactValidationRepository implements ImpactValidationReposit
       missedServiceCiIds: v.missedServiceCiIds,
       accuracy: v.accuracy,
       validatedAt: new Date(v.validatedAt),
+      modelVersion: IMPACT.modelVersion,
     };
     // One current validation per incident: validating it again (another simulation) replaces the earlier one.
     const row = await tx.impactValidation.upsert({
@@ -190,17 +211,19 @@ export class PrismaImpactValidationRepository implements ImpactValidationReposit
   }
 
   async counts(tenantId: string): Promise<AccuracyCounts> {
-    const [aggregate, exact, pending, withoutRootCause] = await Promise.all([
-      this.prisma.client.impactValidation.aggregate({ where: { tenantId }, _count: { _all: true }, _avg: { accuracy: true } }),
-      this.prisma.client.impactValidation.count({ where: { tenantId, accuracy: { gte: 1 } } }),
+    const measured = { tenantId, ...MEASURED };
+    const [aggregate, exact, pending, withoutRootCause, withoutServiceImpact] = await Promise.all([
+      this.prisma.client.impactValidation.aggregate({ where: measured, _count: { _all: true }, _avg: { accuracy: true } }),
+      this.prisma.client.impactValidation.count({ where: { ...measured, accuracy: { gte: 1 } } }),
       this.prisma.client.incident.count({ where: this.pendingWhere(tenantId) }),
       this.prisma.client.incident.count({ where: { tenantId, state: { in: [...RESOLVED_STATES] }, rootCauseCiId: null } }),
+      this.prisma.client.impactValidation.count({ where: { tenantId, modelVersion: IMPACT.modelVersion, ...NO_SERVICE_IMPACT } }),
     ]);
-    return { validated: aggregate._count._all, meanAccuracy: aggregate._avg.accuracy, exact, pending, withoutRootCause };
+    return { validated: aggregate._count._all, meanAccuracy: aggregate._avg.accuracy, exact, pending, withoutRootCause, withoutServiceImpact };
   }
 
   async recent(tenantId: string, limit: number): Promise<ValidationRecord[]> {
-    const rows = await this.prisma.client.impactValidation.findMany({ where: { tenantId }, orderBy: [{ validatedAt: 'desc' }, { id: 'asc' }], take: limit });
+    const rows = await this.prisma.client.impactValidation.findMany({ where: { tenantId, ...MEASURED }, orderBy: [{ validatedAt: 'desc' }, { id: 'asc' }], take: limit });
     return rows.map(toValidation);
   }
 

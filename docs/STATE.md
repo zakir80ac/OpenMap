@@ -2,7 +2,80 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006, QA-006, SEC-014 Done)
+## Last session · 2026-12-02 (checkpoint 51: what-if and assistant defects, ADR-082)
+
+Syed reported that what-if scenarios gave wrong results and that the assistant's suggestions were flawed. Both were
+audited against the live estate; ADR-082 records every defect and fix.
+
+### What changed
+
+- **What-if propagation** (REQ-BSM-003, `apps/bsm-engine/src/core/scenario-states.ts`, `simulate.ts`).
+  - A failed database now reaches its cluster and what depends on it. Before, `member_of` was not walked and nothing
+    was predicted.
+  - Every component of the closure takes the state its dependencies give it:
+    - alternatives (hosted_on, runs_on, power, cooling, uplinks, cabling) are down only when all are;
+    - everything else is needed;
+    - a listening service is an observed connection and degrades at worst;
+    - a clustered database fails over to its cluster's other host.
+  - `unknown` no longer becomes "degraded".
+  - On the synthetic estate:
+    - one AML database node degrades ATM Network, Mobile Banking and Money Markets;
+    - both nodes, or `aml_aml` itself, take them down.
+  - The dependency read is three index-hinted UNWIND queries (`dependencyEdgesQueries`): 2.4 s down to 0.23 s on a
+    3,944-node closure. The API walks the closure once (`scenarioClosure`), and `ImpactService.predict` computes
+    without saving.
+  - Totals:
+    - revenue at risk comes only from down or degraded services;
+    - "applications affected" counts only those left down or degraded;
+    - the console shows "Not recorded" for users or revenue no affected service records, lists only services that
+      change state, and counts the spared ones;
+    - recommendations carry a kind and subject and are worded in the reader's language;
+    - every CI on a propagation path is named (`pathCis`), where hosts, VMs and clusters used to show as ids.
+- **Prediction accuracy** (REQ-BSM-004, migration 0055).
+  - `impact_validations.modelVersion` (`IMPACT.modelVersion` 2): every incident was re-measured by the new model.
+  - Incidents that neither hit nor were predicted to hit a service (40 readiness incidents) are counted apart
+    (`withoutServiceImpact`). They had been the 40 "exact" rows of "None". Mean accuracy is now 0.19 over 203.
+  - That low figure reflects the synthetic incidents, not the model: they blame shared infrastructure (a monitoring
+    server, DNS) for single-service outages, while the graph says every application depends on those.
+- **The What-if assistant panel** (REQ-AI-004). It asks with the simulation id and gets a deterministic briefing
+  (`impact.scenario` skill): what to restore first, what each failed component reaches, the shared causes, the runbook
+  and the spared services. Before, the assistant read the quoted condition "Failed" as a CI name.
+- **The assistant audit** (REQ-AI-007, migration 0056). A read-only agent asked 130 questions in English and Arabic
+  and checked them against the stores. The fixes, all listed in ADR-082:
+  - empty grouping labels no longer crash the turn;
+  - dependency direction is read correctly;
+  - open incidents include those that name no service, closed ones are filtered by state, and named windows filter;
+  - prose rewording is limited to safe summaries and must keep the subject and names;
+  - unmarked multi-word names are looked up through new lower-case indexes;
+  - "fails" and "what happens if" read as impact;
+  - typos fall back to a prefix;
+  - "Did you mean" appears only with choices;
+  - follow-up chips fit the subject;
+  - a new `health` intent and skill answer from live health;
+  - rankings ("PDUs powering the most hosts") are counted per group;
+  - load balancers, database clusters and other types are recognised, with labels for every type;
+  - Arabic: "أعلى 5" and clitic-absorbed articles are read, enum values are localised, and errors are shown in the
+    answer's language;
+  - "what does X depend on" lists X's dependencies;
+  - "what happens if X fails" uses the What-if engine.
+- **Contracts:** GraphQL 1.52.0, assistant 0.4.0, impact 1.3.0, migrations 0055 and 0056.
+- **Tests:**
+  - T-009 (bsm-engine `scenario-states.test.ts`);
+  - T-142 (assistant `scenario-compose`, `reading-fixes`, `health-intent`, `prose-requirements`, `audit-compose`;
+    api `scenario.skill.test.ts`);
+  - T-473 recommendations;
+  - e2e T-122 (database failure and briefing), T-469 (accuracy rows), T-148 (health and dependants), in en and ar.
+
+### Follow-ups found, not done here
+
+- The Dependencies screen's impact panel still assumes everything upstream fails (`GraphQueryService.impact`). Moving
+  it to the What-if engine needs the 100k-node impact budget re-measured.
+- The assistant has no skill for end of life, vulnerabilities or warranties.
+- "Show me X" still goes to the model's Cypher.
+- A rack's or site's power is not the sum of its PDUs.
+- The model-backed paths (NL→Cypher, English prose) take seconds on the CPU profile.
+
+## Previous session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006, QA-006, SEC-014 Done)
 
 ### What changed
 

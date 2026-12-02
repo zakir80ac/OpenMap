@@ -77,4 +77,10 @@ export class ImpactSimulationFieldsResolver {
   affectedApplications(@Parent() sim: ImpactSimulationView): Promise<CiRecord[]> {
     return this.service.cisByIds(this.tenant.tenantId, sim.affectedApplicationCiIds);
   }
+
+  /** ADR-082: every CI the services' paths pass through (a host, a cluster, a VM), so each chain reads by name. */
+  @ResolveField('pathCis')
+  pathCis(@Parent() sim: ImpactSimulationView): Promise<CiRecord[]> {
+    return this.service.cisByIds(this.tenant.tenantId, [...new Set(sim.services.flatMap((s) => s.path))]);
+  }
 }

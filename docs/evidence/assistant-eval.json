@@ -1,7 +1,7 @@
 {
- "capturedAt": "2026-11-10T21:25:35.014Z",
+ "capturedAt": "2026-12-02T16:43:13.096Z",
  "tenantId": "570b1953-2893-4976-955e-7e6bb7e9e2cc",
- "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
  "prose": true,
  "passed": 41,
  "total": 41,
@@ -12,7 +12,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 1,
-   "text": "There are 40,000 hosts in the IT estate.",
+   "text": "There are 40,000 hosts.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:1"
@@ -27,7 +27,7 @@
    "skill": "cmdb.attributes",
    "figures": 6,
    "text": "hosts by operating system, 40,000 in 5 groups: Red Hat Enterprise Linux: 13,266; Ubuntu: 13,167; Windows Server: 11,710; VMware ESXi: 1,512; Nutanix AHV: 345.",
-   "grounded": false,
+   "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:5"
    ],
@@ -40,7 +40,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 3,
-   "text": "There are an average of 12 virtual machines running per host in VMware, with a total of 18,144 virtual machines across 1,512 hypervisors.",
+   "text": "On average 12 virtual machines for each of the 1,512 hypervisors in vmware: 18,144 virtual machines in all, the largest holding 12.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:1"
@@ -68,7 +68,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 6,
-   "text": "There are 40,000 hosts in total, with 13,266 running Red Hat Enterprise Linux, 13,167 running Ubuntu, 11,710 running Windows Server, 1,512 running VMware ESXi, and 345 running Nutanix AHV.",
+   "text": "hosts by operating system, 40,000 in 5 groups: Red Hat Enterprise Linux: 13,266; Ubuntu: 13,167; Windows Server: 11,710; VMware ESXi: 1,512; Nutanix AHV: 345.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:5"
@@ -83,7 +83,7 @@
    "skill": "cmdb.attributes",
    "figures": 5,
    "text": "hosts by site, 40,000 in 4 groups: RYD: 20,000; JED: 12,000; DMM-COLO: 4,800; HQ: 3,200.",
-   "grounded": false,
+   "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:4"
    ],
@@ -96,8 +96,8 @@
    "intent": "attribute_stats",
    "skill": "cmdb.attributes",
    "figures": 2,
-   "text": "The average number of vCPUs per VM is 6.99.",
-   "grounded": true,
+   "text": "The average CPU cores of 30,000 virtual machines is 6.99.",
+   "grounded": false,
    "evidence": [
     "cmdb.attributes:postgres:1"
    ],
@@ -124,7 +124,7 @@
    "intent": "measurement",
    "skill": "metrics.latest",
    "figures": 10,
-   "text": "The hosts with the highest CPU utilisation are srv-ryd-sql-5373, srv-ryd-file-3482, srv-ryd-hadoop-2654, srv-ryd-gpu-6598, srv-ryd-file-18189, srv-jed-hadoop-1120, srv-jed-oracle-0635, srv-jed-file-6207, srv-jed-file-5145, and srv-jed-backup-5218, with a CPU utilisation of 94%.",
+   "text": "The hosts with the highest CPU utilisation are srv-ryd-sql-5373, srv-ryd-file-3482, srv-ryd-hadoop-2654, srv-ryd-gpu-6598, srv-ryd-file-18189, srv-jed-hadoop-1120, srv-jed-oracle-0635, srv-jed-file-6207, srv-jed-file-5145, and srv-jed-backup-5218, with an average CPU utilisation of 94%.",
    "grounded": true,
    "evidence": [
     "metrics.latest:clickhouse:10"
@@ -138,8 +138,8 @@
    "intent": "measurement",
    "skill": "metrics.latest",
    "figures": 10,
-   "text": "The JED-DH01-D-11 PDU-B draws the most power at 4,200 watts.",
-   "grounded": true,
+   "text": "power draw across 3,710 PDUs, highest first (as of Oct 1, 2026): RYD-DH01-H-10 PDU-B 4,200 W; JED-DH01-D-11 PDU-B 4,200 W; JED-DH03-A-13 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-B 4,200 W; DMM-COLO-DH01-G-18 PDU-B 4,200 W; HQ-SR-B1-G-07 PDU-A 4,200 W; RYD-DH01-F-02 PDU-A 4,190 W; RYD-DH03-H-12 PDU-A 4,190 W; RYD-DH06-C-18 PDU-A 4,190 W; RYD-DH06-F-07 PDU-B 4,190 W.",
+   "grounded": false,
    "evidence": [
     "metrics.latest:clickhouse:10"
    ],
@@ -152,8 +152,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "300 business services were 99.94% available this month, with 2,760 minutes down in total and 26 below target. Lowest: Money Markets 98.74%, 179 min down, target 99.5% missed; Integration Services (Private) 98.82%, 168 min down, target 99.9% missed; Fraud Detection (Corporate) 98.86%, 163 min down, target 99.9% missed; Card Issuing (Retail) 98.88%, 159 min down, target 99.5% missed; Open Banking APIs (Private) 98.91%, 155 min down, target 99.5% missed; KYC Onboarding (Islamic) 98.96%, 148 min down, target 99.5% missed; Document Management (Retail) 98.97%, 147 min down, target 99.5% missed; Identity and Access (Islamic) 98.98%, 146 min down, target 99.9% missed; Open Banking APIs 99.02%, 140 min down, target 99.5% missed; POS Network (Islamic) 99.16%, 120 min down, target 99.5% missed.",
-   "grounded": false,
+   "text": "300 business services were 100% available this month, with 0 minutes down in total and 0 below target. Lowest: AML Monitoring 100%, 0 min down, target 99.99% met; AML Monitoring (Corporate) 100%, 0 min down, target 99.5% met; AML Monitoring (Islamic) 100%, 0 min down, target 99.5% met; AML Monitoring (Private) 100%, 0 min down, target 99.99% met; AML Monitoring (Retail) 100%, 0 min down, target 99.5% met; AML Monitoring (SME) 100%, 0 min down, target 99.99% met; API Gateway 100%, 0 min down, target 99.99% met; API Gateway (Corporate) 100%, 0 min down, target 99.5% met; API Gateway (Islamic) 100%, 0 min down, target 99.99% met; API Gateway (Private) 100%, 0 min down, target 99.9% met.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],
@@ -180,7 +180,7 @@
    "intent": "anomalies",
    "skill": "anomalies",
    "figures": 1,
-   "text": "There are 19 anomalies open in Riyadh Primary Data Centre.",
+   "text": "19 anomalies are open: the unidentified device video_conference-b7fd in Riyadh Primary Data Centre; the unidentified device bms-0e68 in Riyadh Primary Data Centre; the unidentified device printer-88e2 in Riyadh Primary Data Centre; the unidentified device wifi_ap-060b in Riyadh Primary Data Centre; the unidentified device badge_printer-a87e in Riyadh Primary Data Centre; the unidentified device iot_sensor-ae5f in Riyadh Primary Data Centre; the unidentified device signage-a3d6 in Riyadh Primary Data Centre; the unidentified device camera-ed15 in Riyadh Primary Data Centre; the unidentified device badge_printer-b2cc in Riyadh Primary Data Centre; the unidentified device bms-3d25 in Riyadh Primary Data Centre; and 9 more.",
    "grounded": true,
    "evidence": [
     "anomalies:postgres:19"
@@ -222,7 +222,7 @@
    "intent": "impact",
    "skill": "impact",
    "figures": 1,
-   "text": "ahv-dmm-c10-01 depends on no business service in the graph.",
+   "text": "No business service depends on ahv-dmm-c10-01.",
    "grounded": true,
    "evidence": [
     "impact:memgraph:0"
@@ -273,13 +273,13 @@
   {
    "id": "services-down",
    "question": "Which business services are down?",
-   "intent": "lookup",
-   "skill": "graph.query",
-   "figures": 0,
-   "text": "No matching items were found in the graph.",
+   "intent": "health",
+   "skill": "health",
+   "figures": 1,
+   "text": "No business services are down.",
    "grounded": true,
    "evidence": [
-    "graph.query:memgraph:0"
+    "health:memgraph:0"
    ],
    "ok": true,
    "why": []
@@ -287,13 +287,13 @@
   {
    "id": "racks-most-hosts",
    "question": "Which racks hold the most hosts?",
-   "intent": "lookup",
-   "skill": "graph.query",
-   "figures": 1,
-   "text": "200 rows with columns id, rack, hosts.",
-   "grounded": false,
+   "intent": "count",
+   "skill": "cmdb.attributes",
+   "figures": 3,
+   "text": "The racks with the most hosts: RYD-DH02-F-06: 28; HQ-SR-B1-B-06: 27; DMM-COLO-DH01-C-11: 26; DMM-COLO-DH01-H-02: 26; DMM-COLO-DH02-C-05: 26; DMM-COLO-DH02-C-08: 26; HQ-SR-B1-B-16: 26; JED-DH01-C-15: 26; JED-DH01-F-05: 26; JED-DH01-F-13: 26. On average 21.74 hosts for each of the 1,840 racks: 40,000 hosts in all, the largest holding 28.",
+   "grounded": true,
    "evidence": [
-    "graph.query:memgraph:200"
+    "cmdb.attributes:postgres:1"
    ],
    "ok": true,
    "why": []
@@ -316,7 +316,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 1,
-   "text": "عدد المضيفين هو 40,000.",
+   "text": "يوجد 40,000 من المضيفين.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:1"
@@ -330,8 +330,8 @@
    "intent": "attribute_stats",
    "skill": "cmdb.attributes",
    "figures": 2,
-   "text": "الذاكرة المتوسطة للمضيفين هو 867.83 GB.",
-   "grounded": true,
+   "text": "متوسط الذاكرة (GB) لـ 40,000 من المضيفين هو 867.83 GB.",
+   "grounded": false,
    "evidence": [
     "cmdb.attributes:postgres:1"
    ],
@@ -344,7 +344,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 3,
-   "text": "في المتوسط، لكل مضيف، يتوفر 12 من الأجهزة الافتراضية.",
+   "text": "في المتوسط 12 من الأجهزة الافتراضية لكل واحد من 2,500 من المشرفين الافتراضيين: 30,000 من الأجهزة الافتراضية إجمالًا، وأكبرها يحمل 12.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:1"
@@ -372,8 +372,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "كانت 300 خدمة أعمال متاحة بنسبة 99.94% الشهر الحالي، بإجمالي 2,760 دقيقة تعطل و26 دون الهدف. الأدنى: Money Markets 98.74%، 179 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Integration Services (Private) 98.82%، 168 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Fraud Detection (Corporate) 98.86%، 163 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Card Issuing (Retail) 98.88%، 159 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Open Banking APIs (Private) 98.91%، 155 دقيقة تعطل، لم يتحقق هدف 99.5%؛ KYC Onboarding (Islamic) 98.96%، 148 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Document Management (Retail) 98.97%، 147 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Identity and Access (Islamic) 98.98%، 146 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Open Banking APIs 99.02%، 140 دقيقة تعطل، لم يتحقق هدف 99.5%؛ POS Network (Islamic) 99.16%، 120 دقيقة تعطل، لم يتحقق هدف 99.5%.",
-   "grounded": false,
+   "text": "كانت 300 خدمة أعمال متاحة بنسبة 100% الشهر الحالي، بإجمالي 0 دقيقة تعطل و0 دون الهدف. الأدنى: AML Monitoring 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ AML Monitoring (Corporate) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (Islamic) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (Private) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ AML Monitoring (Retail) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (SME) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway (Corporate) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ API Gateway (Islamic) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway (Private) 100%، 0 دقيقة تعطل، تحقق هدف 99.9%.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],
@@ -386,7 +386,7 @@
    "intent": "anomalies",
    "skill": "anomalies",
    "figures": 1,
-   "text": "There are 19 cases of unmanaged devices in the Riyadh Primary Data Centre.",
+   "text": "توجد 19 حالات شاذة مفتوحة: الجهاز المجهول video_conference-b7fd في Riyadh Primary Data Centre؛ الجهاز المجهول bms-0e68 في Riyadh Primary Data Centre؛ الجهاز المجهول printer-88e2 في Riyadh Primary Data Centre؛ الجهاز المجهول wifi_ap-060b في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-a87e في Riyadh Primary Data Centre؛ الجهاز المجهول iot_sensor-ae5f في Riyadh Primary Data Centre؛ الجهاز المجهول signage-a3d6 في Riyadh Primary Data Centre؛ الجهاز المجهول camera-ed15 في Riyadh Primary Data Centre؛ الجهاز المجهول badge_printer-b2cc في Riyadh Primary Data Centre؛ الجهاز المجهول bms-3d25 في Riyadh Primary Data Centre؛ و9 أخرى.",
    "grounded": true,
    "evidence": [
     "anomalies:postgres:19"
@@ -428,8 +428,8 @@
    "intent": "measurement",
    "skill": "metrics.latest",
    "figures": 2,
-   "text": "المساحة المطلوبة لاستخدام المعالج للمضيفين هي 40,000 مضيف، وفقًا لبيانات المدى الأحدث.",
-   "grounded": true,
+   "text": "متوسط استخدام معالج المضيف عبر 40,000 من المضيفين هو 48.64%، من أحدث العينات حتى 01‏/10‏/2026.",
+   "grounded": false,
    "evidence": [
     "metrics.latest:clickhouse:1"
    ],
@@ -439,13 +439,13 @@
   {
    "id": "ar-services-down",
    "question": "أي خدمات الأعمال معطلة؟",
-   "intent": "lookup",
-   "skill": "graph.query",
-   "figures": 0,
-   "text": "لم يُعثر على عناصر مطابقة في الرسم.",
+   "intent": "health",
+   "skill": "health",
+   "figures": 1,
+   "text": "لا توجد خدمات الأعمال بحالة متوقف.",
    "grounded": true,
    "evidence": [
-    "graph.query:memgraph:0"
+    "health:memgraph:0"
    ],
    "ok": true,
    "why": []
@@ -456,7 +456,7 @@
    "intent": "count",
    "skill": "cmdb.attributes",
    "figures": 6,
-   "text": "عدد المضيفين يعمل بكل نظام تشغيل هو 40,000.",
+   "text": "المضيفين حسب نظام التشغيل، 40,000 في 5 مجموعات: Red Hat Enterprise Linux: 13,266؛ Ubuntu: 13,167؛ Windows Server: 11,710؛ VMware ESXi: 1,512؛ Nutanix AHV: 345.",
    "grounded": true,
    "evidence": [
     "cmdb.attributes:postgres:5"
@@ -470,8 +470,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "300 business services were 99.94% available this month, with 2,760 minutes down in total and 26 below target. Lowest: Money Markets 98.74%, 179 min down, target 99.5% missed; Integration Services (Private) 98.82%, 168 min down, target 99.9% missed; Fraud Detection (Corporate) 98.86%, 163 min down, target 99.9% missed; Card Issuing (Retail) 98.88%, 159 min down, target 99.5% missed; Open Banking APIs (Private) 98.91%, 155 min down, target 99.5% missed; KYC Onboarding (Islamic) 98.96%, 148 min down, target 99.5% missed; Document Management (Retail) 98.97%, 147 min down, target 99.5% missed; Identity and Access (Islamic) 98.98%, 146 min down, target 99.9% missed; Open Banking APIs 99.02%, 140 min down, target 99.5% missed; POS Network (Islamic) 99.16%, 120 min down, target 99.5% missed.",
-   "grounded": false,
+   "text": "300 business services were 100% available this month, with 0 minutes down in total and 0 below target. Lowest: AML Monitoring 100%, 0 min down, target 99.99% met; AML Monitoring (Corporate) 100%, 0 min down, target 99.5% met; AML Monitoring (Islamic) 100%, 0 min down, target 99.5% met; AML Monitoring (Private) 100%, 0 min down, target 99.99% met; AML Monitoring (Retail) 100%, 0 min down, target 99.5% met; AML Monitoring (SME) 100%, 0 min down, target 99.99% met; API Gateway 100%, 0 min down, target 99.99% met; API Gateway (Corporate) 100%, 0 min down, target 99.5% met; API Gateway (Islamic) 100%, 0 min down, target 99.99% met; API Gateway (Private) 100%, 0 min down, target 99.9% met.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],
@@ -484,8 +484,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "300 business services were 99.89% available last month, with 14,566 minutes down in total and 56 below target. Lowest: Securities Custody 99.23%, 343 min down, target 99.5% missed; Personal Finance 99.29%, 317 min down, target 99.9% missed; Statements (Retail) 99.36%, 284 min down, target 99.99% missed; Regulatory Reporting (Private) 99.37%, 283 min down, target 99.5% missed; HR and Payroll (Private) 99.38%, 279 min down, target 99.9% missed; Fraud Detection (Islamic) 99.43%, 256 min down, target 99.9% missed; Personal Finance (SME) 99.43%, 254 min down, target 99.9% missed; Standing Orders 99.43%, 253 min down, target 99.5% missed; Retail Internet Banking 99.45%, 247 min down, target 99.5% missed; Sanctions Screening (Islamic) 99.45%, 247 min down, target 99.9% missed.",
-   "grounded": false,
+   "text": "300 business services were 99.98% available last month, with 2,760 minutes down in total and 11 below target. Lowest: Money Markets 99.59%, 179 min down, target 99.5% met; Integration Services (Private) 99.61%, 168 min down, target 99.9% missed; Fraud Detection (Corporate) 99.62%, 163 min down, target 99.9% missed; Card Issuing (Retail) 99.63%, 159 min down, target 99.5% met; Open Banking APIs (Private) 99.64%, 155 min down, target 99.5% met; KYC Onboarding (Islamic) 99.66%, 148 min down, target 99.5% met; Document Management (Retail) 99.66%, 147 min down, target 99.5% met; Identity and Access (Islamic) 99.66%, 146 min down, target 99.9% missed; Open Banking APIs 99.68%, 140 min down, target 99.5% met; POS Network (Islamic) 99.72%, 120 min down, target 99.5% met.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],
@@ -526,8 +526,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "كانت 300 خدمة أعمال متاحة بنسبة 99.94% الشهر الحالي، بإجمالي 2,760 دقيقة تعطل و26 دون الهدف. الأدنى: Money Markets 98.74%، 179 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Integration Services (Private) 98.82%، 168 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Fraud Detection (Corporate) 98.86%، 163 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Card Issuing (Retail) 98.88%، 159 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Open Banking APIs (Private) 98.91%، 155 دقيقة تعطل، لم يتحقق هدف 99.5%؛ KYC Onboarding (Islamic) 98.96%، 148 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Document Management (Retail) 98.97%، 147 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Identity and Access (Islamic) 98.98%، 146 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Open Banking APIs 99.02%، 140 دقيقة تعطل، لم يتحقق هدف 99.5%؛ POS Network (Islamic) 99.16%، 120 دقيقة تعطل، لم يتحقق هدف 99.5%.",
-   "grounded": false,
+   "text": "كانت 300 خدمة أعمال متاحة بنسبة 100% الشهر الحالي، بإجمالي 0 دقيقة تعطل و0 دون الهدف. الأدنى: AML Monitoring 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ AML Monitoring (Corporate) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (Islamic) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (Private) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ AML Monitoring (Retail) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ AML Monitoring (SME) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway (Corporate) 100%، 0 دقيقة تعطل، تحقق هدف 99.5%؛ API Gateway (Islamic) 100%، 0 دقيقة تعطل، تحقق هدف 99.99%؛ API Gateway (Private) 100%، 0 دقيقة تعطل، تحقق هدف 99.9%.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],
@@ -540,8 +540,8 @@
    "intent": "availability",
    "skill": "services.availability",
    "figures": 4,
-   "text": "كانت 300 خدمة أعمال متاحة بنسبة 99.89% الشهر الماضي، بإجمالي 14,566 دقيقة تعطل و56 دون الهدف. الأدنى: Securities Custody 99.23%، 343 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Personal Finance 99.29%، 317 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Statements (Retail) 99.36%، 284 دقيقة تعطل، لم يتحقق هدف 99.99%؛ Regulatory Reporting (Private) 99.37%، 283 دقيقة تعطل، لم يتحقق هدف 99.5%؛ HR and Payroll (Private) 99.38%، 279 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Fraud Detection (Islamic) 99.43%، 256 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Personal Finance (SME) 99.43%، 254 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Standing Orders 99.43%، 253 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Retail Internet Banking 99.45%، 247 دقيقة تعطل، لم يتحقق هدف 99.5%؛ Sanctions Screening (Islamic) 99.45%، 247 دقيقة تعطل، لم يتحقق هدف 99.9%.",
-   "grounded": false,
+   "text": "كانت 300 خدمة أعمال متاحة بنسبة 99.98% الشهر الماضي، بإجمالي 2,760 دقيقة تعطل و11 دون الهدف. الأدنى: Money Markets 99.59%، 179 دقيقة تعطل، تحقق هدف 99.5%؛ Integration Services (Private) 99.61%، 168 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Fraud Detection (Corporate) 99.62%، 163 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Card Issuing (Retail) 99.63%، 159 دقيقة تعطل، تحقق هدف 99.5%؛ Open Banking APIs (Private) 99.64%، 155 دقيقة تعطل، تحقق هدف 99.5%؛ KYC Onboarding (Islamic) 99.66%، 148 دقيقة تعطل، تحقق هدف 99.5%؛ Document Management (Retail) 99.66%، 147 دقيقة تعطل، تحقق هدف 99.5%؛ Identity and Access (Islamic) 99.66%، 146 دقيقة تعطل، لم يتحقق هدف 99.9%؛ Open Banking APIs 99.68%، 140 دقيقة تعطل، تحقق هدف 99.5%؛ POS Network (Islamic) 99.72%، 120 دقيقة تعطل، تحقق هدف 99.5%.",
+   "grounded": true,
    "evidence": [
     "services.availability:clickhouse:300"
    ],

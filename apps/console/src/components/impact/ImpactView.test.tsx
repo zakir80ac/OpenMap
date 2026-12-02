@@ -44,6 +44,7 @@ const accuracy = {
   exact: 7,
   pending: 3,
   withoutRootCause: 1,
+  withoutServiceImpact: 2,
   recent: [
     {
       incident: { id: 'inc-1', title: 'Cards down', resolvedAt: '2026-11-07T10:00:00.000Z' },
@@ -66,6 +67,7 @@ const simulation = {
   scenario: { id: 'sc-1', name: 'Failed · pg-core-01', kind: 'failed', options: {}, createdBy: 'syed', createdAt: '2026-10-22T09:29:00.000Z', failedCis: [pg], runbook: null },
   failedCis: [pg],
   affectedApplications: [app],
+  pathCis: [],
   services: [
     {
       service: svc,

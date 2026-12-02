@@ -84,3 +84,37 @@ test('Assistant: a conversation survives a reload and answers "and last month?" 
   // The list is capped, so with more stored conversations than it shows it refills: the deleted entry is what must go.
   else await expect(list.locator(':scope > li').filter({ hasText: entry })).toHaveCount(0);
 });
+
+// T-148 REQ-AI-007 (ADR-082) — readings the live audit found wrong, answered right on the real stack: a health
+// question is answered from the live state (not as availability, not by the model's Cypher), and "which services
+// depend on X" walks to the services that need X rather than answering "X depends on no business service".
+const HEALTH_QUESTION: Record<Locale, string> = { en: 'Which business services are down?', ar: 'أي خدمات الأعمال معطلة؟' };
+const DEPENDANTS_QUESTION: Record<Locale, string> = {
+  en: 'Which business services depend on db-ryd-ora-cbs-01?',
+  ar: 'ما خدمات الأعمال التي تعتمد على db-ryd-ora-cbs-01؟',
+};
+
+test('Assistant: health is read from the live state and dependants walk upstream (ADR-082)', async ({ page }, testInfo) => {
+  const locale = localeOf(testInfo.project.name);
+  test.setTimeout(ANSWER_TIMEOUT_MS * 3);
+  await page.goto('/' + locale + '/assistant');
+  await signIn(page, locale);
+  const conversation = page.getByRole('list', { name: translate(locale, 'assistant.conversation'), exact: true });
+
+  await askTyped(page, locale, HEALTH_QUESTION[locale]);
+  await expect(conversation.getByTestId('assistant-evidence')).toHaveCount(1, { timeout: ANSWER_TIMEOUT_MS });
+  const health = conversation.locator(':scope > li').nth(0);
+  await expect(health.getByTestId('assistant-understood')).toContainText(translate(locale, 'assistant.intent.health'));
+  await health.getByTestId('assistant-evidence').locator('summary').click();
+  await expect(health.getByTestId('assistant-evidence')).toContainText('BusinessService');
+
+  await page.getByRole('button', { name: translate(locale, 'assistant.newConversation') }).click();
+  await askTyped(page, locale, DEPENDANTS_QUESTION[locale]);
+  await expect(conversation.getByTestId('assistant-evidence')).toHaveCount(1, { timeout: ANSWER_TIMEOUT_MS });
+  const dependants = conversation.locator(':scope > li').nth(0);
+  await dependants.getByTestId('assistant-evidence').locator('summary').click();
+  await expect(dependants.getByTestId('assistant-evidence')).toContainText('direction=upstream');
+  // States are worded in the answer's language, never as the raw values.
+  await expect(dependants).not.toContainText('(down)');
+  await page.screenshot({ path: screenshotsDir + 'assistant-health-impact-' + locale + '.png', fullPage: true });
+});

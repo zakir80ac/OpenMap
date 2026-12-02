@@ -1326,6 +1326,8 @@ model ImpactValidation {
   accuracy              Float
   missedServiceCiIds    String[] @db.Uuid
   validatedAt           DateTime @db.Timestamptz(3)
+  /// The prediction model that made it (IMPACT.modelVersion, ADR-082); an older one is validated again.
+  modelVersion          Int      @default(1)
   createdAt             DateTime @default(now()) @db.Timestamptz(3)
 
   tenant     Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)

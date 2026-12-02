@@ -44,6 +44,7 @@ export function temporal(alias: string): string {
 
 const SERVICE_EDGE: RelationshipType = 'part_of_service';
 const CONTAINS_EDGE: RelationshipType = 'contains';
+const MEMBER_EDGE: RelationshipType = 'member_of';
 
 /**
  * Containment is a dependency only for logical containers (an application and its components), never for physical
@@ -153,6 +154,66 @@ export function impactQueryMemgraph(tenantId: string, rootId: string, options: I
   const params = { tenantId, rootId, asOf: options.asOf, containerTypes: [...GRAPH.impactContainerTypes] };
   const parts = [closure, services, rootServices];
   return { text: parts.join('\nUNION ALL\n'), params, parts: parts.map((text) => ({ text, params })) };
+}
+
+/** One dependency as a what-if propagates over it: `from` needs `to`; `type` is the relationship type (lower case). */
+export type DependencyEdge = {
+  from: string;
+  to: string;
+  type: string;
+  /** The target's CI type: a dependency on an observed connection (a listening service) weighs less. */
+  toType: string;
+};
+
+/**
+ * REQ-BSM-003 — every dependency of the given CIs (the closure of a what-if), oriented dependant to dependency, with
+ * every target, inside the closure or not, so a group of alternatives knows its size:
+ * - an impact edge from the CI (`depends_on`, `hosted_on`, ...; `contains` only from a logical container);
+ * - a business service's parts (`part_of_service` into the service);
+ * - a content group's members (`member_of` into a database cluster from a database).
+ * Three queries, one per kind, each read with `readOnly`; their rows together are `{ from, to, type, toType }`. Each
+ * starts from the given ids through the :Ci(id) index (UNWIND with an index hint: left to itself the planner scans the
+ * tenant from the other end, and a hint cannot follow a UNION), since a closure holds thousands of CIs.
+ */
+export function dependencyEdgesQueries(tenantId: string, ids: readonly string[], asOf: string | null): Query[] {
+  const impact = GRAPH.impactEdgeTypes.filter((t) => t !== SERVICE_EDGE).map((t) => relLabel(t)).join('|');
+  const params = { tenantId, ids: [...ids], asOf };
+  return [
+    {
+      text:
+        'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (x:Ci {id: cid})-[r:' + impact + ']->(y:Ci)\n' +
+        'WHERE x.tenantId = $tenantId AND y.tenantId = $tenantId AND ' + temporal('r') + ' AND ' + temporal('y') +
+        " AND (type(r) <> '" + relLabel(CONTAINS_EDGE) + "' OR x.type IN $containerTypes)\n" +
+        'RETURN x.id AS from, y.id AS to, toLower(type(r)) AS type, y.type AS toType',
+      params: { ...params, containerTypes: [...GRAPH.impactContainerTypes] },
+    },
+    {
+      text:
+        'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (s:Ci {id: cid})<-[r:' + relLabel(SERVICE_EDGE) + ']-(y:Ci)\n' +
+        'WHERE s.tenantId = $tenantId AND y.tenantId = $tenantId AND ' + temporal('r') + ' AND ' + temporal('y') + '\n' +
+        'RETURN s.id AS from, y.id AS to, toLower(type(r)) AS type, y.type AS toType',
+      params,
+    },
+    {
+      text:
+        'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (g:Ci {id: cid})<-[r:' + relLabel(MEMBER_EDGE) + ']-(m:Ci)\n' +
+        'WHERE g.tenantId = $tenantId AND m.tenantId = $tenantId AND m.type IN $memberTypes AND g.type IN $groupTypes AND ' + temporal('r') + ' AND ' + temporal('m') + '\n' +
+        'RETURN g.id AS from, m.id AS to, toLower(type(r)) AS type, m.type AS toType',
+      params: { ...params, memberTypes: [...GRAPH.impactContentMemberTypes], groupTypes: [...GRAPH.impactContentGroupTypes] },
+    },
+  ];
+}
+
+/**
+ * REQ-BSM-003 — the content groups (database clusters) the given members (databases) belong to, so a what-if that
+ * fails a database also walks from its cluster. Rows are `{ member, groupId, groupType }`.
+ */
+export function contentGroupsQuery(tenantId: string, ids: readonly string[], asOf: string | null): Query {
+  const text =
+    'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (m:Ci {id: cid})-[r:' + relLabel(MEMBER_EDGE) + ']->(g:Ci)\n' +
+    'WHERE m.tenantId = $tenantId AND g.tenantId = $tenantId AND m.type IN $memberTypes AND g.type IN $groupTypes AND ' + temporal('r') + ' AND ' + temporal('g') + '\n' +
+    'RETURN m.id AS member, g.id AS groupId, g.type AS groupType';
+  return { text, params: { tenantId, ids: [...ids], asOf, memberTypes: [...GRAPH.impactContentMemberTypes], groupTypes: [...GRAPH.impactContentGroupTypes] } };
 }
 
 export function shortestPathQuery(tenantId: string, fromId: string, toId: string, asOf: string | null): Query {

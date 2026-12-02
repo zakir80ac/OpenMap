@@ -2,8 +2,10 @@
 // with predicted states, `history` from the bitemporal CI versions, and `graph.query`, the validated NL→Cypher path
 // of REQ-AI-001 kept as the fallback for open-ended lookups. A name that is ambiguous or unknown is a
 // clarification; an unanswerable question is a refusal with its reason, never a guess.
+import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { GRAPH } from '@openmap/constants';
+import { ASSISTANT, GRAPH } from '@openmap/constants';
+import type { ImpactScenario } from '@openmap/contracts';
 import {
   ask,
   AssistantError,
@@ -17,6 +19,8 @@ import type { CiRecord } from '../../ci/ci.types.js';
 import { isUuid } from '../../common/uuid.js';
 import { GraphService } from '../../db/graph.service.js';
 import { GraphQueryService } from '../../graph/graph.service.js';
+import { dependencyEdgesQueries } from '@openmap/graph';
+import { ImpactService } from '../../impact/impact.service.js';
 import { EntityResolver } from '../entity.resolver.js';
 import {
   failed,
@@ -45,6 +49,17 @@ export function ciIdsIn(rows: ReadonlyArray<Record<string, unknown>>): string[] 
 }
 
 /** Attribute keys whose value differs between two versions of a CI. */
+type ImpactSummary = Extract<Summary, { kind: 'impact' }>;
+
+const SERVICE_TYPE = 'business_service';
+/** dependencyEdgesQueries returns impact edges, then a service's parts, then a group's members. */
+const SERVICE_PARTS_QUERY = 1;
+
+function queryArgs(q: { text: string; params: Record<string, unknown> } | undefined): [string, Record<string, unknown>] {
+  if (q === undefined) throw new Error('no service parts query');
+  return [q.text, q.params];
+}
+
 export function changedKeys(before: Record<string, unknown>, after: Record<string, unknown>): string[] {
   const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
   return [...keys].filter((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k])).sort();
@@ -54,6 +69,7 @@ export function changedKeys(before: Record<string, unknown>, after: Record<strin
 export class GraphSkill {
   constructor(
     private readonly impactService: GraphQueryService,
+    private readonly impactModel: ImpactService,
     private readonly graph: GraphService,
     private readonly resolver: EntityResolver,
     @Inject(CI_REPOSITORY) private readonly cis: CiRepository,
@@ -92,27 +108,8 @@ export class GraphSkill {
       ')';
     const params = { ci: target.ci.displayName, direction: step.direction };
     try {
-      const view = await this.impactService.impact(
-        context.tenantId,
-        target.ci.id,
-        step.direction,
-        GRAPH.defaultImpactDepth,
-        null,
-      );
-      const services: ImpactLine[] = view.services.map((s) => ({
-        ciId: s.service.id,
-        name: s.service.displayName,
-        predicted: s.predicted,
-      }));
-      const summary: Summary = {
-        kind: 'impact',
-        root: { ciId: target.ci.id, name: target.ci.displayName },
-        direction: step.direction,
-        services,
-        down: services.filter((s) => s.predicted === 'down').length,
-        degraded: services.filter((s) => s.predicted === 'degraded').length,
-        nodes: view.nodes.length,
-      };
+      const summary = step.direction === 'upstream' ? await this.upstream(target.ci, context) : await this.downstream(target.ci, context);
+      const services = summary.services;
       const rows = services.map((s) => ({ service: s.name, predicted: s.predicted }));
       return {
         results: [
@@ -138,6 +135,69 @@ export class GraphSkill {
         clarification: null,
       };
     }
+  }
+
+  /**
+   * ADR-082 — "what happens if X fails" is asked of the What-if engine, on a scenario it computes and does not save, so
+   * the assistant and the What-if screen predict alike (redundancy honoured, a cluster's other node holding).
+   */
+  private async upstream(ci: CiRecord, context: SkillContext): Promise<ImpactSummary> {
+    const scenario: ImpactScenario = {
+      id: randomUUID(),
+      tenantId: context.tenantId,
+      name: ci.displayName,
+      kind: ASSISTANT.impactCondition,
+      origin: ASSISTANT.impactOrigin,
+      failedCiIds: [ci.id],
+      options: { maxDepth: GRAPH.defaultImpactDepth, honourRedundancy: true, includeSharedServices: true, at: null },
+      createdBy: ASSISTANT.impactActor,
+      createdAt: new Date().toISOString(),
+      changeRef: null,
+      runbook: null,
+    };
+    const { simulation, reached } = await this.impactModel.predictWithReach(scenario);
+    const services: ImpactLine[] = simulation.services
+      .filter((s) => s.predicted !== 'unaffected')
+      .map((s) => ({ ciId: s.serviceCiId, name: s.name, predicted: s.predicted }));
+    return {
+      kind: 'impact',
+      root: { ciId: ci.id, name: ci.displayName },
+      direction: 'upstream',
+      services,
+      down: simulation.totals.servicesDown,
+      degraded: simulation.totals.servicesDegraded,
+      nodes: reached,
+      dependencies: [],
+      rootType: ci.type,
+    };
+  }
+
+  /** What X depends on: its direct dependencies, nearest first, and the business services along the chain. */
+  private async downstream(ci: CiRecord, context: SkillContext): Promise<ImpactSummary> {
+    const view = await this.impactService.impact(context.tenantId, ci.id, 'downstream', GRAPH.defaultImpactDepth, null);
+    // A business service depends on its parts, whose part_of_service edges point at it: the downstream walk does not
+    // see them, so they are read as the service's dependencies (the same edges a what-if reads).
+    const parts =
+      ci.type === SERVICE_TYPE
+        ? (
+            await this.graph.repo.readOnly<{ to: string }>(
+              ...queryArgs(dependencyEdgesQueries(context.tenantId, [ci.id], null)[SERVICE_PARTS_QUERY]),
+            )
+          ).map((r) => r.to)
+        : [];
+    const direct = parts.length > 0 ? parts : view.nodes.filter((n) => n.depth === 1).map((n) => n.ciId);
+    const records = await this.cis.findByIds(context.tenantId, direct.slice(0, ASSISTANT.skillRowLimit));
+    return {
+      kind: 'impact',
+      root: { ciId: ci.id, name: ci.displayName },
+      direction: 'downstream',
+      services: view.services.map((s) => ({ ciId: s.service.id, name: s.service.displayName, predicted: s.predicted })),
+      down: 0,
+      degraded: 0,
+      nodes: view.nodes.length,
+      dependencies: records.map((r) => ({ name: r.displayName, type: r.type })),
+      rootType: ci.type,
+    };
   }
 
   async history(step: HistoryParams, context: SkillContext): Promise<SkillOutcome> {

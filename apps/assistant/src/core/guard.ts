@@ -74,12 +74,23 @@ export interface GroundingContext {
   names: readonly string[];
   /** The question itself: a number or identifier the person typed may be repeated. */
   question: string;
+  /**
+   * Words the prose must keep (proseRequirements): the subject the answer is about ("hosts", not the "VMs" the
+   * question named) and the names it lists. Prose that drops one has changed the answer.
+   */
+  required?: readonly string[];
 }
 
 /** Accepts prose only when every number and identifier in it traces to the evidence. */
 export function checkGrounding(prose: string, context: GroundingContext): GuardVerdict {
   if (prose.trim().length === 0) return { ok: false, reason: 'empty prose' };
   if (sentenceCount(prose) > ASSISTANT.maxProseSentences) return { ok: false, reason: 'too many sentences' };
+  const normalisedProse = normalise(prose);
+  for (const term of context.required ?? []) {
+    const wanted = normalise(term);
+    if (wanted.length > 0 && !normalisedProse.includes(wanted))
+      return { ok: false, reason: 'leaves out ' + term };
+  }
   // Identifiers first: the digits inside "web-77" belong to the name, not to the figures.
   const allowedTokens = new Set<string>();
   for (const source of [...context.names, context.question, ...context.figures.map((f) => f.label)])

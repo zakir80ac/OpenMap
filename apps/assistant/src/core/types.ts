@@ -1,7 +1,8 @@
 // REQ-AI-007 REQ-AI-008 (ADR-028) — the shapes the levels of a conversation hand each other: a plan of skill steps with
 // validated parameters, the structured result each step returns (query, rows, duration, a typed summary), and the
 // clarification the plan asks for instead of guessing. The API executes steps; this package decides and composes.
-import type { AnomalyRule,
+import type {
+  AnomalyRule,
   AssistantAggregate,
   AssistantOption,
   AssistantSkill,
@@ -42,6 +43,8 @@ export type SkillParams =
       filters: string[];
       health: HealthState | null;
       topN: number;
+      /** ADR-082: with a type grouping, also list the groups holding the most (a ranking question). */
+      rank: boolean;
     }
   | {
       skill: 'metrics.latest';
@@ -66,12 +69,17 @@ export type SkillParams =
       offsetHours: number;
     }
   | { skill: 'services.availability'; granularity: PeriodSpec['granularity']; back: number; names: string[] }
-  | { skill: 'incidents'; open: boolean; names: string[] }
+  /** `hours` is the window the question names ("last week"), ending `offsetHours` ago; null for all of them. */
+  | { skill: 'incidents'; open: boolean; names: string[]; hours: number | null; offsetHours: number }
   /** REQ-AI-006: the open anomaly findings, of one rule or all. */
   | { skill: 'anomalies'; rule: AnomalyRule | null }
   | { skill: 'impact'; names: string[]; direction: ImpactDirection }
   | { skill: 'history'; names: string[]; period: PeriodSpec | null }
-  | { skill: 'howto'; topic: HowtoTopic };
+  | { skill: 'howto'; topic: HowtoTopic }
+  /** REQ-AI-004 (ADR-082): a briefing on one saved what-if simulation, asked from the What-if screen. */
+  | { skill: 'impact.scenario'; simulationId: string }
+  /** ADR-082: named CIs' health, or a type's CIs in one state (or counted by state when none is named). */
+  | { skill: 'health'; type: CiType | null; health: HealthState | null; names: string[]; topN: number };
 
 export type PlanStep = SkillParams & { skill: AssistantSkill };
 
@@ -129,6 +137,20 @@ export interface AnomalyLine {
   facts: Record<string, string>;
 }
 
+/** A failed component of a what-if and the affected services it reaches, worst first. */
+export interface ScenarioRoot {
+  ciId: string;
+  name: string;
+  services: Array<{ name: string; predicted: string; tier: number }>;
+}
+
+/** A component between the failed ones and the services that several affected services fail through. */
+export interface ScenarioShared {
+  ciId: string;
+  name: string;
+  services: string[];
+}
+
 export interface ImpactLine {
   ciId: string;
   name: string;
@@ -169,6 +191,8 @@ export type Summary =
       groups: number;
       total: number;
       filters: string[];
+      /** ADR-082: the groups holding the most, for a ranking question; empty otherwise. */
+      top: Array<{ name: string; count: number }>;
     }
   | {
       kind: 'measurement';
@@ -213,8 +237,49 @@ export type Summary =
       belowTarget: number;
       downtimeMinutes: number;
     }
-  | { kind: 'incidents'; open: boolean; lines: IncidentLine[]; scopeName: string | null }
+  | {
+      kind: 'incidents';
+      open: boolean;
+      /** The first ASSISTANT.skillRowLimit of `total`. */
+      lines: IncidentLine[];
+      total: number;
+      scopeName: string | null;
+      /** The window in days, when the question named one. */
+      days: number | null;
+    }
   | { kind: 'anomalies'; rule: AnomalyRule | null; lines: AnomalyLine[] }
+  | {
+      /** ADR-082: live health; `lines` are the named CIs, or the type's CIs in `state`; `counts` when neither is asked. */
+      kind: 'health';
+      type: CiType | null;
+      state: HealthState | null;
+      lines: Array<{ ciId: string; name: string; health: HealthState }>;
+      /** CIs of the type in the state (or all of them), of which `lines` lists the first. */
+      total: number;
+      counts: Array<{ health: HealthState; count: number }>;
+    }
+  /** The CIs of the type carry no attribute of the family asked for, or grouped by: said, not answered with a plain count. */
+  | { kind: 'missingAttribute'; type: CiType; family: AttributeFamilyId }
+  | {
+      /** REQ-AI-004 (ADR-082): what a saved what-if simulation predicts, arranged for the person on call. */
+      kind: 'scenario';
+      /** The scenario kind (the condition), worded through the impact.condition.<kind>.label message. */
+      condition: string;
+      /** Whether the condition leaves components running (a vulnerability, an end of life) rather than failing them. */
+      atRisk: boolean;
+      components: string[];
+      /** The failed components that reach an affected service, the one reaching the most critical services first. */
+      roots: ScenarioRoot[];
+      shared: ScenarioShared[];
+      down: number;
+      degraded: number;
+      /** Services predicted at risk (an at-risk condition). */
+      exposed: number;
+      /** Services reached that the model predicts keep running. */
+      spared: number;
+      /** The attached runbook; `minutes` is null when a step carries no estimate. */
+      runbook: { code: string; title: string; steps: number; minutes: number | null } | null;
+    }
   | {
       kind: 'impact';
       root: { ciId: string; name: string };
@@ -223,6 +288,10 @@ export type Summary =
       down: number;
       degraded: number;
       nodes: number;
+      /** ADR-082: downstream, what the CI depends on directly (its name and type), nearest first. */
+      dependencies: Array<{ name: string; type: CiType }>;
+      /** The CI's type: a business service's dependencies are its parts. */
+      rootType: CiType | null;
     }
   | {
       kind: 'history';

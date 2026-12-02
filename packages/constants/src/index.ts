@@ -225,6 +225,27 @@ export const GRAPH = {
   ] as const,
   /** CI types whose `contains` edge is a dependency on the member: logical containers made of their parts. */
   impactContainerTypes: ['application', 'k8s_namespace', 'k8s_cluster'] as const,
+  /**
+   * REQ-BSM-003 — dependency types whose several targets are alternatives, so a what-if takes a dependant down only
+   * when all of them are: a cluster hosted on several nodes, A and B power feeds, N+1 cooling, dual uplinks. Several
+   * targets of any other type (an application that depends on three services, a container's parts) are each needed.
+   */
+  impactRedundantEdgeTypes: ['hosted_on', 'runs_on', 'powered_by', 'cooled_by', 'connected_to', 'cabled_to'] as const,
+  /**
+   * REQ-BSM-003 — a member of these types carries its failure to its `member_of` group of the paired types: a database
+   * lost is lost to the cluster that serves it, and OpenMap cannot tell which of the cluster's dependants use which
+   * database, so a what-if takes the cautious view that they all do.
+   */
+  impactContentMemberTypes: ['database'] as const,
+  impactContentGroupTypes: ['database_cluster'] as const,
+  /** REQ-BSM-003 — the relationship from a content member to its group (a database to its cluster). */
+  impactContentEdgeType: 'member_of',
+  /**
+   * REQ-BSM-003 — dependency targets that are observed connections rather than declared needs: a host or workload that
+   * talks to a listening service loses one of the services it uses when that service fails, so a what-if makes it
+   * degraded at worst, never down (discovery records thousands of these, a monitoring agent's among them).
+   */
+  impactObservedTargetTypes: ['listening_service'] as const,
 } as const;
 
 /**
@@ -331,6 +352,8 @@ export const BSM = {
   workloadHealthyRatio: 1,
   /** Predicted impact states ordered from worst to best for result sorting. */
   predictedOrder: ['down', 'degraded', 'at_risk', 'unaffected'] as const,
+  /** REQ-BSM-003 (ADR-082) — health states from least to most severe: the worse of two is the later one. */
+  healthSeverity: ['healthy', 'unknown', 'degraded', 'down'] as const,
 } as const;
 
 /**
@@ -1565,6 +1588,8 @@ export const ASSISTANT = {
     attribute: 0.15,
     aggregate: 0.1,
     name: 0.2,
+    /** ADR-082: a health word ("down", "healthy") is as telling as a measurement. */
+    health: 0.25,
   },
   /** Rows a top-N or distribution answer lists before "and N more". */
   topN: 10,
@@ -1572,6 +1597,28 @@ export const ASSISTANT = {
   filterValueLimit: 60,
   /** Candidate CIs offered when a name is ambiguous. */
   clarificationChoices: 5,
+  /**
+   * ADR-082 — word runs of a question looked up as CI names when it marks none ("availability of Mobile Banking"): two
+   * words at least (one plain word is too often an ordinary one), six at most (longer names are quoted or coded), and
+   * the rows read back at most.
+   */
+  nameRunMinWords: 2,
+  nameRunMaxWords: 6,
+  nameRunMatches: 20,
+  /**
+   * ADR-082 — the unsaved scenario behind "what happens if X fails": X fails, as a person's what-if would, recorded as
+   * asked by the assistant.
+   */
+  impactCondition: 'failed',
+  /**
+   * ADR-082 — the shortest name prefix (up to a separator) a misspelt code-like name is matched on: "db-ryd-ora-cbs-"
+   * narrows to a handful of CIs; "db-" would offer any database.
+   */
+  namePrefixMinLength: 6,
+  impactOrigin: 'user',
+  impactActor: 'assistant',
+  /** ADR-082 — a component is a shared cause in a what-if briefing when at least this many affected services fail through it. */
+  sharedCauseMinServices: 2,
   /** Decimal places of a computed figure in prose, and the base the grounding guard rounds in when matching them. */
   decimals: 2,
   decimalBase: 10,
@@ -1633,6 +1680,12 @@ export const IMPACT = {
   recentDefault: 20,
   suggestionsDefault: 50,
   listMax: 200,
+  /**
+   * The version of the prediction model (ADR-082). Raised whenever simulate() predicts differently for the same graph;
+   * validations recorded under an older version are pending again, so the accuracy shown measures the current model.
+   * 2: every component of the closure takes the state its dependencies give it, and a failed database reaches its cluster.
+   */
+  modelVersion: 2,
 } as const;
 
 /**
@@ -2534,8 +2587,11 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * `doqlSchema`, `runDoql`, `doqlQueries`; mutations `saveDoqlQuery`, `deleteDoqlQuery`.
    * 1.51.0 (REQ-UI-023, ADR-080): enum `AnalyticsDashboard`, `AnalyticsEmbed.dashboard`, query `analyticsDashboards`,
    * `analyticsEmbed(dashboard)`.
+   * 1.52.0 (REQ-BSM-003, REQ-AI-004, REQ-AI-007, ADR-082): `ImpactAccuracy.withoutServiceImpact`,
+   * `AssistantIntent.scenario` and `health`, the optional `askAssistant(simulationId)`, `ImpactSimulation.pathCis`,
+   * enum `RecommendationKind` and `Recommendation.kind`/`subject`.
    */
-  graphql: '1.51.0',
+  graphql: '1.52.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.
