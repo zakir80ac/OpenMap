@@ -62438,6 +62438,22 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_console_e2e_fonts_spec",
+      "label": "fonts.spec.ts",
+      "file_type": "code",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_e2e_fonts_spec_screenshotsdir",
+      "label": "screenshotsDir",
+      "file_type": "code",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_console_e2e_identity_sources_spec",
       "label": "identity-sources.spec.ts",
       "file_type": "code",
@@ -63462,11 +63478,91 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_console_package_dependencies_fontsource_variable_inter",
+      "label": "@fontsource-variable/inter",
+      "file_type": "code",
+      "source_file": "apps/console/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "fontsource_variable_inter",
+      "label": "@fontsource-variable/inter",
+      "file_type": "concept",
+      "source_file": "apps/console/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_package_dependencies_fontsource_variable_jetbrains_mono",
+      "label": "@fontsource-variable/jetbrains-mono",
+      "file_type": "code",
+      "source_file": "apps/console/package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "fontsource_variable_jetbrains_mono",
+      "label": "@fontsource-variable/jetbrains-mono",
+      "file_type": "concept",
+      "source_file": "apps/console/package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_package_dependencies_fontsource_variable_manrope",
+      "label": "@fontsource-variable/manrope",
+      "file_type": "code",
+      "source_file": "apps/console/package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "fontsource_variable_manrope",
+      "label": "@fontsource-variable/manrope",
+      "file_type": "concept",
+      "source_file": "apps/console/package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_package_dependencies_fontsource_variable_sora",
+      "label": "@fontsource-variable/sora",
+      "file_type": "code",
+      "source_file": "apps/console/package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "fontsource_variable_sora",
+      "label": "@fontsource-variable/sora",
+      "file_type": "concept",
+      "source_file": "apps/console/package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_package_dependencies_fontsource_ibm_plex_sans_arabic",
+      "label": "@fontsource/ibm-plex-sans-arabic",
+      "file_type": "code",
+      "source_file": "apps/console/package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "fontsource_ibm_plex_sans_arabic",
+      "label": "@fontsource/ibm-plex-sans-arabic",
+      "file_type": "concept",
+      "source_file": "apps/console/package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_console_package_dependencies_openmap_config",
       "label": "@openmap/config",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L20",
+      "source_location": "L25",
       "_origin": "ast"
     },
     {
@@ -63474,7 +63570,7 @@
       "label": "@openmap/config",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L20",
+      "source_location": "L25",
       "_origin": "ast"
     },
     {
@@ -63482,7 +63578,7 @@
       "label": "@openmap/constants",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L21",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -63490,7 +63586,7 @@
       "label": "@openmap/constants",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L21",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -63498,7 +63594,7 @@
       "label": "@openmap/contracts",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L22",
+      "source_location": "L27",
       "_origin": "ast"
     },
     {
@@ -63506,7 +63602,7 @@
       "label": "@openmap/contracts",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L22",
+      "source_location": "L27",
       "_origin": "ast"
     },
     {
@@ -63514,7 +63610,7 @@
       "label": "@openmap/i18n",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L23",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -63522,7 +63618,7 @@
       "label": "@openmap/i18n",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L23",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -63530,7 +63626,7 @@
       "label": "@openmap/ui",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L24",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -63538,7 +63634,7 @@
       "label": "@openmap/ui",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L24",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -63546,7 +63642,7 @@
       "label": "@react-three/drei",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L25",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
@@ -63554,7 +63650,7 @@
       "label": "@react-three/drei",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L25",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
@@ -63562,7 +63658,7 @@
       "label": "@react-three/fiber",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L26",
+      "source_location": "L31",
       "_origin": "ast"
     },
     {
@@ -63570,7 +63666,7 @@
       "label": "@react-three/fiber",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L26",
+      "source_location": "L31",
       "_origin": "ast"
     },
     {
@@ -63578,7 +63674,7 @@
       "label": "@superset-ui/embedded-sdk",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L27",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -63586,7 +63682,7 @@
       "label": "@superset-ui/embedded-sdk",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L27",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -63594,7 +63690,7 @@
       "label": "@tanstack/react-query",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L28",
+      "source_location": "L33",
       "_origin": "ast"
     },
     {
@@ -63602,7 +63698,7 @@
       "label": "@tanstack/react-query",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L28",
+      "source_location": "L33",
       "_origin": "ast"
     },
     {
@@ -63610,7 +63706,7 @@
       "label": "@tanstack/react-virtual",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L29",
+      "source_location": "L34",
       "_origin": "ast"
     },
     {
@@ -63618,7 +63714,7 @@
       "label": "@tanstack/react-virtual",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L29",
+      "source_location": "L34",
       "_origin": "ast"
     },
     {
@@ -63626,7 +63722,7 @@
       "label": "graphology",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L30",
+      "source_location": "L35",
       "_origin": "ast"
     },
     {
@@ -63634,7 +63730,7 @@
       "label": "graphology",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L30",
+      "source_location": "L35",
       "_origin": "ast"
     },
     {
@@ -63642,7 +63738,7 @@
       "label": "graphology-layout",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L31",
+      "source_location": "L36",
       "_origin": "ast"
     },
     {
@@ -63650,7 +63746,7 @@
       "label": "graphology-layout",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L31",
+      "source_location": "L36",
       "_origin": "ast"
     },
     {
@@ -63658,7 +63754,7 @@
       "label": "next",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L32",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
@@ -63666,7 +63762,7 @@
       "label": "next",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L32",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
@@ -63674,7 +63770,7 @@
       "label": "react",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L33",
+      "source_location": "L38",
       "_origin": "ast"
     },
     {
@@ -63682,7 +63778,7 @@
       "label": "react",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L33",
+      "source_location": "L38",
       "_origin": "ast"
     },
     {
@@ -63690,7 +63786,7 @@
       "label": "react-dom",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L34",
+      "source_location": "L39",
       "_origin": "ast"
     },
     {
@@ -63698,7 +63794,7 @@
       "label": "react-dom",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L34",
+      "source_location": "L39",
       "_origin": "ast"
     },
     {
@@ -63706,7 +63802,7 @@
       "label": "sigma",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L35",
+      "source_location": "L40",
       "_origin": "ast"
     },
     {
@@ -63714,7 +63810,7 @@
       "label": "sigma",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L35",
+      "source_location": "L40",
       "_origin": "ast"
     },
     {
@@ -63722,7 +63818,7 @@
       "label": "simple-icons",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L36",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -63730,7 +63826,7 @@
       "label": "simple-icons",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L36",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -63738,7 +63834,7 @@
       "label": "three",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L37",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -63746,7 +63842,7 @@
       "label": "three",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L37",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -63754,7 +63850,7 @@
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L39",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -63762,7 +63858,7 @@
       "label": "@playwright/test",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L40",
+      "source_location": "L45",
       "_origin": "ast"
     },
     {
@@ -63770,7 +63866,7 @@
       "label": "@playwright/test",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L40",
+      "source_location": "L45",
       "_origin": "ast"
     },
     {
@@ -63778,7 +63874,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L41",
+      "source_location": "L46",
       "_origin": "ast"
     },
     {
@@ -63786,7 +63882,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L41",
+      "source_location": "L46",
       "_origin": "ast"
     },
     {
@@ -63794,7 +63890,7 @@
       "label": "@testing-library/dom",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L42",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -63802,7 +63898,7 @@
       "label": "@testing-library/dom",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L42",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -63810,7 +63906,7 @@
       "label": "@testing-library/react",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L43",
+      "source_location": "L48",
       "_origin": "ast"
     },
     {
@@ -63818,7 +63914,7 @@
       "label": "@testing-library/react",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L43",
+      "source_location": "L48",
       "_origin": "ast"
     },
     {
@@ -63826,7 +63922,7 @@
       "label": "@types/node",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L44",
+      "source_location": "L49",
       "_origin": "ast"
     },
     {
@@ -63834,7 +63930,7 @@
       "label": "@types/node",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L44",
+      "source_location": "L49",
       "_origin": "ast"
     },
     {
@@ -63842,7 +63938,7 @@
       "label": "@types/react",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L45",
+      "source_location": "L50",
       "_origin": "ast"
     },
     {
@@ -63850,7 +63946,7 @@
       "label": "@types/react",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L45",
+      "source_location": "L50",
       "_origin": "ast"
     },
     {
@@ -63858,7 +63954,7 @@
       "label": "@types/react-dom",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L46",
+      "source_location": "L51",
       "_origin": "ast"
     },
     {
@@ -63866,7 +63962,7 @@
       "label": "@types/react-dom",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L46",
+      "source_location": "L51",
       "_origin": "ast"
     },
     {
@@ -63874,7 +63970,7 @@
       "label": "@types/three",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L47",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -63882,7 +63978,7 @@
       "label": "@types/three",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L47",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -63890,7 +63986,7 @@
       "label": "graphology-types",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L48",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
@@ -63898,7 +63994,7 @@
       "label": "graphology-types",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L48",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
@@ -63906,7 +64002,7 @@
       "label": "jsdom",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L49",
+      "source_location": "L54",
       "_origin": "ast"
     },
     {
@@ -63914,7 +64010,7 @@
       "label": "jsdom",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L49",
+      "source_location": "L54",
       "_origin": "ast"
     },
     {
@@ -63922,7 +64018,7 @@
       "label": "tailwindcss",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L50",
+      "source_location": "L55",
       "_origin": "ast"
     },
     {
@@ -63930,7 +64026,7 @@
       "label": "tailwindcss",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L50",
+      "source_location": "L55",
       "_origin": "ast"
     },
     {
@@ -63938,7 +64034,7 @@
       "label": "tsx",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L51",
+      "source_location": "L56",
       "_origin": "ast"
     },
     {
@@ -63946,7 +64042,7 @@
       "label": "tsx",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L51",
+      "source_location": "L56",
       "_origin": "ast"
     },
     {
@@ -63954,7 +64050,7 @@
       "label": "typescript",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L52",
+      "source_location": "L57",
       "_origin": "ast"
     },
     {
@@ -63962,7 +64058,7 @@
       "label": "typescript",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L52",
+      "source_location": "L57",
       "_origin": "ast"
     },
     {
@@ -63970,7 +64066,7 @@
       "label": "vitest",
       "file_type": "code",
       "source_file": "apps/console/package.json",
-      "source_location": "L53",
+      "source_location": "L58",
       "_origin": "ast"
     },
     {
@@ -63978,7 +64074,7 @@
       "label": "vitest",
       "file_type": "concept",
       "source_file": "apps/console/package.json",
-      "source_location": "L53",
+      "source_location": "L58",
       "_origin": "ast"
     },
     {
@@ -81362,7 +81458,7 @@
       "label": "sora",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "_origin": "ast"
     },
     {
@@ -81370,7 +81466,7 @@
       "label": "manrope",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "_origin": "ast"
     },
     {
@@ -81378,7 +81474,7 @@
       "label": "inter",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "_origin": "ast"
     },
     {
@@ -81386,7 +81482,7 @@
       "label": "jetbrainsMono",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "_origin": "ast"
     },
     {
@@ -81394,7 +81490,15 @@
       "label": "plexArabic",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L10",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_src_lib_fonts_plexarabiclatin",
+      "label": "plexArabicLatin",
+      "file_type": "code",
+      "source_file": "apps/console/src/lib/fonts.ts",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -81402,7 +81506,7 @@
       "label": "fontClassNames",
       "file_type": "code",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L18",
+      "source_location": "L40",
       "_origin": "ast"
     },
     {
@@ -413593,6 +413697,82 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "e_openmap_packages_i18n_dist_src_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "e_openmap_packages_i18n_dist_src_index_islocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "apps_console_e2e_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "apps_console_e2e_auth_signin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_fonts_spec",
+      "target": "apps_console_e2e_fonts_spec_screenshotsdir",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/fonts.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_console_e2e_identity_sources_spec",
       "target": "ref_node_url",
       "relation": "imports_from",
@@ -417528,11 +417708,116 @@
     },
     {
       "source": "apps_console_package_dependencies",
-      "target": "apps_console_package_dependencies_openmap_config",
+      "target": "apps_console_package_dependencies_fontsource_variable_inter",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
       "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies_fontsource_variable_inter",
+      "target": "fontsource_variable_inter",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies",
+      "target": "apps_console_package_dependencies_fontsource_variable_jetbrains_mono",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies_fontsource_variable_jetbrains_mono",
+      "target": "fontsource_variable_jetbrains_mono",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies",
+      "target": "apps_console_package_dependencies_fontsource_variable_manrope",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies_fontsource_variable_manrope",
+      "target": "fontsource_variable_manrope",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies",
+      "target": "apps_console_package_dependencies_fontsource_variable_sora",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies_fontsource_variable_sora",
+      "target": "fontsource_variable_sora",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies",
+      "target": "apps_console_package_dependencies_fontsource_ibm_plex_sans_arabic",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies_fontsource_ibm_plex_sans_arabic",
+      "target": "fontsource_ibm_plex_sans_arabic",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_package_dependencies",
+      "target": "apps_console_package_dependencies_openmap_config",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/package.json",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417542,7 +417827,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L20",
+      "source_location": "L25",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417553,7 +417838,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L21",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417563,7 +417848,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L21",
+      "source_location": "L26",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417574,7 +417859,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417584,7 +417869,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L22",
+      "source_location": "L27",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417595,7 +417880,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L23",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417605,7 +417890,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L23",
+      "source_location": "L28",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417616,7 +417901,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L24",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417626,7 +417911,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L24",
+      "source_location": "L29",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417637,7 +417922,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417647,7 +417932,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417658,7 +417943,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L26",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417668,7 +417953,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L26",
+      "source_location": "L31",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417679,7 +417964,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L27",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417689,7 +417974,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L27",
+      "source_location": "L32",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417700,7 +417985,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L28",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417710,7 +417995,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L28",
+      "source_location": "L33",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417721,7 +418006,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L29",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417731,7 +418016,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L29",
+      "source_location": "L34",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417742,7 +418027,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L30",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417752,7 +418037,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L30",
+      "source_location": "L35",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417763,7 +418048,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417773,7 +418058,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417784,7 +418069,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417794,7 +418079,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L32",
+      "source_location": "L37",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417805,7 +418090,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L33",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417815,7 +418100,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L33",
+      "source_location": "L38",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417826,7 +418111,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L34",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417836,7 +418121,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L34",
+      "source_location": "L39",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417847,7 +418132,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L35",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417857,7 +418142,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L35",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417868,7 +418153,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L36",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417878,7 +418163,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L36",
+      "source_location": "L41",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417889,7 +418174,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L37",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417899,7 +418184,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L37",
+      "source_location": "L42",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417910,7 +418195,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L39",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417920,7 +418205,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L40",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417930,7 +418215,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L40",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417941,7 +418226,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L41",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417951,7 +418236,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L41",
+      "source_location": "L46",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417962,7 +418247,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L42",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417972,7 +418257,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L42",
+      "source_location": "L47",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -417983,7 +418268,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -417993,7 +418278,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L43",
+      "source_location": "L48",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418004,7 +418289,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418014,7 +418299,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418025,7 +418310,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L45",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418035,7 +418320,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L45",
+      "source_location": "L50",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418046,7 +418331,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L46",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418056,7 +418341,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L46",
+      "source_location": "L51",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418067,7 +418352,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L47",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418077,7 +418362,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L47",
+      "source_location": "L52",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418088,7 +418373,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L48",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418098,7 +418383,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L48",
+      "source_location": "L53",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418109,7 +418394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L49",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418119,7 +418404,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L49",
+      "source_location": "L54",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418130,7 +418415,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L50",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418140,7 +418425,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L50",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418151,7 +418436,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L51",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418161,7 +418446,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L51",
+      "source_location": "L56",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418172,7 +418457,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L52",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418182,7 +418467,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L52",
+      "source_location": "L57",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -418193,7 +418478,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L53",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418203,7 +418488,7 @@
       "relation": "imports",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/package.json",
-      "source_location": "L53",
+      "source_location": "L58",
       "weight": 1.0,
       "context": "import",
       "_origin": "ast"
@@ -501913,12 +502198,12 @@
     },
     {
       "source": "apps_console_src_lib_fonts",
-      "target": "ref_next_font_google",
+      "target": "ref_next_font_local",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L4",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501928,7 +502213,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501938,7 +502223,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L7",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501948,7 +502233,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L8",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501958,7 +502243,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501968,7 +502253,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L10",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_lib_fonts",
+      "target": "apps_console_src_lib_fonts_plexarabiclatin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/lib/fonts.ts",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -501978,7 +502273,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/fonts.ts",
-      "source_location": "L18",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },

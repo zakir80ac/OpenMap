@@ -217,6 +217,7 @@
 | REQ-PERF-007 | PERF | Added | The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread |  | The twin's canvas is transferred to a worker that runs three.js and react-three-fiber; pointer, wheel and resize events are forwarded, selection, hover, cursor and projected label positions come back; labels are a DOM overlay. Browsers without OffscreenCanvas fall back to the in-page canvas with the same scene. The twin's Lighthouse performance stays within budget on a GPU-less host (the CI runner, median of three). Unit and e2e tests (en, ar) pass. | P1 | Done |  |  | CLAUDE.md §9 (graph rendering in a Web Worker); REQ-UI-029 | T-663, T-121, T-662 | docs/adr/ADR-077-twin-renders-in-a-worker.md: dev host 4x CPU slowdown TBT 800->68 ms, performance 0.73->1.0; e2e twin + drill en/ar green; awaiting the CI runner's Lighthouse; docs/adr/ADR-077-twin-renders-in-a-worker.md (dev host, 4x CPU slowdown: TBT 800->68 ms, performance 0.73->1.0); CI run 43731924138 (0b812f7) green end to end incl. Lighthouse median of three on the GPU-less runner; commit 69795d8 | 2026-11-15 | 2026-11-15 |  |
 | REQ-DCIM-010 | DCIM | DCIM, power | Rack power rollup keyed on resolved racks | power_by_rack_hourly stayed empty: its materialised view reads labels['rack_id'], which nothing set; collectors label dcim.power.watts samples with the rack name ('rack'). The dispatcher resolves the name to the rack CI id when it is unique in the tenant, and history is backfilled. | Power samples whose rack label names exactly one current rack of the tenant are stored with rack_id; power_by_rack_hourly fills from new samples and from a one-off backfill of history; an ambiguous or unknown rack name is left unresolved; integration test against the compose stack; DOQL view power_by_rack_hourly returns rows; guard passes. | P1 | Done |  |  | packages/db/clickhouse/README.md; ADR-016 | T-676, T-677 | T-676 rack labelling unit, T-677 integration on compose Postgres+ClickHouse (unique rack resolved and rolled up by the MV, shared/unknown names left); ClickHouse migration 0005 backfilled 8,283 hourly rows for 2,526 racks in 4 tenants on the dev stack; DOQL power_by_rack_hourly for the e2e tenant 5,858 rows / 101 racks; reconciler image rebuilt | 2026-12-02 | 2026-12-02 | Found 2026-12-02 while building Insights+ (ADR-080). |
 | REQ-QA-006 | QA | CI | Go suites (collectors, node, simulators, IaC provider) run in CI | CI installed Go but ran no Go tests. The simulator harness generated synth-small at scale 0.01 (too small for OneView paging) and several test binaries generated it at once into one directory. | CI vets and tests every module of go.work with the Go version go.work names; the simulator harness generates synth-small at 0.05, race-free across parallel test binaries; the whole suite passes uncached from a fresh checkout; guard passes. | P1 | Done |  |  | CLAUDE.md §9 (Go testing) | T-392, T-653 | ci.yml: go vet + go test over apps/collectors, apps/node, tools/simulator, apps/terraform-provider, setup-go from go.work; simtest generates synth-small at 0.05 into a temp dir renamed into place; uncached local run passes (T-392 OneView paging, T-653 Veeam/Commvault/Rubrik backup simulators among them); one Windows-only flake: the DNS simulator's random UDP port can fall in a Hyper-V excluded range | 2026-12-02 | 2026-12-02 | Found 2026-12-02. |
+| REQ-SEC-014 | SEC | Sovereignty, air gap | Console fonts bundled; no build-time or runtime call to Google Fonts | next/font/google fetched the five typefaces from fonts.googleapis.com and fonts.gstatic.com at build time: an outbound call the air-gapped build cannot make, and the cause of intermittent console build failures in CI. | The console builds with no access to Google's font hosts; the typefaces (Sora, Manrope, Inter, JetBrains Mono, IBM Plex Sans Arabic) are served from the console itself; en and ar render with them; guard passes. | P1 | Done |  |  | CLAUDE.md §1.7 (sovereign by default) | T-685 | apps/console/src/lib/fonts.ts: next/font/local from Fontsource packages (OFL-1.1); the console image built with no access to fonts.googleapis.com / fonts.gstatic.com (the same build failed on fonts.googleapis.com earlier the same day); T-685 e2e en+ar: every console font from the console origin, none from Google, Inter/Sora (en) and Plex Arabic (ar) loaded; docs/evidence/console/fonts-en.png, fonts-ar.png; console unit suite 453 passing | 2026-12-02 | 2026-12-02 | Carried in STATE.md as the sovereignty check since checkpoint 47. |
 ## Sheet: Workstreams
 | ID | Name | Scope | Lead | Requirement count | Done count | % complete |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -232,7 +233,7 @@
 | INT | Integrations and deployment profiles | Deployment, Application dependency mapping and business services, Security, vulnerabilities, compliance, Analytics, reporting, AI, Integrations, Platform |  | 19 | 14 | 74 |
 | QA | Quality: test harness, fixtures, synthetic estate | Synthetic estate, Harness, Fixtures, E2E, Added, CI |  | 6 | 5 | 83 |
 | PERF | Performance budgets | Budgets, Platform, Added |  | 7 | 7 | 100 |
-| SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts |  | 13 | 12 | 92 |
+| SEC | Security and sovereignty controls | Identity, Secrets, Sovereignty, Transport, Audit, CMDB and asset management, Security, vulnerabilities, compliance, Compliance, Contracts, Sovereignty, air gap |  | 14 | 13 | 93 |
 ## Sheet: Components
 | Name | Layer | Version pinned | Licence | Runs as | Air-gap ready | Replaced-by option |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -834,6 +835,7 @@
 | T-682 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
 | T-683 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
 | T-684 | unit | REQ-PERF-006 | 2026-12-02 | Pass | 0 |
+| T-685 | unit | REQ-SEC-014 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -890,11 +892,12 @@
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-INT-013 Done (ADR-081): OpenTofu/Terraform provider in Go (9 resources, 3 data sources) used by Pulumi through its bridge; automation clients carry the tenant, admin automation client added; CMDB text filter matches short codes; T-678..T-680. |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-PERF-006 Done: telemetry fleet p95 35-37 ms at 504k rows (was 275) via candidate orders, worker-thread sorting, snapshot-served ci fields, bounded rebuilds, compact fetches; T-681..T-684. |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-QA-006 added and Done: all Go suites in CI (setup-go from go.work); simulator harness generates synth-small at 0.05, race-free. |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-SEC-014 added and Done: console fonts bundled via next/font/local from Fontsource; no build-time call to Google Fonts (T-685). |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T12:32:42.788Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T12:46:41.521Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 2 | 0 | 31 | 2 | 179 |  |  |
+| All | 2 | 0 | 31 | 2 | 180 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
@@ -908,10 +911,10 @@
 | INT | 2 | 0 | 2 | 1 | 14 | 19 | 74 |
 | QA | 0 | 0 | 1 | 0 | 5 | 6 | 83 |
 | PERF | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
-| SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
+| SEC | 0 | 0 | 0 | 1 | 13 | 14 | 93 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
-| P1 | 0 | 0 | 4 | 2 | 79 | 85 |  |
+| P1 | 0 | 0 | 4 | 2 | 80 | 86 |  |
 | P2 | 2 | 0 | 0 | 0 | 2 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
@@ -926,7 +929,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 179 |  |  |  |  |  |  |
+| 2026-12-02 | 180 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |

@@ -325,8 +325,8 @@
     "semantic_hash": "8e9ad8bef9d8e8fdf091c8cf1a6ece3e"
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1796214723.999567,
-    "ast_hash": "130c5ba0b23e142292fd15f6a67f88b3",
+    "mtime": 1796215497.524515,
+    "ast_hash": "011ab28138411a57753362fe4679d16d",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/STATE.md": {
-    "mtime": 1796214755.8362222,
-    "ast_hash": "9e6d14604c8c672cedbd85f63dad6a08",
+    "mtime": 1796215594.6258533,
+    "ast_hash": "fa044f16ad54cc55cb0b6ce0ba05ca39",
     "semantic_hash": ""
   },
   "docs/adr/ADR-001-monorepo-tooling.md": {
@@ -395,8 +395,8 @@
     "semantic_hash": "03302e16c34b747e0c05ce2fe7322a02"
   },
   "graphify-out/converted/OpenMap-Tracker_d0198e2e.md": {
-    "mtime": 1796214788.477764,
-    "ast_hash": "a47a48e53aaac20aaba325af1cfba438",
+    "mtime": 1796215627.0721157,
+    "ast_hash": "1e4bca52399877050bed19cf3f75628d",
     "semantic_hash": ""
   },
   "lefthook.yml": {
@@ -1165,9 +1165,9 @@
     "semantic_hash": "9c921d3b00179f4def46a4b75ec4642a"
   },
   "apps/console/package.json": {
-    "mtime": 1794756038.037065,
-    "ast_hash": "226ae79301b1ae9dfbc982c86d226d80",
-    "semantic_hash": "226ae79301b1ae9dfbc982c86d226d80"
+    "mtime": 1796214940.6954484,
+    "ast_hash": "d8b5c94c13620b5bc90817439095dc9e",
+    "semantic_hash": ""
   },
   "apps/console/playwright.config.ts": {
     "mtime": 1794343170.3341842,
@@ -1300,9 +1300,9 @@
     "semantic_hash": "3a1b9f5887198040480fc87086592e0a"
   },
   "apps/console/src/lib/fonts.ts": {
-    "mtime": 1793820870.424223,
-    "ast_hash": "581cc2cda89ab196dd5aebf27fb6f3fc",
-    "semantic_hash": "581cc2cda89ab196dd5aebf27fb6f3fc"
+    "mtime": 1796215004.3687556,
+    "ast_hash": "4106f1900829b1b6b1d9ba0db1cbaa89",
+    "semantic_hash": ""
   },
   "apps/console/src/lib/format.ts": {
     "mtime": 1793866441.2793462,
@@ -2045,8 +2045,8 @@
     "semantic_hash": "6e9a52b478a6597295424e0f137808e2"
   },
   "docs/TRACKER-SUMMARY.md": {
-    "mtime": 1796214759.4408002,
-    "ast_hash": "cb691d5dfccfc884b1c7d369ac339fae",
+    "mtime": 1796215597.9523435,
+    "ast_hash": "696892f567f00b8e0fe9a43dadd691de",
     "semantic_hash": ""
   },
   "packages/db/clickhouse/README.md": {
@@ -11222,6 +11222,21 @@
   "docs/evidence/perf-telemetry-fleet-scale1.md": {
     "mtime": 1796213953.8421698,
     "ast_hash": "24ca7aa1edf20f0f5776121a27e15415",
+    "semantic_hash": ""
+  },
+  "apps/console/e2e/fonts.spec.ts": {
+    "mtime": 1796215325.0795202,
+    "ast_hash": "f4fd307b15d4a0925cb264c912a47256",
+    "semantic_hash": ""
+  },
+  "docs/evidence/console/fonts-ar.png": {
+    "mtime": 1796215486.1104352,
+    "ast_hash": "36646c64c6997aab7d2b2385ffa6d4d0",
+    "semantic_hash": ""
+  },
+  "docs/evidence/console/fonts-en.png": {
+    "mtime": 1796215486.0992923,
+    "ast_hash": "1039582c42dab3b22a5720d9a3261ecb",
     "semantic_hash": ""
   }
 }
