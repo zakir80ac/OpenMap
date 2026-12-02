@@ -1476,6 +1476,62 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "label": "analytics.datasets.integration.test.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_tenanta",
+      "label": "tenantA",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_tenantb",
+      "label": "tenantB",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_ci",
+      "label": "ci()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_sample",
+      "label": "sample()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_rows",
+      "label": "rows()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_datasets_integration_test_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_analytics_analytics_module",
       "label": "analytics.module.ts",
       "file_type": "code",
@@ -1512,7 +1568,7 @@
       "label": "AnalyticsResolver",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "_origin": "ast"
     },
     {
@@ -1524,11 +1580,27 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_analytics_analytics_resolver_ts_args",
+      "label": "Args",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_analytics_analytics_resolver_analyticsresolver_constructor",
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L10",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsdashboards",
+      "label": ".analyticsDashboards()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L20",
       "_origin": "ast"
     },
     {
@@ -1536,7 +1608,31 @@
       "label": ".analyticsEmbed()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L17",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_resolver_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_test",
+      "label": "analytics.service.test.ts",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_test_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L1",
       "_origin": "ast"
     },
     {
@@ -1552,7 +1648,7 @@
       "label": "AnalyticsEmbedView",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L11",
+      "source_location": "L16",
       "_origin": "ast"
     },
     {
@@ -1560,7 +1656,7 @@
       "label": "Session",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L18",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -1568,7 +1664,7 @@
       "label": "ChartSpec",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L24",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
@@ -1576,7 +1672,15 @@
       "label": "DatasetSpec",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L32",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_dashboardspec",
+      "label": "DashboardSpec",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -1584,7 +1688,7 @@
       "label": "sqlMetric()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L41",
+      "source_location": "L54",
       "_origin": "ast"
     },
     {
@@ -1592,7 +1696,7 @@
       "label": "timeFilter()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L42",
+      "source_location": "L55",
       "_origin": "ast"
     },
     {
@@ -1600,7 +1704,7 @@
       "label": "datasetSpecs()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L45",
+      "source_location": "L58",
       "_origin": "ast"
     },
     {
@@ -1608,7 +1712,39 @@
       "label": "chartSpecs()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L56",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_tableparams",
+      "label": "tableParams()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L115",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_pieparams",
+      "label": "pieParams()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_lineparams",
+      "label": "lineParams()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L141",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "label": "dashboardSpecs()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L159",
       "_origin": "ast"
     },
     {
@@ -1616,7 +1752,7 @@
       "label": "positionJson()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L69",
+      "source_location": "L203",
       "_origin": "ast"
     },
     {
@@ -1624,7 +1760,7 @@
       "label": "dashboardCss()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L101",
+      "source_location": "L235",
       "_origin": "ast"
     },
     {
@@ -1632,7 +1768,7 @@
       "label": "clickhouseUri()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L126",
+      "source_location": "L262",
       "_origin": "ast"
     },
     {
@@ -1640,7 +1776,7 @@
       "label": "risonFilter()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L133",
+      "source_location": "L269",
       "_origin": "ast"
     },
     {
@@ -1648,7 +1784,7 @@
       "label": "AnalyticsService",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L138",
+      "source_location": "L274",
       "_origin": "ast"
     },
     {
@@ -1672,7 +1808,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L141",
+      "source_location": "L277",
       "_origin": "ast"
     },
     {
@@ -1680,7 +1816,7 @@
       "label": ".embed()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L147",
+      "source_location": "L283",
       "_origin": "ast"
     },
     {
@@ -1688,7 +1824,15 @@
       "label": ".dashboardId()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L160",
+      "source_location": "L299",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_api_src_analytics_analytics_service_analyticsservice_dashboardids",
+      "label": ".dashboardIds()",
+      "file_type": "code",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L306",
       "_origin": "ast"
     },
     {
@@ -1696,7 +1840,7 @@
       "label": ".provision()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L170",
+      "source_location": "L316",
       "_origin": "ast"
     },
     {
@@ -1704,7 +1848,7 @@
       "label": ".login()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L187",
+      "source_location": "L337",
       "_origin": "ast"
     },
     {
@@ -1712,7 +1856,7 @@
       "label": ".call()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L205",
+      "source_location": "L355",
       "_origin": "ast"
     },
     {
@@ -1720,7 +1864,7 @@
       "label": ".findOne()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L218",
+      "source_location": "L368",
       "_origin": "ast"
     },
     {
@@ -1728,7 +1872,7 @@
       "label": ".ensureDatabase()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L223",
+      "source_location": "L373",
       "_origin": "ast"
     },
     {
@@ -1736,7 +1880,7 @@
       "label": ".ensureDataset()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L234",
+      "source_location": "L384",
       "_origin": "ast"
     },
     {
@@ -1744,7 +1888,7 @@
       "label": ".ensureDashboard()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L243",
+      "source_location": "L393",
       "_origin": "ast"
     },
     {
@@ -1752,7 +1896,7 @@
       "label": ".ensureChart()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L250",
+      "source_location": "L400",
       "_origin": "ast"
     },
     {
@@ -1760,7 +1904,7 @@
       "label": ".ensureGuestRole()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L262",
+      "source_location": "L412",
       "_origin": "ast"
     },
     {
@@ -1768,7 +1912,7 @@
       "label": ".ensureEmbedded()",
       "file_type": "code",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L272",
+      "source_location": "L422",
       "_origin": "ast"
     },
     {
@@ -1780,11 +1924,19 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_analytics_analytics_service_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_analytics_analytics_service_ts_docref_adr_0020",
       "label": "ADR-0020",
       "file_type": "doc_ref",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L97",
+      "source_location": "L231",
       "_origin": "ast"
     },
     {
@@ -1792,7 +1944,7 @@
       "label": "ADR-0068",
       "file_type": "doc_ref",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L123",
+      "source_location": "L259",
       "_origin": "ast"
     },
     {
@@ -25864,7 +26016,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L158",
+      "source_location": "L160",
       "_origin": "ast"
     },
     {
@@ -25872,7 +26024,7 @@
       "label": ".observe()",
       "file_type": "code",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L402",
+      "source_location": "L405",
       "_origin": "ast"
     },
     {
@@ -25880,7 +26032,7 @@
       "label": ".render()",
       "file_type": "code",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L407",
+      "source_location": "L410",
       "_origin": "ast"
     },
     {
@@ -25888,7 +26040,7 @@
       "label": ".contentType()",
       "file_type": "code",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L411",
+      "source_location": "L414",
       "_origin": "ast"
     },
     {
@@ -25996,11 +26148,19 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_api_src_metrics_metrics_service_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/api/src/metrics/metrics.service.ts",
+      "source_location": "L106",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_api_src_metrics_metrics_service_ts_docref_adr_0078",
       "label": "ADR-0078",
       "file_type": "doc_ref",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "ast"
     },
     {
@@ -26008,7 +26168,7 @@
       "label": "ADR-0079",
       "file_type": "doc_ref",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L152",
+      "source_location": "L154",
       "_origin": "ast"
     },
     {
@@ -61286,6 +61446,38 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_console_e2e_analytics_dashboards_spec",
+      "label": "analytics-dashboards.spec.ts",
+      "file_type": "code",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_e2e_analytics_dashboards_spec_screenshotsdir",
+      "label": "screenshotsDir",
+      "file_type": "code",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_e2e_analytics_dashboards_spec_chartssettled",
+      "label": "chartsSettled()",
+      "file_type": "code",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_e2e_analytics_dashboards_spec_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_console_e2e_anomalies_spec",
       "label": "anomalies.spec.ts",
       "file_type": "code",
@@ -65110,6 +65302,38 @@
       "_origin": "ast"
     },
     {
+      "id": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "label": "AnalyticsDashboards.test.tsx",
+      "file_type": "code",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_src_components_analytics_analyticsdashboards_test_authvalue",
+      "label": "authValue()",
+      "file_type": "code",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_src_components_analytics_analyticsdashboards_test_asked",
+      "label": "asked",
+      "file_type": "code",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_src_components_analytics_analyticsdashboards_test_tsx_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "apps_console_src_components_analytics_analyticsview_test",
       "label": "AnalyticsView.test.tsx",
       "file_type": "code",
@@ -65154,7 +65378,7 @@
       "label": "AnalyticsViewProps",
       "file_type": "code",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "_origin": "ast"
     },
     {
@@ -65162,7 +65386,7 @@
       "label": "EmbedFn",
       "file_type": "code",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -65170,7 +65394,7 @@
       "label": "AnalyticsViewInternalProps",
       "file_type": "code",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -65178,7 +65402,15 @@
       "label": "AnalyticsView()",
       "file_type": "code",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L28",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_console_src_components_analytics_analyticsview_tsx_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L3",
       "_origin": "ast"
     },
     {
@@ -80458,7 +80690,7 @@
       "label": "AssistantFigure",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L804",
+      "source_location": "L806",
       "_origin": "ast"
     },
     {
@@ -80466,7 +80698,7 @@
       "label": "AssistantEvidence",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L810",
+      "source_location": "L812",
       "_origin": "ast"
     },
     {
@@ -80474,7 +80706,7 @@
       "label": "AssistantClarification",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L820",
+      "source_location": "L822",
       "_origin": "ast"
     },
     {
@@ -80482,7 +80714,7 @@
       "label": "AssistantAnswer",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L827",
+      "source_location": "L829",
       "_origin": "ast"
     },
     {
@@ -80490,7 +80722,7 @@
       "label": "Conversation",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L845",
+      "source_location": "L847",
       "_origin": "ast"
     },
     {
@@ -80498,7 +80730,7 @@
       "label": "AssistantTurn",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L853",
+      "source_location": "L855",
       "_origin": "ast"
     },
     {
@@ -80506,7 +80738,7 @@
       "label": "conversationsQueryKey",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L881",
+      "source_location": "L883",
       "_origin": "ast"
     },
     {
@@ -80514,7 +80746,7 @@
       "label": "conversationsQuery()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L883",
+      "source_location": "L885",
       "_origin": "ast"
     },
     {
@@ -80522,7 +80754,7 @@
       "label": "ConversationThread",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L891",
+      "source_location": "L893",
       "_origin": "ast"
     },
     {
@@ -80530,7 +80762,7 @@
       "label": "conversationQuery()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L894",
+      "source_location": "L896",
       "_origin": "ast"
     },
     {
@@ -80538,7 +80770,7 @@
       "label": "deleteConversation()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L905",
+      "source_location": "L907",
       "_origin": "ast"
     },
     {
@@ -80546,7 +80778,7 @@
       "label": "analyticsEmbedQuery()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L912",
+      "source_location": "L914",
       "_origin": "ast"
     },
     {
@@ -80554,7 +80786,7 @@
       "label": "fetchAnalyticsEmbed()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L924",
+      "source_location": "L926",
       "_origin": "ast"
     },
     {
@@ -80562,7 +80794,7 @@
       "label": "askAssistant()",
       "file_type": "code",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L928",
+      "source_location": "L930",
       "_origin": "ast"
     },
     {
@@ -80610,7 +80842,7 @@
       "label": "ADR-0028",
       "file_type": "doc_ref",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L825",
+      "source_location": "L827",
       "_origin": "ast"
     },
     {
@@ -96564,7 +96796,7 @@
       "label": "DEVICE_FINGERPRINTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1190",
+      "source_location": "L1199",
       "_origin": "ast"
     },
     {
@@ -96572,7 +96804,7 @@
       "label": "ANOMALY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1297",
+      "source_location": "L1306",
       "_origin": "ast"
     },
     {
@@ -96580,7 +96812,7 @@
       "label": "CLOUD_ADVICE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1323",
+      "source_location": "L1332",
       "_origin": "ast"
     },
     {
@@ -96588,7 +96820,7 @@
       "label": "IDENTITY_FEDERATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1362",
+      "source_location": "L1371",
       "_origin": "ast"
     },
     {
@@ -96596,7 +96828,7 @@
       "label": "KEYCLOAK_PROVIDERS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1430",
+      "source_location": "L1439",
       "_origin": "ast"
     },
     {
@@ -96604,7 +96836,7 @@
       "label": "DNS_SYNC",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1453",
+      "source_location": "L1462",
       "_origin": "ast"
     },
     {
@@ -96612,7 +96844,7 @@
       "label": "CABLING",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1471",
+      "source_location": "L1480",
       "_origin": "ast"
     },
     {
@@ -96620,7 +96852,7 @@
       "label": "CLASSIFICATION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1490",
+      "source_location": "L1499",
       "_origin": "ast"
     },
     {
@@ -96628,7 +96860,7 @@
       "label": "ASSISTANT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1503",
+      "source_location": "L1512",
       "_origin": "ast"
     },
     {
@@ -96636,7 +96868,7 @@
       "label": "IMPACT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1593",
+      "source_location": "L1602",
       "_origin": "ast"
     },
     {
@@ -96644,7 +96876,7 @@
       "label": "LINK_PROBE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1611",
+      "source_location": "L1620",
       "_origin": "ast"
     },
     {
@@ -96652,7 +96884,7 @@
       "label": "READINESS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1630",
+      "source_location": "L1639",
       "_origin": "ast"
     },
     {
@@ -96660,7 +96892,7 @@
       "label": "LINK_CIRCUITS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1660",
+      "source_location": "L1669",
       "_origin": "ast"
     },
     {
@@ -96668,7 +96900,7 @@
       "label": "GRAPHQL_EXECUTION",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1676",
+      "source_location": "L1685",
       "_origin": "ast"
     },
     {
@@ -96676,7 +96908,7 @@
       "label": "RECONCILER",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1681",
+      "source_location": "L1690",
       "_origin": "ast"
     },
     {
@@ -96684,7 +96916,7 @@
       "label": "ADM",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1769",
+      "source_location": "L1778",
       "_origin": "ast"
     },
     {
@@ -96692,7 +96924,7 @@
       "label": "TOPOLOGY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1797",
+      "source_location": "L1806",
       "_origin": "ast"
     },
     {
@@ -96700,7 +96932,7 @@
       "label": "APPLICATION_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1816",
+      "source_location": "L1825",
       "_origin": "ast"
     },
     {
@@ -96708,7 +96940,7 @@
       "label": "CI_EDIT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1832",
+      "source_location": "L1841",
       "_origin": "ast"
     },
     {
@@ -96716,7 +96948,7 @@
       "label": "CUSTOM_FIELDS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1843",
+      "source_location": "L1852",
       "_origin": "ast"
     },
     {
@@ -96724,7 +96956,7 @@
       "label": "IMPORTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1858",
+      "source_location": "L1867",
       "_origin": "ast"
     },
     {
@@ -96732,7 +96964,7 @@
       "label": "INVENTORY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1881",
+      "source_location": "L1890",
       "_origin": "ast"
     },
     {
@@ -96740,7 +96972,7 @@
       "label": "BYTES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1946",
+      "source_location": "L1955",
       "_origin": "ast"
     },
     {
@@ -96748,7 +96980,7 @@
       "label": "GEOMETRY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1953",
+      "source_location": "L1962",
       "_origin": "ast"
     },
     {
@@ -96756,7 +96988,7 @@
       "label": "TWIN",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1965",
+      "source_location": "L1974",
       "_origin": "ast"
     },
     {
@@ -96764,7 +96996,7 @@
       "label": "DEPENDENCY_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2052",
+      "source_location": "L2061",
       "_origin": "ast"
     },
     {
@@ -96772,7 +97004,7 @@
       "label": "CONSOLE_ALPHA",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2098",
+      "source_location": "L2107",
       "_origin": "ast"
     },
     {
@@ -96780,7 +97012,7 @@
       "label": "DASHBOARD",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2116",
+      "source_location": "L2125",
       "_origin": "ast"
     },
     {
@@ -96788,7 +97020,7 @@
       "label": "LAYER_STACK",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2151",
+      "source_location": "L2160",
       "_origin": "ast"
     },
     {
@@ -96796,7 +97028,7 @@
       "label": "CONSOLE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2229",
+      "source_location": "L2238",
       "_origin": "ast"
     },
     {
@@ -96804,7 +97036,7 @@
       "label": "AUTH",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2251",
+      "source_location": "L2260",
       "_origin": "ast"
     },
     {
@@ -96812,7 +97044,7 @@
       "label": "ROLES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2285",
+      "source_location": "L2294",
       "_origin": "ast"
     },
     {
@@ -96820,7 +97052,7 @@
       "label": "Role",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2293",
+      "source_location": "L2302",
       "_origin": "ast"
     },
     {
@@ -96828,7 +97060,7 @@
       "label": "ROLE_IMPLICATIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2296",
+      "source_location": "L2305",
       "_origin": "ast"
     },
     {
@@ -96836,7 +97068,7 @@
       "label": "SYNTH_ESTATE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2305",
+      "source_location": "L2314",
       "_origin": "ast"
     },
     {
@@ -96844,7 +97076,7 @@
       "label": "LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2315",
+      "source_location": "L2324",
       "_origin": "ast"
     },
     {
@@ -96852,7 +97084,7 @@
       "label": "Locale",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2316",
+      "source_location": "L2325",
       "_origin": "ast"
     },
     {
@@ -96860,7 +97092,7 @@
       "label": "RTL_LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2317",
+      "source_location": "L2326",
       "_origin": "ast"
     },
     {
@@ -96868,7 +97100,7 @@
       "label": "GUARD_FORBIDDEN_TOKENS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2323",
+      "source_location": "L2332",
       "_origin": "ast"
     },
     {
@@ -96876,7 +97108,7 @@
       "label": "GUARD_ALLOWED_IPV4",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2342",
+      "source_location": "L2351",
       "_origin": "ast"
     },
     {
@@ -96884,7 +97116,7 @@
       "label": "GUARD_CONFIG_BOUNDARIES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2348",
+      "source_location": "L2357",
       "_origin": "ast"
     },
     {
@@ -96892,7 +97124,7 @@
       "label": "GUARD_ALLOWED_NUMERIC_LITERALS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2351",
+      "source_location": "L2360",
       "_origin": "ast"
     },
     {
@@ -96900,7 +97132,7 @@
       "label": "CONTRACT_NAMES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2366",
       "_origin": "ast"
     },
     {
@@ -96908,7 +97140,7 @@
       "label": "ContractName",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2358",
+      "source_location": "L2367",
       "_origin": "ast"
     },
     {
@@ -96916,7 +97148,7 @@
       "label": "CONTRACT_VERSIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2361",
+      "source_location": "L2370",
       "_origin": "ast"
     },
     {
@@ -97176,11 +97408,19 @@
       "_origin": "ast"
     },
     {
+      "id": "packages_constants_src_index_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "packages/constants/src/index.ts",
+      "source_location": "L1130",
+      "_origin": "ast"
+    },
+    {
       "id": "packages_constants_src_index_ts_docref_adr_0053",
       "label": "ADR-0053",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1293",
+      "source_location": "L1302",
       "_origin": "ast"
     },
     {
@@ -97188,7 +97428,7 @@
       "label": "ADR-0054",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1318",
+      "source_location": "L1327",
       "_origin": "ast"
     },
     {
@@ -97196,7 +97436,7 @@
       "label": "ADR-0074",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1354",
+      "source_location": "L1363",
       "_origin": "ast"
     },
     {
@@ -97204,7 +97444,7 @@
       "label": "ADR-0055",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1448",
+      "source_location": "L1457",
       "_origin": "ast"
     },
     {
@@ -97212,7 +97452,7 @@
       "label": "RFC-2136",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1450",
+      "source_location": "L1459",
       "_origin": "ast"
     },
     {
@@ -97220,7 +97460,7 @@
       "label": "ADR-0056",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1467",
+      "source_location": "L1476",
       "_origin": "ast"
     },
     {
@@ -97228,7 +97468,7 @@
       "label": "ADR-0028",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1515",
+      "source_location": "L1524",
       "_origin": "ast"
     },
     {
@@ -97236,7 +97476,7 @@
       "label": "ADR-0069",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1642",
+      "source_location": "L1651",
       "_origin": "ast"
     },
     {
@@ -97244,7 +97484,7 @@
       "label": "ADR-0050",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1695",
+      "source_location": "L1704",
       "_origin": "ast"
     },
     {
@@ -97252,7 +97492,7 @@
       "label": "ADR-0045",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1745",
+      "source_location": "L1754",
       "_origin": "ast"
     },
     {
@@ -97260,7 +97500,7 @@
       "label": "ADR-0016",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1757",
+      "source_location": "L1766",
       "_origin": "ast"
     },
     {
@@ -97268,7 +97508,7 @@
       "label": "ADR-0029",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1764",
+      "source_location": "L1773",
       "_origin": "ast"
     },
     {
@@ -97276,7 +97516,7 @@
       "label": "ADR-0030",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1792",
+      "source_location": "L1801",
       "_origin": "ast"
     },
     {
@@ -97284,7 +97524,7 @@
       "label": "ADR-0031",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1811",
+      "source_location": "L1820",
       "_origin": "ast"
     },
     {
@@ -97292,7 +97532,7 @@
       "label": "ADR-0032",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1853",
+      "source_location": "L1862",
       "_origin": "ast"
     },
     {
@@ -97300,7 +97540,7 @@
       "label": "ADR-0072",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1878",
+      "source_location": "L1887",
       "_origin": "ast"
     },
     {
@@ -97308,7 +97548,7 @@
       "label": "ADR-0018",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1961",
+      "source_location": "L1970",
       "_origin": "ast"
     },
     {
@@ -97316,7 +97556,7 @@
       "label": "ADR-0020",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2115",
+      "source_location": "L2124",
       "_origin": "ast"
     },
     {
@@ -97324,7 +97564,7 @@
       "label": "ADR-0021",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2147",
+      "source_location": "L2156",
       "_origin": "ast"
     },
     {
@@ -97332,7 +97572,7 @@
       "label": "RFC-7636",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2248",
+      "source_location": "L2257",
       "_origin": "ast"
     },
     {
@@ -97340,7 +97580,7 @@
       "label": "RFC-8414",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2270",
+      "source_location": "L2279",
       "_origin": "ast"
     },
     {
@@ -97348,7 +97588,7 @@
       "label": "ADR-0027",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2398",
+      "source_location": "L2407",
       "_origin": "ast"
     },
     {
@@ -97356,7 +97596,7 @@
       "label": "ADR-0033",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2415",
+      "source_location": "L2424",
       "_origin": "ast"
     },
     {
@@ -97364,7 +97604,7 @@
       "label": "ADR-0057",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2448",
+      "source_location": "L2457",
       "_origin": "ast"
     },
     {
@@ -97372,7 +97612,7 @@
       "label": "ADR-0058",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2449",
+      "source_location": "L2458",
       "_origin": "ast"
     },
     {
@@ -97380,7 +97620,7 @@
       "label": "ADR-0059",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2452",
+      "source_location": "L2461",
       "_origin": "ast"
     },
     {
@@ -97388,7 +97628,7 @@
       "label": "ADR-0062",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2458",
+      "source_location": "L2467",
       "_origin": "ast"
     },
     {
@@ -97396,7 +97636,7 @@
       "label": "ADR-0049",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2509",
+      "source_location": "L2520",
       "_origin": "ast"
     },
     {
@@ -119285,6 +119525,54 @@
       "file_type": "concept",
       "source_file": "packages/contracts/schemas/vendor-contact.schema.json",
       "source_location": "L67",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics",
+      "label": "analytics.ts",
+      "file_type": "code",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics_analytics_dashboards",
+      "label": "ANALYTICS_DASHBOARDS",
+      "file_type": "code",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics_analyticsdashboardid",
+      "label": "AnalyticsDashboardId",
+      "file_type": "code",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics_analyticsdashboardschema",
+      "label": "analyticsDashboardSchema",
+      "file_type": "code",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics_ts_docref_adr_0012",
+      "label": "ADR-0012",
+      "file_type": "doc_ref",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "packages_contracts_src_analytics_ts_docref_adr_0080",
+      "label": "ADR-0080",
+      "file_type": "doc_ref",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L1",
       "_origin": "ast"
     },
     {
@@ -169398,6 +169686,54 @@
       "_origin": "ast"
     },
     {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards",
+      "label": "ADR-080-insights-plus-bi-dashboards.md",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "label": "ADR-080 — Insights+: a library of tenant-scoped BI dashboards in the embedded Superset",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards_context",
+      "label": "Context",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards_decision",
+      "label": "Decision",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards_consequences",
+      "label": "Consequences",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_adr_adr_080_insights_plus_bi_dashboards_alternatives_considered",
+      "label": "Alternatives considered",
+      "file_type": "document",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
       "id": "docs_evidence_twin_drill",
       "label": "twin-drill.md",
       "file_type": "document",
@@ -199596,6 +199932,110 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "ref_node_crypto",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "ref_nestjs_testing",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "ref_nestjs_platform_fastify",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_tenanta",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_tenantb",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_ci",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_sample",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_rows",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test",
+      "target": "apps_api_src_analytics_analytics_datasets_integration_test_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_api_src_analytics_analytics_module",
       "target": "ref_nestjs_common",
       "relation": "imports_from",
@@ -199700,7 +200140,62 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L2",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "e_openmap_packages_contracts_dist_index_analyticsdashboardschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "e_openmap_packages_contracts_dist_index_default_analytics_dashboard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "e_openmap_packages_contracts_dist_index_analyticsdashboardid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199711,7 +200206,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199722,7 +200217,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L3",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199733,7 +200228,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199744,7 +200239,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L4",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "apps_api_src_common_validation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "apps_api_src_common_validation_parseinput",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199755,7 +200272,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199766,7 +200283,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L5",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199777,7 +200294,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199788,7 +200305,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199799,7 +200316,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L6",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199809,7 +200326,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L9",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199819,7 +200336,29 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L8",
+      "source_location": "L11",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsdashboards",
+      "target": "packages_graph_src_cypher_query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsdashboards",
+      "target": "apps_api_src_auth_roles_decorator_roles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L19",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -199830,7 +200369,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L15",
+      "source_location": "L24",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -199841,7 +200380,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L16",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsembed",
+      "target": "apps_api_src_analytics_analytics_resolver_ts_args",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L26",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -199852,7 +200402,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L10",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver_analyticsresolver",
+      "target": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsdashboards",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199862,7 +200422,126 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L17",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_resolver",
+      "target": "apps_api_src_analytics_analytics_resolver_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "e_openmap_packages_constants_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "e_openmap_packages_constants_dist_index_analytics",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "apps_api_src_analytics_analytics_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "apps_api_src_analytics_analytics_service_datasetspecs",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "apps_api_src_analytics_analytics_service_positionjson",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_test",
+      "target": "apps_api_src_analytics_analytics_service_test_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.test.ts",
+      "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199873,7 +200552,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199884,7 +200563,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199895,7 +200574,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199906,7 +200585,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199917,7 +200596,84 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L7",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "e_openmap_packages_contracts_dist_index_analyticsdashboardid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "e_openmap_packages_telemetry_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "e_openmap_packages_telemetry_dist_index_withspan",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_metrics_graphql_metrics_hook",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_metrics_graphql_metrics_hook_tracer_name",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199928,7 +200684,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L8",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199939,7 +200695,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L8",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199950,7 +200706,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199961,7 +200717,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L9",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199971,7 +200727,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L11",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199981,7 +200737,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L18",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -199991,7 +200747,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L24",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200001,7 +200757,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L32",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_dashboardspec",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200011,7 +200777,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L41",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200021,7 +200787,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L42",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200031,7 +200797,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L45",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200041,7 +200807,47 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L56",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_tableparams",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_pieparams",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_lineparams",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200051,7 +200857,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L69",
+      "source_location": "L203",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200061,7 +200867,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L101",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200071,7 +200877,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L126",
+      "source_location": "L262",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200081,7 +200887,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L133",
+      "source_location": "L269",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200091,7 +200897,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L138",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200101,7 +200907,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L137",
+      "source_location": "L273",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -200112,7 +200918,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L142",
+      "source_location": "L278",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -200123,7 +200929,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L141",
+      "source_location": "L277",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200133,7 +200939,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L147",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200143,7 +200949,17 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L160",
+      "source_location": "L299",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice",
+      "target": "apps_api_src_analytics_analytics_service_analyticsservice_dashboardids",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L306",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200153,7 +200969,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L170",
+      "source_location": "L316",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200163,7 +200979,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L187",
+      "source_location": "L337",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200173,7 +200989,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L205",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200183,7 +200999,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L218",
+      "source_location": "L368",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200193,7 +201009,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L223",
+      "source_location": "L373",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200203,7 +201019,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L234",
+      "source_location": "L384",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200213,7 +201029,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L243",
+      "source_location": "L393",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200223,7 +201039,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L250",
+      "source_location": "L400",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200233,7 +201049,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L262",
+      "source_location": "L412",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200243,7 +201059,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L272",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200254,7 +201070,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L60",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200265,7 +201081,84 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L60",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_tableparams",
+      "target": "apps_api_src_analytics_analytics_service_timefilter",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_lineparams",
+      "target": "apps_api_src_analytics_analytics_service_timefilter",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "target": "apps_api_src_analytics_analytics_service_sqlmetric",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L162",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "target": "apps_api_src_analytics_analytics_service_chartspecs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L164",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "target": "apps_api_src_analytics_analytics_service_pieparams",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "target": "apps_api_src_analytics_analytics_service_tableparams",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "target": "apps_api_src_analytics_analytics_service_lineparams",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200276,7 +201169,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L148",
+      "source_location": "L285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200287,18 +201180,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L149",
+      "source_location": "L286",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_api_src_analytics_analytics_service_analyticsservice_dashboardid",
+      "target": "apps_api_src_analytics_analytics_service_analyticsservice_dashboardids",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L300",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_dashboardids",
       "target": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L162",
+      "source_location": "L308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200309,7 +201213,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L171",
+      "source_location": "L317",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200320,7 +201224,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L172",
+      "source_location": "L318",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200331,7 +201235,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L174",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200342,73 +201246,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L174",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_analyticsservice_ensuredashboard",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L175",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_chartspecs",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L177",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_analyticsservice_ensurechart",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L180",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_analyticsservice_call",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L182",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_positionjson",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L182",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
-      "target": "apps_api_src_analytics_analytics_service_dashboardcss",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L182",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200419,7 +201257,73 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L183",
+      "source_location": "L321",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_dashboardspecs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L323",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_analyticsservice_ensuredashboard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L324",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_analyticsservice_ensurechart",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L329",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_analyticsservice_call",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L331",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_positionjson",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L331",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
+      "target": "apps_api_src_analytics_analytics_service_dashboardcss",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L331",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200430,7 +201334,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L184",
+      "source_location": "L332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200441,7 +201345,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L219",
+      "source_location": "L369",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200452,7 +201356,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L224",
+      "source_location": "L374",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200463,7 +201367,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L227",
+      "source_location": "L377",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200474,7 +201378,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L227",
+      "source_location": "L377",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200485,7 +201389,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L235",
+      "source_location": "L385",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200496,7 +201400,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L244",
+      "source_location": "L394",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200507,7 +201411,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L252",
+      "source_location": "L402",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200518,7 +201422,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L254",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200529,7 +201433,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L263",
+      "source_location": "L413",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200540,7 +201444,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L269",
+      "source_location": "L419",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200556,11 +201460,21 @@
     },
     {
       "source": "apps_api_src_analytics_analytics_service",
+      "target": "apps_api_src_analytics_analytics_service_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service",
       "target": "apps_api_src_analytics_analytics_service_ts_docref_adr_0020",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L97",
+      "source_location": "L231",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -200570,7 +201484,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L123",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286541,7 +287455,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L158",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286551,7 +287465,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L402",
+      "source_location": "L405",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286561,7 +287475,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L407",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286571,7 +287485,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L411",
+      "source_location": "L414",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286582,7 +287496,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L170",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286718,11 +287632,21 @@
     },
     {
       "source": "apps_api_src_metrics_metrics_service",
+      "target": "apps_api_src_metrics_metrics_service_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/api/src/metrics/metrics.service.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_metrics_metrics_service",
       "target": "apps_api_src_metrics_metrics_service_ts_docref_adr_0078",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -286732,7 +287656,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/metrics/metrics.service.ts",
-      "source_location": "L152",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -405405,6 +406329,135 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "ref_node_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "e_openmap_packages_i18n_dist_src_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "e_openmap_packages_i18n_dist_src_index_islocale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "e_openmap_packages_i18n_dist_src_index_translate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "apps_console_e2e_auth",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "apps_console_e2e_auth_signin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "apps_console_e2e_analytics_dashboards_spec_screenshotsdir",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "apps_console_e2e_analytics_dashboards_spec_chartssettled",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_e2e_analytics_dashboards_spec",
+      "target": "apps_console_e2e_analytics_dashboards_spec_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/e2e/analytics-dashboards.spec.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_console_e2e_anomalies_spec",
       "target": "ref_node_url",
       "relation": "imports_from",
@@ -417926,6 +418979,201 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_i18n_dist_src_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_i18n_dist_src_index_locales",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_i18n_dist_src_index_translate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "e_openmap_packages_i18n_dist_src_index_messagekey",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_lib_auth_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_lib_auth_authprovider_authvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_providers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_providers_providers",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsview",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsview_analyticsview",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsview_embedfn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsdashboards_test_authvalue",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsdashboards_test_asked",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsdashboards_test",
+      "target": "apps_console_src_components_analytics_analyticsdashboards_test_tsx_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsDashboards.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_console_src_components_analytics_analyticsview_test",
       "target": "ref_testing_library_react",
       "relation": "imports_from",
@@ -418094,7 +419342,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418105,7 +419353,51 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_contracts_dist_index_analytics_dashboards",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_contracts_dist_index_default_analytics_dashboard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_contracts_dist_index_analyticsdashboardid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418116,7 +419408,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418127,7 +419419,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_i18n_dist_src_index_messagekey",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418138,7 +419441,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418149,7 +419452,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418160,7 +419463,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "e_openmap_packages_ui_dist_index_segmented",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418171,7 +419485,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418182,7 +419496,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418193,7 +419507,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418204,7 +419518,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418215,7 +419529,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418226,7 +419540,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L12",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418237,7 +419551,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418248,7 +419562,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418259,7 +419573,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418270,7 +419584,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418281,7 +419595,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L14",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418292,7 +419606,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418303,7 +419617,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L15",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418313,7 +419627,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L17",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418323,7 +419637,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418333,7 +419647,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -418343,7 +419657,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L28",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_components_analytics_analyticsview",
+      "target": "apps_console_src_components_analytics_analyticsview_tsx_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -494455,6 +495779,17 @@
     },
     {
       "source": "apps_console_src_lib_estate_queries",
+      "target": "e_openmap_packages_contracts_dist_index_analyticsdashboardid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/console/src/lib/estate-queries.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_console_src_lib_estate_queries",
       "target": "e_openmap_packages_contracts_dist_index_assetdatagap",
       "relation": "imports",
       "context": "import",
@@ -495300,7 +496635,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L804",
+      "source_location": "L806",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495310,7 +496645,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L810",
+      "source_location": "L812",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495320,7 +496655,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L820",
+      "source_location": "L822",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495330,7 +496665,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L827",
+      "source_location": "L829",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495340,7 +496675,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L845",
+      "source_location": "L847",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495350,7 +496685,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L853",
+      "source_location": "L855",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495360,7 +496695,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L881",
+      "source_location": "L883",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495370,7 +496705,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L883",
+      "source_location": "L885",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495380,7 +496715,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L891",
+      "source_location": "L893",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495390,7 +496725,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L894",
+      "source_location": "L896",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495400,7 +496735,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L905",
+      "source_location": "L907",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495410,7 +496745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L912",
+      "source_location": "L914",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495420,7 +496755,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L924",
+      "source_location": "L926",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495430,7 +496765,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L928",
+      "source_location": "L930",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -495534,7 +496869,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L825",
+      "source_location": "L827",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536380,7 +537715,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1190",
+      "source_location": "L1199",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536390,7 +537725,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1297",
+      "source_location": "L1306",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536400,7 +537735,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1323",
+      "source_location": "L1332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536410,7 +537745,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1362",
+      "source_location": "L1371",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536420,7 +537755,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1430",
+      "source_location": "L1439",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536430,7 +537765,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1453",
+      "source_location": "L1462",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536440,7 +537775,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1471",
+      "source_location": "L1480",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536450,7 +537785,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1490",
+      "source_location": "L1499",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536460,7 +537795,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1503",
+      "source_location": "L1512",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536470,7 +537805,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1593",
+      "source_location": "L1602",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536480,7 +537815,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1611",
+      "source_location": "L1620",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536490,7 +537825,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1630",
+      "source_location": "L1639",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536500,7 +537835,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1660",
+      "source_location": "L1669",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536510,7 +537845,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1676",
+      "source_location": "L1685",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536520,7 +537855,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1681",
+      "source_location": "L1690",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536530,7 +537865,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1769",
+      "source_location": "L1778",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536540,7 +537875,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1797",
+      "source_location": "L1806",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536550,7 +537885,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1816",
+      "source_location": "L1825",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536560,7 +537895,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1832",
+      "source_location": "L1841",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536570,7 +537905,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1843",
+      "source_location": "L1852",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536580,7 +537915,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1858",
+      "source_location": "L1867",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536590,7 +537925,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1881",
+      "source_location": "L1890",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536600,7 +537935,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1946",
+      "source_location": "L1955",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536610,7 +537945,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1953",
+      "source_location": "L1962",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536620,7 +537955,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1965",
+      "source_location": "L1974",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536630,7 +537965,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2052",
+      "source_location": "L2061",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536640,7 +537975,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2098",
+      "source_location": "L2107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536650,7 +537985,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2116",
+      "source_location": "L2125",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536660,7 +537995,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2151",
+      "source_location": "L2160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536670,7 +538005,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2229",
+      "source_location": "L2238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536680,7 +538015,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2251",
+      "source_location": "L2260",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536690,7 +538025,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2285",
+      "source_location": "L2294",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536700,7 +538035,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2293",
+      "source_location": "L2302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536710,7 +538045,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2296",
+      "source_location": "L2305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536720,7 +538055,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2305",
+      "source_location": "L2314",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536730,7 +538065,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2315",
+      "source_location": "L2324",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536740,7 +538075,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2316",
+      "source_location": "L2325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536750,7 +538085,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2317",
+      "source_location": "L2326",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536760,7 +538095,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2323",
+      "source_location": "L2332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536770,7 +538105,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2342",
+      "source_location": "L2351",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536780,7 +538115,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2348",
+      "source_location": "L2357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536790,7 +538125,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2351",
+      "source_location": "L2360",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536800,7 +538135,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2366",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536810,7 +538145,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2358",
+      "source_location": "L2367",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -536820,7 +538155,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2361",
+      "source_location": "L2370",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537146,11 +538481,21 @@
     },
     {
       "source": "packages_constants_src_index",
+      "target": "packages_constants_src_index_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/constants/src/index.ts",
+      "source_location": "L1130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_constants_src_index",
       "target": "packages_constants_src_index_ts_docref_adr_0053",
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1293",
+      "source_location": "L1302",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537160,7 +538505,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1318",
+      "source_location": "L1327",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537170,7 +538515,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1354",
+      "source_location": "L1363",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537180,7 +538525,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1448",
+      "source_location": "L1457",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537190,7 +538535,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1450",
+      "source_location": "L1459",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537200,7 +538545,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1467",
+      "source_location": "L1476",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537210,7 +538555,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1515",
+      "source_location": "L1524",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537220,7 +538565,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1642",
+      "source_location": "L1651",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537230,7 +538575,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1695",
+      "source_location": "L1704",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537240,7 +538585,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1745",
+      "source_location": "L1754",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537250,7 +538595,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1757",
+      "source_location": "L1766",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537260,7 +538605,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1764",
+      "source_location": "L1773",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537270,7 +538615,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1792",
+      "source_location": "L1801",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537280,7 +538625,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1811",
+      "source_location": "L1820",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537290,7 +538635,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1853",
+      "source_location": "L1862",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537300,7 +538645,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1878",
+      "source_location": "L1887",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537310,7 +538655,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1961",
+      "source_location": "L1970",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537320,7 +538665,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2115",
+      "source_location": "L2124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537330,7 +538675,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2147",
+      "source_location": "L2156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537340,7 +538685,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2248",
+      "source_location": "L2257",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537350,7 +538695,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2270",
+      "source_location": "L2279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537360,7 +538705,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2398",
+      "source_location": "L2407",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537370,7 +538715,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2415",
+      "source_location": "L2424",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537380,7 +538725,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2448",
+      "source_location": "L2457",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537390,7 +538735,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2449",
+      "source_location": "L2458",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537400,7 +538745,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2452",
+      "source_location": "L2461",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537410,7 +538755,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2458",
+      "source_location": "L2467",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537420,7 +538765,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2509",
+      "source_location": "L2520",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -566987,6 +568332,67 @@
       "_origin": "ast"
     },
     {
+      "source": "packages_contracts_src_analytics",
+      "target": "ref_zod",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_analytics",
+      "target": "packages_contracts_src_analytics_analytics_dashboards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_analytics",
+      "target": "packages_contracts_src_analytics_analyticsdashboardid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_analytics",
+      "target": "packages_contracts_src_analytics_analyticsdashboardschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_analytics",
+      "target": "packages_contracts_src_analytics_ts_docref_adr_0012",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_analytics",
+      "target": "packages_contracts_src_analytics_ts_docref_adr_0080",
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/analytics.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "packages_contracts_src_anomaly",
       "target": "ref_zod",
       "relation": "imports_from",
@@ -580636,6 +582042,17 @@
       "confidence": "EXTRACTED",
       "source_file": "packages/contracts/src/index.ts",
       "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_index",
+      "target": "packages_contracts_src_analytics",
+      "relation": "imports_from",
+      "context": "re-export",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/index.ts",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -695739,6 +697156,56 @@
       "_origin": "ast"
     },
     {
+      "source": "docs_adr_adr_080_insights_plus_bi_dashboards",
+      "target": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "target": "docs_adr_adr_080_insights_plus_bi_dashboards_context",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "target": "docs_adr_adr_080_insights_plus_bi_dashboards_decision",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "target": "docs_adr_adr_080_insights_plus_bi_dashboards_consequences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_adr_adr_080_insights_plus_bi_dashboards_adr_080_insights_a_library_of_tenant_scoped_bi_dashboards_in_the_embedded_superset",
+      "target": "docs_adr_adr_080_insights_plus_bi_dashboards_alternatives_considered",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/adr/ADR-080-insights-plus-bi-dashboards.md",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "docs_evidence_twin_drill",
       "target": "docs_evidence_twin_drill_digital_twin_drill_down_req_ui_037",
       "relation": "contains",
@@ -696698,6 +698165,17 @@
       "confidence": "EXTRACTED",
       "source_file": "packages/contracts/src/index.ts",
       "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "packages_contracts_src_index",
+      "target": "packages_contracts_src_analytics",
+      "relation": "re_exports",
+      "context": "export",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/contracts/src/index.ts",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701768,7 +703246,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701779,7 +703257,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701790,7 +703268,7 @@
       "context": "generic_arg",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L17",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701801,7 +703279,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L141",
+      "source_location": "L277",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -719214,7 +720692,7 @@
       "context": "type",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -720347,7 +721825,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L831",
+      "source_location": "L833",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -721639,6 +723117,18 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_analytics_analytics_datasets_integration_test_rows",
+      "target": "apps_api_src_db_clickhouse_service_clickhouseservice",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/analytics/analytics.datasets.integration.test.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "e_openmap_apps_api_src_analytics_analytics_module_ts",
       "target": "apps_api_src_metrics_metrics_module_metricsmodule",
       "relation": "indirect_call",
@@ -721675,6 +723165,30 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_api_src_analytics_analytics_resolver_analyticsresolver_analyticsembed",
+      "target": "apps_api_src_common_validation_parseinput",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/api/src/analytics/analytics.resolver.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_api_src_analytics_analytics_service_analyticsservice_embed",
+      "target": "packages_graph_src_bolt_repository_boltgraphrepository_session",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/api/src/analytics/analytics.service.ts",
+      "source_location": "L287",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_api_src_analytics_analytics_service_analyticsservice_provision",
       "target": "apps_console_src_lib_impact_conditions_spec",
       "relation": "indirect_call",
@@ -721682,7 +723196,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/api/src/analytics/analytics.service.ts",
-      "source_location": "L174",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -747542,7 +749056,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L29",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -747554,7 +749068,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L31",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -747566,7 +749080,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/components/analytics/AnalyticsView.tsx",
-      "source_location": "L50",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -759998,7 +761512,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L887",
+      "source_location": "L889",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -760010,7 +761524,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L898",
+      "source_location": "L900",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -760022,7 +761536,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L906",
+      "source_location": "L908",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -760034,7 +761548,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L916",
+      "source_location": "L918",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -760046,7 +761560,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L925",
+      "source_location": "L927",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -760058,7 +761572,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/console/src/lib/estate-queries.ts",
-      "source_location": "L933",
+      "source_location": "L935",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -772802,7 +774316,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/api/src/analytics/analytics.resolver.ts",
-      "source_location": "L18",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
