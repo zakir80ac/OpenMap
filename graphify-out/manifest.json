@@ -60,8 +60,8 @@
     "semantic_hash": "48edb1a904105edd8f7377430f94d8ff"
   },
   "packages/constants/src/index.ts": {
-    "mtime": 1796204856.7284093,
-    "ast_hash": "f4080ae20c863342abc9dc2ef65180f1",
+    "mtime": 1796206238.7251015,
+    "ast_hash": "1e7d77a404a9d83ca9860c07ff576629",
     "semantic_hash": ""
   },
   "packages/constants/tsconfig.json": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "docs/STATE.md": {
-    "mtime": 1796205985.4449072,
-    "ast_hash": "e9d40d2812d6a9af1d110ef7a18d7417",
+    "mtime": 1796206672.7435322,
+    "ast_hash": "3dce02a7e98a36996ae9fa43a9e58420",
     "semantic_hash": ""
   },
   "docs/adr/ADR-001-monorepo-tooling.md": {
@@ -395,8 +395,8 @@
     "semantic_hash": "03302e16c34b747e0c05ce2fe7322a02"
   },
   "graphify-out/converted/OpenMap-Tracker_d0198e2e.md": {
-    "mtime": 1796206020.7708273,
-    "ast_hash": "5619ac276671c6a01824afaf58dfb4a1",
+    "mtime": 1796206719.1799564,
+    "ast_hash": "722358ee44534eb5064d6561cfb42a57",
     "semantic_hash": ""
   },
   "lefthook.yml": {
@@ -1445,8 +1445,8 @@
     "semantic_hash": ""
   },
   "apps/reconciler/src/worker/dispatcher.ts": {
-    "mtime": 1794323692.5415933,
-    "ast_hash": "8afb43e393391505459f0a82ac7b5f93",
+    "mtime": 1796206261.6400547,
+    "ast_hash": "7f4739c5c15f6861317fee493da44e9b",
     "semantic_hash": ""
   },
   "apps/reconciler/src/worker/lookup.ts": {
@@ -2045,14 +2045,14 @@
     "semantic_hash": "6e9a52b478a6597295424e0f137808e2"
   },
   "docs/TRACKER-SUMMARY.md": {
-    "mtime": 1796205988.778398,
-    "ast_hash": "93aa8709c5763ee00134ea7bd55ceab4",
+    "mtime": 1796206686.9199145,
+    "ast_hash": "575323b19945049cae25ec517b44e449",
     "semantic_hash": ""
   },
   "packages/db/clickhouse/README.md": {
-    "mtime": 1793565994.140354,
-    "ast_hash": "aa9fa11fc9cabb644696dd5f22d5da05",
-    "semantic_hash": "aa9fa11fc9cabb644696dd5f22d5da05"
+    "mtime": 1796206338.2921891,
+    "ast_hash": "70a196092e7cdebcb030bbeb6d6cf419",
+    "semantic_hash": ""
   },
   "packages/db/memgraph/README.md": {
     "mtime": 1792648915.23112,
@@ -11067,6 +11067,26 @@
   "docs/evidence/console/analytics-inventory-en.png": {
     "mtime": 1796205966.6719131,
     "ast_hash": "65bb77476dc3075cdddc7bd84354aae9",
+    "semantic_hash": ""
+  },
+  "apps/reconciler/src/worker/rack-labels.integration.test.ts": {
+    "mtime": 1796206302.331349,
+    "ast_hash": "cbfb766c8bcdcee8382f18e0293c4307",
+    "semantic_hash": ""
+  },
+  "apps/reconciler/src/worker/rack-labels.test.ts": {
+    "mtime": 1796206280.2614458,
+    "ast_hash": "4b622547df7a3bad705f268e8fc51d40",
+    "semantic_hash": ""
+  },
+  "apps/reconciler/src/worker/rack-labels.ts": {
+    "mtime": 1796206248.4667456,
+    "ast_hash": "4f76a16f8acf26c5db4cdee178506abf",
+    "semantic_hash": ""
+  },
+  "packages/db/clickhouse/0005_power_by_rack_backfill.sql": {
+    "mtime": 1796206321.7868729,
+    "ast_hash": "08fe81455f4e778c90f69dd77eccff43",
     "semantic_hash": ""
   }
 }

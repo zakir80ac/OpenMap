@@ -215,6 +215,7 @@
 | REQ-CORE-021 | CORE | Added | Reconciler updates relationship attributes on re-observation |  | A relationship observed again with changed attributes (an LLDP link's speed, a cord's outlet) updates the stored attributes and emits an update event through the outbox to Postgres, Memgraph and ClickHouse; unchanged re-observations stay no-ops; integration test against the compose stack; guard passes. | P1 | Done | Claude |  | CLAUDE.md §8; ADR-059 consequences | T-544, T-545 | commit eb2f89d; event 0.11.0 openmap.relationship.updated; reconcile.test.ts re-observation case; relationships.integration.test.ts against compose Postgres; CONTRACTS.md row; ADR-059 consequence closed | 2026-11-09 | 2026-11-09 |  |
 | REQ-UI-037 | UI | Added | Screen · Digital twin drill-down: rack to device, components, hypervisor and VMs, OS, databases, applications, business services, network, storage and security |  | From the 3D twin an operator picks a rack, then a device in it (in the scene or the rack's list), and drills through every relationship the CMDB holds: hardware components; the hypervisor and the VMs and containers it runs; the operating system; databases; applications and software; the business services it supports (through the graph, not only direct links); network (interfaces, ports, IPs, subnets, VLANs, connected switches); storage; security (vulnerabilities, firewall rules, certificates); power and location. A breadcrumb returns to any level; each level links to the CMDB and can focus the dependency layers. en and ar, RTL screenshots; unit tests for the grouping; e2e on the real stack; Lighthouse budget held. | P0 | Done |  |  | CAPABILITY-MAP §9 | T-660, T-661, T-662 | docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; e2e twin-drill.spec.ts en+ar green on the dev stack; docs/evidence/twin-drill.md; RTL screenshots docs/evidence/console/twin-drill-*-ar.png; commits bf61fcf 01d1353; T-662 e2e green en+ar in CI run 43215435213 | 2026-11-12 | 2026-11-12 |  |
 | REQ-PERF-007 | PERF | Added | The digital twin renders in a Web Worker (OffscreenCanvas): the WebGL context, scene and frames stay off the main thread |  | The twin's canvas is transferred to a worker that runs three.js and react-three-fiber; pointer, wheel and resize events are forwarded, selection, hover, cursor and projected label positions come back; labels are a DOM overlay. Browsers without OffscreenCanvas fall back to the in-page canvas with the same scene. The twin's Lighthouse performance stays within budget on a GPU-less host (the CI runner, median of three). Unit and e2e tests (en, ar) pass. | P1 | Done |  |  | CLAUDE.md §9 (graph rendering in a Web Worker); REQ-UI-029 | T-663, T-121, T-662 | docs/adr/ADR-077-twin-renders-in-a-worker.md: dev host 4x CPU slowdown TBT 800->68 ms, performance 0.73->1.0; e2e twin + drill en/ar green; awaiting the CI runner's Lighthouse; docs/adr/ADR-077-twin-renders-in-a-worker.md (dev host, 4x CPU slowdown: TBT 800->68 ms, performance 0.73->1.0); CI run 43731924138 (0b812f7) green end to end incl. Lighthouse median of three on the GPU-less runner; commit 69795d8 | 2026-11-15 | 2026-11-15 |  |
+| REQ-DCIM-010 | DCIM | DCIM, power | Rack power rollup keyed on resolved racks | power_by_rack_hourly stayed empty: its materialised view reads labels['rack_id'], which nothing set; collectors label dcim.power.watts samples with the rack name ('rack'). The dispatcher resolves the name to the rack CI id when it is unique in the tenant, and history is backfilled. | Power samples whose rack label names exactly one current rack of the tenant are stored with rack_id; power_by_rack_hourly fills from new samples and from a one-off backfill of history; an ambiguous or unknown rack name is left unresolved; integration test against the compose stack; DOQL view power_by_rack_hourly returns rows; guard passes. | P1 | Done |  |  | packages/db/clickhouse/README.md; ADR-016 | T-676, T-677 | T-676 rack labelling unit, T-677 integration on compose Postgres+ClickHouse (unique rack resolved and rolled up by the MV, shared/unknown names left); ClickHouse migration 0005 backfilled 8,283 hourly rows for 2,526 racks in 4 tenants on the dev stack; DOQL power_by_rack_hourly for the e2e tenant 5,858 rows / 101 racks; reconciler image rebuilt | 2026-12-02 | 2026-12-02 | Found 2026-12-02 while building Insights+ (ADR-080). |
 ## Sheet: Workstreams
 | ID | Name | Scope | Lead | Requirement count | Done count | % complete |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -223,7 +224,7 @@
 | DEP | Application dependency mapping | IPAM, DNS, DHCP, network, Application dependency mapping and business services, Dependency map |  | 5 | 5 | 100 |
 | CMDB | CMDB, software, licence, vulnerability correlation | Layers, CMDB and asset management, Security, vulnerabilities, compliance, Onboarding and digital twin, Identity, CMDB, Added |  | 42 | 40 | 95 |
 | IPAM | IPAM, DNS and DHCP | IPAM, DNS, DHCP, network, Onboarding and digital twin |  | 7 | 7 | 100 |
-| DCIM | DCIM: racks, power, cooling, cabling | IPAM, DNS, DHCP, network, DCIM, Onboarding and digital twin |  | 9 | 9 | 100 |
+| DCIM | DCIM: racks, power, cooling, cabling | IPAM, DNS, DHCP, network, DCIM, Onboarding and digital twin, DCIM, power |  | 10 | 10 | 100 |
 | BSM | Business service management | Application dependency mapping and business services, Runbooks, BSM, Added |  | 8 | 8 | 100 |
 | UI | Console UI, design system, i18n | Design system, i18n, Screens, Analytics, reporting, AI, Onboarding and digital twin, Platform, Added, Screen |  | 37 | 37 | 100 |
 | AI | AI assistant over the graph | Assistant, CMDB and asset management, Analytics, reporting, AI, Added |  | 8 | 8 | 100 |
@@ -818,6 +819,8 @@
 | T-673 | unit | REQ-UI-023 | 2026-12-02 | Pass | 0 |
 | T-674 | unit | REQ-UI-023 | 2026-12-02 | Pass | 0 |
 | T-675 | unit | REQ-UI-023 | 2026-12-02 | Pass | 0 |
+| T-676 | unit | REQ-DCIM-010 | 2026-12-02 | Pass | 0 |
+| T-677 | unit | REQ-DCIM-010 | 2026-12-02 | Pass | 0 |
 ## Sheet: Sessions
 | Date | Session summary | REQs touched | Commits | Blockers raised |
 | --- | --- | --- | --- | --- |
@@ -870,18 +873,19 @@
 | 2026-12-02 | Checkpoint 50: REQ-UI-021 standard reports and scheduled exports Done (ADR-078; GraphQL 1.49.0, event 0.13.0, migration 0053; T-664..T-667). Docker Desktop DNS proxy down; images built with buildx --add-host. |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-022 DOQL Done (ADR-079; per-tenant ClickHouse database of definer views and read-only user; GraphQL 1.50.0, REST 1.3.0, migration 0054; T-668..T-671). |  |  |  |
 | 2026-12-02 | Checkpoint 50 (cont.): REQ-UI-023 Insights+ Done (ADR-080; inventory, capacity and service-health dashboards beside the estate one, tenant row filter on every dataset; GraphQL 1.51.0; T-672..T-675). |  |  |  |
+| 2026-12-02 | Checkpoint 50 (cont.): REQ-DCIM-010 added and Done: the dispatcher resolves power samples' rack names to rack ids so power_by_rack_hourly fills; ClickHouse migration 0005 backfilled history (T-676, T-677). |  |  |  |
 ## Sheet: Dashboard
-| Generated | 2026-12-02T10:06:31.915Z |  |  |  |  |  |  |
+| Generated | 2026-12-02T10:18:10.193Z |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Totals by status | Not started | In progress | Blocked | In review | Done |  |  |
-| All | 4 | 0 | 31 | 2 | 175 |  |  |
+| All | 4 | 0 | 31 | 2 | 176 |  |  |
 | Workstream | Not started | In progress | Blocked | In review | Done | Total | % done |
 | CORE | 0 | 0 | 0 | 0 | 21 | 21 | 100 |
 | DISC | 0 | 0 | 26 | 0 | 5 | 31 | 16 |
 | DEP | 0 | 0 | 0 | 0 | 5 | 5 | 100 |
 | CMDB | 0 | 0 | 2 | 0 | 40 | 42 | 95 |
 | IPAM | 0 | 0 | 0 | 0 | 7 | 7 | 100 |
-| DCIM | 0 | 0 | 0 | 0 | 9 | 9 | 100 |
+| DCIM | 0 | 0 | 0 | 0 | 10 | 10 | 100 |
 | BSM | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
 | UI | 0 | 0 | 0 | 0 | 37 | 37 | 100 |
 | AI | 0 | 0 | 0 | 0 | 8 | 8 | 100 |
@@ -891,7 +895,7 @@
 | SEC | 0 | 0 | 0 | 1 | 12 | 13 | 92 |
 | Priority | Not started | In progress | Blocked | In review | Done | Total |  |
 | P0 | 0 | 0 | 27 | 0 | 98 | 125 |  |
-| P1 | 0 | 0 | 4 | 2 | 77 | 83 |  |
+| P1 | 0 | 0 | 4 | 2 | 78 | 84 |  |
 | P2 | 4 | 0 | 0 | 0 | 0 | 4 |  |
 | Burn-down by date | Done cumulative |  |  |  |  |  |  |
 | 2026-10-22 | 34 |  |  |  |  |  |  |
@@ -906,7 +910,7 @@
 | 2026-11-11 | 169 |  |  |  |  |  |  |
 | 2026-11-12 | 171 |  |  |  |  |  |  |
 | 2026-11-15 | 172 |  |  |  |  |  |  |
-| 2026-12-02 | 175 |  |  |  |  |  |  |
+| 2026-12-02 | 176 |  |  |  |  |  |  |
 | Open blockers |  |  |  |  |  |  |  |
 | REQ-QA-003 | Vendor lab fixtures for every collector family | Needs real vendor equipment or recordings from it (Cisco, Arista, Juniper, Dell iDRAC, HPE iLO, Lenovo, VMware, Hyper-V, Nutanix, Pure, NetApp, Dell EMC, Brocade/MDS, F5, Citrix, A10, APC, Liebert). R-004 forbids fabricated fixtures. Open-source families already have container-lab recordings in packages/testing/fixtures/vendor (checkpoint 24). Waiting on Syed for lab access or recorded transcripts. |  |  |  |  |  |
 | REQ-DISC-001 | Agentless discovery: SNMP v1/v2c/v3 | PARKED 2026-11-07 (Syed): real vendor access, licences, tenants or the code-signing decision come later; meanwhile exercised in simulated mode (tools/simulator, ADR-042). Simulated runs never close this row. Net-SNMP over v1, v2c and v3 captured (v1 path added). Missing: vendor hardware walks (Cisco, Juniper, Arista, HPE/H3C, Fortinet, Palo Alto, Brocade, Dell). |  |  |  |  |  |

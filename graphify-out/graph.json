@@ -90244,7 +90244,7 @@
       "label": "OutboxTarget",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L31",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -90252,7 +90252,7 @@
       "label": "Sinks",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L33",
+      "source_location": "L34",
       "_origin": "ast"
     },
     {
@@ -90260,7 +90260,7 @@
       "label": "SearchSink",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -90268,7 +90268,7 @@
       "label": ".indexCis()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L41",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -90276,7 +90276,7 @@
       "label": ".dropTenant()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L43",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -90284,7 +90284,7 @@
       "label": "EventStream",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L46",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -90292,7 +90292,7 @@
       "label": ".publish()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L47",
+      "source_location": "L48",
       "_origin": "ast"
     },
     {
@@ -90300,7 +90300,7 @@
       "label": ".publishMany()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L48",
+      "source_location": "L49",
       "_origin": "ast"
     },
     {
@@ -90308,7 +90308,7 @@
       "label": ".close()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L49",
+      "source_location": "L50",
       "_origin": "ast"
     },
     {
@@ -90316,7 +90316,7 @@
       "label": "ciFromEvent()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L52",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
@@ -90324,7 +90324,7 @@
       "label": "relationshipFromEvent()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L57",
+      "source_location": "L58",
       "_origin": "ast"
     },
     {
@@ -90332,7 +90332,7 @@
       "label": "toGraphCi()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L62",
+      "source_location": "L63",
       "_origin": "ast"
     },
     {
@@ -90340,7 +90340,7 @@
       "label": "toGraphRelationship()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L79",
+      "source_location": "L80",
       "_origin": "ast"
     },
     {
@@ -90348,7 +90348,7 @@
       "label": "deliverMemgraph()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L96",
+      "source_location": "L97",
       "_origin": "ast"
     },
     {
@@ -90356,7 +90356,7 @@
       "label": "chDate()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L145",
+      "source_location": "L146",
       "_origin": "ast"
     },
     {
@@ -90364,7 +90364,7 @@
       "label": "deliverClickHouse()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L149",
+      "source_location": "L150",
       "_origin": "ast"
     },
     {
@@ -90372,7 +90372,7 @@
       "label": "HealthRow",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L232",
+      "source_location": "L235",
       "_origin": "ast"
     },
     {
@@ -90380,7 +90380,7 @@
       "label": "healthEventDataSchema",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L242",
+      "source_location": "L245",
       "_origin": "ast"
     },
     {
@@ -90388,7 +90388,7 @@
       "label": "healthRowFromEvent()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L249",
+      "source_location": "L252",
       "_origin": "ast"
     },
     {
@@ -90396,7 +90396,7 @@
       "label": "MetricRow",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L265",
+      "source_location": "L268",
       "_origin": "ast"
     },
     {
@@ -90404,7 +90404,7 @@
       "label": "resolvedSampleSchema",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L276",
+      "source_location": "L279",
       "_origin": "ast"
     },
     {
@@ -90412,7 +90412,7 @@
       "label": "metricEventDataSchema",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L277",
+      "source_location": "L280",
       "_origin": "ast"
     },
     {
@@ -90420,7 +90420,7 @@
       "label": "metricRowsFromEvent()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L280",
+      "source_location": "L283",
       "_origin": "ast"
     },
     {
@@ -90428,7 +90428,7 @@
       "label": "AuditRow",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L296",
+      "source_location": "L299",
       "_origin": "ast"
     },
     {
@@ -90436,7 +90436,7 @@
       "label": "auditRowFromEvent()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L309",
+      "source_location": "L312",
       "_origin": "ast"
     },
     {
@@ -90444,7 +90444,7 @@
       "label": "createMeilisearchSink()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L334",
+      "source_location": "L337",
       "_origin": "ast"
     },
     {
@@ -90452,7 +90452,7 @@
       "label": "createEventStream()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L376",
+      "source_location": "L379",
       "_origin": "ast"
     },
     {
@@ -90460,7 +90460,7 @@
       "label": "createClickHouse()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L399",
+      "source_location": "L402",
       "_origin": "ast"
     },
     {
@@ -90468,7 +90468,7 @@
       "label": "DispatchReport",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L410",
+      "source_location": "L413",
       "_origin": "ast"
     },
     {
@@ -90476,7 +90476,7 @@
       "label": "DispatchOptions",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L422",
+      "source_location": "L425",
       "_origin": "ast"
     },
     {
@@ -90484,7 +90484,7 @@
       "label": "createDispatcherId()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L432",
+      "source_location": "L435",
       "_origin": "ast"
     },
     {
@@ -90492,7 +90492,7 @@
       "label": "ALL_TARGETS",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L436",
+      "source_location": "L439",
       "_origin": "ast"
     },
     {
@@ -90500,7 +90500,7 @@
       "label": "ClaimedRow",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L439",
+      "source_location": "L442",
       "_origin": "ast"
     },
     {
@@ -90508,7 +90508,7 @@
       "label": "claim()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L450",
+      "source_location": "L453",
       "_origin": "ast"
     },
     {
@@ -90516,7 +90516,23 @@
       "label": "processDispatcherId",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L469",
+      "source_location": "L472",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_dispatcher_racklookups",
+      "label": "rackLookups",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L474",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_dispatcher_racksof",
+      "label": "racksOf()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L476",
       "_origin": "ast"
     },
     {
@@ -90524,7 +90540,7 @@
       "label": "dispatchOnce()",
       "file_type": "code",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L472",
+      "source_location": "L486",
       "_origin": "ast"
     },
     {
@@ -90532,7 +90548,7 @@
       "label": "ADR-0024",
       "file_type": "doc_ref",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L248",
+      "source_location": "L251",
       "_origin": "ast"
     },
     {
@@ -90540,7 +90556,7 @@
       "label": "ADR-0016",
       "file_type": "doc_ref",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L279",
+      "source_location": "L282",
       "_origin": "ast"
     },
     {
@@ -91173,6 +91189,126 @@
       "file_type": "doc_ref",
       "source_file": "apps/reconciler/src/worker/platform-gauges.ts",
       "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "label": "rack-labels.integration.test.ts",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_env",
+      "label": "env",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_prisma",
+      "label": "prisma",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_ch",
+      "label": "ch",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_organizationid",
+      "label": "organizationId",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_tenantid",
+      "label": "tenantId",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_rack",
+      "label": "rack()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_integration_test_chtime",
+      "label": "chTime()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_test",
+      "label": "rack-labels.test.ts",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels",
+      "label": "rack-labels.ts",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_labelledrow",
+      "label": "LabelledRow",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_racklookup",
+      "label": "RackLookup",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_racklookupfrompostgres",
+      "label": "rackLookupFromPostgres()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_needsrack",
+      "label": "needsRack()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "label": "labelRacks()",
+      "file_type": "code",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -96916,7 +97052,7 @@
       "label": "ADM",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1778",
+      "source_location": "L1784",
       "_origin": "ast"
     },
     {
@@ -96924,7 +97060,7 @@
       "label": "TOPOLOGY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1806",
+      "source_location": "L1812",
       "_origin": "ast"
     },
     {
@@ -96932,7 +97068,7 @@
       "label": "APPLICATION_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1825",
+      "source_location": "L1831",
       "_origin": "ast"
     },
     {
@@ -96940,7 +97076,7 @@
       "label": "CI_EDIT",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1841",
+      "source_location": "L1847",
       "_origin": "ast"
     },
     {
@@ -96948,7 +97084,7 @@
       "label": "CUSTOM_FIELDS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1852",
+      "source_location": "L1858",
       "_origin": "ast"
     },
     {
@@ -96956,7 +97092,7 @@
       "label": "IMPORTS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1867",
+      "source_location": "L1873",
       "_origin": "ast"
     },
     {
@@ -96964,7 +97100,7 @@
       "label": "INVENTORY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1890",
+      "source_location": "L1896",
       "_origin": "ast"
     },
     {
@@ -96972,7 +97108,7 @@
       "label": "BYTES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1955",
+      "source_location": "L1961",
       "_origin": "ast"
     },
     {
@@ -96980,7 +97116,7 @@
       "label": "GEOMETRY",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1962",
+      "source_location": "L1968",
       "_origin": "ast"
     },
     {
@@ -96988,7 +97124,7 @@
       "label": "TWIN",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1974",
+      "source_location": "L1980",
       "_origin": "ast"
     },
     {
@@ -96996,7 +97132,7 @@
       "label": "DEPENDENCY_MAP",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2061",
+      "source_location": "L2067",
       "_origin": "ast"
     },
     {
@@ -97004,7 +97140,7 @@
       "label": "CONSOLE_ALPHA",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2107",
+      "source_location": "L2113",
       "_origin": "ast"
     },
     {
@@ -97012,7 +97148,7 @@
       "label": "DASHBOARD",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2125",
+      "source_location": "L2131",
       "_origin": "ast"
     },
     {
@@ -97020,7 +97156,7 @@
       "label": "LAYER_STACK",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2160",
+      "source_location": "L2166",
       "_origin": "ast"
     },
     {
@@ -97028,7 +97164,7 @@
       "label": "CONSOLE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2238",
+      "source_location": "L2244",
       "_origin": "ast"
     },
     {
@@ -97036,7 +97172,7 @@
       "label": "AUTH",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2260",
+      "source_location": "L2266",
       "_origin": "ast"
     },
     {
@@ -97044,7 +97180,7 @@
       "label": "ROLES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2294",
+      "source_location": "L2300",
       "_origin": "ast"
     },
     {
@@ -97052,7 +97188,7 @@
       "label": "Role",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2302",
+      "source_location": "L2308",
       "_origin": "ast"
     },
     {
@@ -97060,7 +97196,7 @@
       "label": "ROLE_IMPLICATIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2305",
+      "source_location": "L2311",
       "_origin": "ast"
     },
     {
@@ -97068,7 +97204,7 @@
       "label": "SYNTH_ESTATE",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2314",
+      "source_location": "L2320",
       "_origin": "ast"
     },
     {
@@ -97076,7 +97212,7 @@
       "label": "LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2324",
+      "source_location": "L2330",
       "_origin": "ast"
     },
     {
@@ -97084,7 +97220,7 @@
       "label": "Locale",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2325",
+      "source_location": "L2331",
       "_origin": "ast"
     },
     {
@@ -97092,7 +97228,7 @@
       "label": "RTL_LOCALES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2326",
+      "source_location": "L2332",
       "_origin": "ast"
     },
     {
@@ -97100,7 +97236,7 @@
       "label": "GUARD_FORBIDDEN_TOKENS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2332",
+      "source_location": "L2338",
       "_origin": "ast"
     },
     {
@@ -97108,7 +97244,7 @@
       "label": "GUARD_ALLOWED_IPV4",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2351",
+      "source_location": "L2357",
       "_origin": "ast"
     },
     {
@@ -97116,7 +97252,7 @@
       "label": "GUARD_CONFIG_BOUNDARIES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2363",
       "_origin": "ast"
     },
     {
@@ -97124,7 +97260,7 @@
       "label": "GUARD_ALLOWED_NUMERIC_LITERALS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2360",
+      "source_location": "L2366",
       "_origin": "ast"
     },
     {
@@ -97132,7 +97268,7 @@
       "label": "CONTRACT_NAMES",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2366",
+      "source_location": "L2372",
       "_origin": "ast"
     },
     {
@@ -97140,7 +97276,7 @@
       "label": "ContractName",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2367",
+      "source_location": "L2373",
       "_origin": "ast"
     },
     {
@@ -97148,7 +97284,7 @@
       "label": "CONTRACT_VERSIONS",
       "file_type": "code",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2370",
+      "source_location": "L2376",
       "_origin": "ast"
     },
     {
@@ -97484,7 +97620,7 @@
       "label": "ADR-0050",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1704",
+      "source_location": "L1710",
       "_origin": "ast"
     },
     {
@@ -97492,7 +97628,7 @@
       "label": "ADR-0045",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1754",
+      "source_location": "L1760",
       "_origin": "ast"
     },
     {
@@ -97500,7 +97636,7 @@
       "label": "ADR-0016",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1766",
+      "source_location": "L1772",
       "_origin": "ast"
     },
     {
@@ -97508,7 +97644,7 @@
       "label": "ADR-0029",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1773",
+      "source_location": "L1779",
       "_origin": "ast"
     },
     {
@@ -97516,7 +97652,7 @@
       "label": "ADR-0030",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1801",
+      "source_location": "L1807",
       "_origin": "ast"
     },
     {
@@ -97524,7 +97660,7 @@
       "label": "ADR-0031",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1820",
+      "source_location": "L1826",
       "_origin": "ast"
     },
     {
@@ -97532,7 +97668,7 @@
       "label": "ADR-0032",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1862",
+      "source_location": "L1868",
       "_origin": "ast"
     },
     {
@@ -97540,7 +97676,7 @@
       "label": "ADR-0072",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1887",
+      "source_location": "L1893",
       "_origin": "ast"
     },
     {
@@ -97548,7 +97684,7 @@
       "label": "ADR-0018",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1970",
+      "source_location": "L1976",
       "_origin": "ast"
     },
     {
@@ -97556,7 +97692,7 @@
       "label": "ADR-0020",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2124",
+      "source_location": "L2130",
       "_origin": "ast"
     },
     {
@@ -97564,7 +97700,7 @@
       "label": "ADR-0021",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2156",
+      "source_location": "L2162",
       "_origin": "ast"
     },
     {
@@ -97572,7 +97708,7 @@
       "label": "RFC-7636",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2257",
+      "source_location": "L2263",
       "_origin": "ast"
     },
     {
@@ -97580,7 +97716,7 @@
       "label": "RFC-8414",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2279",
+      "source_location": "L2285",
       "_origin": "ast"
     },
     {
@@ -97588,7 +97724,7 @@
       "label": "ADR-0027",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2407",
+      "source_location": "L2413",
       "_origin": "ast"
     },
     {
@@ -97596,7 +97732,7 @@
       "label": "ADR-0033",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2424",
+      "source_location": "L2430",
       "_origin": "ast"
     },
     {
@@ -97604,7 +97740,7 @@
       "label": "ADR-0057",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2457",
+      "source_location": "L2463",
       "_origin": "ast"
     },
     {
@@ -97612,7 +97748,7 @@
       "label": "ADR-0058",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2458",
+      "source_location": "L2464",
       "_origin": "ast"
     },
     {
@@ -97620,7 +97756,7 @@
       "label": "ADR-0059",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2461",
+      "source_location": "L2467",
       "_origin": "ast"
     },
     {
@@ -97628,7 +97764,7 @@
       "label": "ADR-0062",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2467",
+      "source_location": "L2473",
       "_origin": "ast"
     },
     {
@@ -97636,7 +97772,7 @@
       "label": "ADR-0049",
       "file_type": "doc_ref",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2520",
+      "source_location": "L2526",
       "_origin": "ast"
     },
     {
@@ -522156,11 +522292,55 @@
     },
     {
       "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_rack_labels",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookupfrompostgres",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
       "target": "apps_reconciler_src_worker_dispatcher_outboxtarget",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522170,7 +522350,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522180,7 +522360,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522190,7 +522370,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522200,7 +522380,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522210,7 +522390,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522220,7 +522400,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522230,7 +522410,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522240,7 +522420,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522250,7 +522430,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522260,7 +522440,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522270,7 +522450,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522280,7 +522460,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522290,7 +522470,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522300,7 +522480,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L145",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522310,7 +522490,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L149",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522320,7 +522500,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L232",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522330,7 +522510,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L242",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522340,7 +522520,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L249",
+      "source_location": "L252",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522350,7 +522530,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L265",
+      "source_location": "L268",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522360,7 +522540,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L276",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522370,7 +522550,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L277",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522380,7 +522560,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L280",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522390,7 +522570,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L296",
+      "source_location": "L299",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522400,7 +522580,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L309",
+      "source_location": "L312",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522410,7 +522590,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L334",
+      "source_location": "L337",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522420,7 +522600,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L376",
+      "source_location": "L379",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522430,7 +522610,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L399",
+      "source_location": "L402",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522440,7 +522620,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L410",
+      "source_location": "L413",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522450,7 +522630,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L422",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522460,7 +522640,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L432",
+      "source_location": "L435",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522470,7 +522650,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L436",
+      "source_location": "L439",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522480,7 +522660,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L439",
+      "source_location": "L442",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522490,7 +522670,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L450",
+      "source_location": "L453",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522500,7 +522680,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L469",
+      "source_location": "L472",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_dispatcher_racklookups",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L474",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher",
+      "target": "apps_reconciler_src_worker_dispatcher_racksof",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L476",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522510,24 +522710,13 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L472",
+      "source_location": "L486",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "apps_reconciler_src_worker_dispatcher_delivermemgraph",
       "target": "apps_reconciler_src_worker_dispatcher_cifromevent",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L112",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "apps_reconciler_src_worker_dispatcher_delivermemgraph",
-      "target": "apps_reconciler_src_worker_dispatcher_tographci",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -522538,12 +522727,23 @@
     },
     {
       "source": "apps_reconciler_src_worker_dispatcher_delivermemgraph",
+      "target": "apps_reconciler_src_worker_dispatcher_tographci",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher_delivermemgraph",
       "target": "apps_reconciler_src_worker_dispatcher_relationshipfromevent",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L119",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522554,7 +522754,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L121",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522565,7 +522765,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L171",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522576,7 +522776,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L178",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522587,7 +522787,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L203",
+      "source_location": "L205",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522598,7 +522798,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L221",
+      "source_location": "L223",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522609,7 +522809,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L223",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522620,7 +522820,7 @@
       "context": "argument",
       "confidence": "INFERRED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L225",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522631,7 +522831,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L261",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522642,7 +522842,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L288",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522653,7 +522853,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L330",
+      "source_location": "L333",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522664,7 +522864,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L479",
+      "source_location": "L493",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522675,7 +522875,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L511",
+      "source_location": "L525",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522686,7 +522886,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L519",
+      "source_location": "L533",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522697,7 +522897,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L521",
+      "source_location": "L535",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher_dispatchonce",
+      "target": "apps_reconciler_src_worker_dispatcher_racksof",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L535",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522708,7 +522919,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L524",
+      "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522719,7 +522930,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L527",
+      "source_location": "L541",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522729,7 +522940,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L248",
+      "source_location": "L251",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -522739,7 +522950,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L279",
+      "source_location": "L282",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -525009,6 +525220,368 @@
       "confidence": "EXTRACTED",
       "source_file": "apps/reconciler/src/worker/platform-gauges.ts",
       "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "ref_node_crypto",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "ref_clickhouse_client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "e_openmap_packages_config_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "e_openmap_packages_config_dist_index_loadenv",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "e_openmap_packages_db_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "e_openmap_packages_db_dist_index_clickhouseoptions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "e_openmap_packages_db_dist_index_createprismaclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookupfrompostgres",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_env",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_prisma",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_ch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_organizationid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_tenantid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_rack",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_integration_test",
+      "target": "apps_reconciler_src_worker_rack_labels_integration_test_chtime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.integration.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_test",
+      "target": "apps_reconciler_src_worker_rack_labels",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_test",
+      "target": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_test",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_constants_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_constants_dist_index_reconciler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_contracts_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_contracts_dist_index_power_metrics",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_db_dist_index_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "e_openmap_packages_db_dist_index_prismaclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "apps_reconciler_src_worker_rack_labels_labelledrow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookupfrompostgres",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "apps_reconciler_src_worker_rack_labels_needsrack",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels",
+      "target": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "target": "apps_reconciler_src_worker_rack_labels_needsrack",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537865,7 +538438,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1778",
+      "source_location": "L1784",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537875,7 +538448,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1806",
+      "source_location": "L1812",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537885,7 +538458,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1825",
+      "source_location": "L1831",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537895,7 +538468,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1841",
+      "source_location": "L1847",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537905,7 +538478,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1852",
+      "source_location": "L1858",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537915,7 +538488,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1867",
+      "source_location": "L1873",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537925,7 +538498,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1890",
+      "source_location": "L1896",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537935,7 +538508,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1955",
+      "source_location": "L1961",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537945,7 +538518,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1962",
+      "source_location": "L1968",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537955,7 +538528,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1974",
+      "source_location": "L1980",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537965,7 +538538,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2061",
+      "source_location": "L2067",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537975,7 +538548,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2107",
+      "source_location": "L2113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537985,7 +538558,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2125",
+      "source_location": "L2131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -537995,7 +538568,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2160",
+      "source_location": "L2166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538005,7 +538578,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2238",
+      "source_location": "L2244",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538015,7 +538588,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2260",
+      "source_location": "L2266",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538025,7 +538598,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2294",
+      "source_location": "L2300",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538035,7 +538608,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2302",
+      "source_location": "L2308",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538045,7 +538618,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2305",
+      "source_location": "L2311",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538055,7 +538628,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2314",
+      "source_location": "L2320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538065,7 +538638,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2324",
+      "source_location": "L2330",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538075,7 +538648,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2325",
+      "source_location": "L2331",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538085,7 +538658,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2326",
+      "source_location": "L2332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538095,7 +538668,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2332",
+      "source_location": "L2338",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538105,7 +538678,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2351",
+      "source_location": "L2357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538115,7 +538688,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2357",
+      "source_location": "L2363",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538125,7 +538698,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2360",
+      "source_location": "L2366",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538135,7 +538708,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2366",
+      "source_location": "L2372",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538145,7 +538718,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2367",
+      "source_location": "L2373",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538155,7 +538728,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2370",
+      "source_location": "L2376",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538575,7 +539148,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1704",
+      "source_location": "L1710",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538585,7 +539158,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1754",
+      "source_location": "L1760",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538595,7 +539168,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1766",
+      "source_location": "L1772",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538605,7 +539178,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1773",
+      "source_location": "L1779",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538615,7 +539188,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1801",
+      "source_location": "L1807",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538625,7 +539198,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1820",
+      "source_location": "L1826",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538635,7 +539208,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1862",
+      "source_location": "L1868",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538645,7 +539218,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1887",
+      "source_location": "L1893",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538655,7 +539228,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L1970",
+      "source_location": "L1976",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538665,7 +539238,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2124",
+      "source_location": "L2130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538675,7 +539248,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2156",
+      "source_location": "L2162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538685,7 +539258,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2257",
+      "source_location": "L2263",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538695,7 +539268,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2279",
+      "source_location": "L2285",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538705,7 +539278,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2407",
+      "source_location": "L2413",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538715,7 +539288,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2424",
+      "source_location": "L2430",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538725,7 +539298,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2457",
+      "source_location": "L2463",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538735,7 +539308,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2458",
+      "source_location": "L2464",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538745,7 +539318,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2461",
+      "source_location": "L2467",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538755,7 +539328,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2467",
+      "source_location": "L2473",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -538765,7 +539338,7 @@
       "relation": "cites",
       "confidence": "EXTRACTED",
       "source_file": "packages/constants/src/index.ts",
-      "source_location": "L2520",
+      "source_location": "L2526",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -701700,6 +702273,28 @@
       "_origin": "ast"
     },
     {
+      "source": "apps_reconciler_src_worker_dispatcher_deliverclickhouse",
+      "target": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L226",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_dispatcher_racksof",
+      "target": "apps_reconciler_src_worker_rack_labels_racklookupfrompostgres",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/reconciler/src/worker/dispatcher.ts",
+      "source_location": "L479",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "apps_reconciler_src_worker_lookup_fetchcandidates",
       "target": "apps_reconciler_src_core_identity_globalpairs",
       "relation": "calls",
@@ -763816,7 +764411,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L157",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -763828,7 +764423,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L524",
+      "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -764105,6 +764700,30 @@
       "confidence_score": 0.8,
       "source_file": "apps/reconciler/src/worker/platform-gauges.ts",
       "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "target": "apps_api_src_identity_sources_identity_sources_service_identitysourcesservice_row",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "apps_reconciler_src_worker_rack_labels_labelracks",
+      "target": "apps_api_src_tenant_tenant_context_tenantcontext_tenantid",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "apps/reconciler/src/worker/rack-labels.ts",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -782140,7 +782759,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "apps/reconciler/src/worker/dispatcher.ts",
-      "source_location": "L136",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
