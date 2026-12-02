@@ -27,6 +27,7 @@ import type {
   GraphRelationshipRetirement,
   GraphRepository,
 } from '@openmap/graph';
+import { labelRacks, rackLookupFromPostgres, type RackLookup } from './rack-labels.js';
 
 export type OutboxTarget = 'memgraph' | 'clickhouse' | 'meilisearch' | 'websocket' | 'bsm';
 
@@ -151,6 +152,7 @@ async function deliverClickHouse(
   database: string,
   events: readonly EventEnvelope[],
   sequences: ReadonlyMap<string, bigint>,
+  racks: RackLookup,
 ): Promise<void> {
   const insert = (table: string, values: readonly object[]): Promise<unknown> =>
     ch.insert({
@@ -220,7 +222,8 @@ async function deliverClickHouse(
   if (relRows.length) inserts.push(insert(database + '.relationship_history', relRows));
   const auditRows = events.map(auditRowFromEvent).filter((r): r is AuditRow => r !== null);
   if (auditRows.length) inserts.push(insert(database + '.audit_log', auditRows));
-  const metricRows = events.flatMap(metricRowsFromEvent);
+  // REQ-DCIM-010: power samples carry their rack's CI id, the key of the hourly rack rollup.
+  const metricRows = await labelRacks(events.flatMap(metricRowsFromEvent), racks);
   if (metricRows.length) inserts.push(insert(database + '.metrics', metricRows));
   const healthRows = events.map(healthRowFromEvent).filter((r): r is HealthRow => r !== null);
   if (healthRows.length) inserts.push(insert(database + '.service_health_history', healthRows));
@@ -467,6 +470,17 @@ async function claim(prisma: PrismaClient, options: DispatchOptions): Promise<Cl
 }
 
 const processDispatcherId = createDispatcherId();
+/** One rack lookup (and its cache) per Prisma client, so a dispatcher's ticks share it. */
+const rackLookups = new WeakMap<PrismaClient, RackLookup>();
+
+function racksOf(prisma: PrismaClient): RackLookup {
+  let lookup = rackLookups.get(prisma);
+  if (lookup === undefined) {
+    lookup = rackLookupFromPostgres(prisma);
+    rackLookups.set(prisma, lookup);
+  }
+  return lookup;
+}
 
 /** One dispatcher tick: claim a batch of undelivered events and push each pending target. */
 export async function dispatchOnce(
@@ -518,7 +532,7 @@ export async function dispatchOnce(
   await Promise.all([
     attempt('memgraph', () => deliverMemgraph(sinks.graph, pendingFor('memgraph'), sequences)),
     attempt('clickhouse', () =>
-      deliverClickHouse(sinks.clickhouse, database, pendingFor('clickhouse'), sequences),
+      deliverClickHouse(sinks.clickhouse, database, pendingFor('clickhouse'), sequences, racksOf(prisma)),
     ),
     attempt('meilisearch', async () => {
       for (const [tenantId, cis] of byTenant) await sinks.search.indexCis(tenantId, cis);

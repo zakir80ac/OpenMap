@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 reports, REQ-UI-022 DOQL and REQ-UI-023 Insights+ Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 reports, REQ-UI-022 DOQL, REQ-UI-023 Insights+, REQ-DCIM-010 Done)
 
 ### What changed
 
@@ -59,9 +59,18 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - **Theme fix.** The dashboard CSS now themes Superset's big-number figure, which was black on the dark surface.
   - **Tests.** T-672 view (en, ar), T-673 spec unit, T-674 datasets on ClickHouse, T-675 e2e (en, ar) on the full
     stack with Superset.
-  - **Found, not fixed (follow-up):** `power_by_rack_hourly` is empty.
-    - Its materialised view reads `labels['rack_id']`, but the collectors label power samples `rack` (the rack name).
-    - The capacity dashboard reads the raw samples instead.
+  - The capacity dashboard reads the raw power samples by rack name, not the rack rollup.
+- **REQ-DCIM-010 (Done, new row): the hourly rack power rollup fills.**
+  - **The fault.** `power_by_rack_hourly` was always empty: its view keys on `labels['rack_id']`, which nothing set.
+    Collectors send `rack`, the name.
+  - **The fix.** The outbox dispatcher now resolves the name against the tenant's current racks
+    (`apps/reconciler/src/worker/rack-labels.ts`). A name matching exactly one rack gets `rack_id`; ambiguous and
+    unknown names are left. Resolved names are cached per process.
+  - **Backfill.** ClickHouse migration 0005 rolled up history once by the same rule: 8,283 hourly rows for 2,526
+    racks on the dev stack.
+  - **Tests.** T-676 unit, T-677 integration.
+  - **Dev note.** The dispatcher's exactly-once suite counts every outbox row: stop the compose reconciler before
+    running it on a dev stack, as CI does.
 - **Dev host.**
   - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
     work. The compose build therefore fails at corepack's pnpm download.
@@ -84,9 +93,11 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
 
 ### Next three
 
-1. The `power_by_rack_hourly` rollup (the label mismatch above), with a backfill.
-2. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell).
-3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
+1. REQ-INT-013: Terraform provider and Pulumi. Buildable locally; use OpenTofu (MPL), since Terraform is BSL.
+2. REQ-PERF-006: telemetry fleet p95 at the scale-1 estate (needs a scale-1 replay; watch E: free space).
+3. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
+   instances, so likely Blocked like the other vendor rows.
+4. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
    time, and it is why this build needed two more host entries).
 
 ### Questions for Syed

@@ -46,7 +46,7 @@ are `String` columns; query them with `JSONExtractString(attributes, 'serialNumb
 | `host.cpu.utilisation_percent`     | percent |                             |
 | `host.memory.utilisation_percent`  | percent |                             |
 | `vm.cpu.utilisation_percent`       | percent | `hypervisor_id`             |
-| `dcim.power.watts`                 | W       | `rack_id` (rack CI id, set by the reconciler once label references resolve; collectors send `rack`, the name), `pdu_id`, `feed` |
+| `dcim.power.watts`                 | W       | `rack_id` (rack CI id, added by the outbox dispatcher when the `rack` name matches exactly one current rack of the tenant, REQ-DCIM-010; collectors send `rack`, the name), `pdu_id`, `feed` |
 | `dcim.temperature.celsius`         | C       | `rack_id`, `sensor`         |
 | `ipam.subnet.utilisation_percent`  | percent | `cidr`, `vrf`               |
 

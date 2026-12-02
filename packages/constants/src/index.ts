@@ -1688,6 +1688,12 @@ export const GRAPHQL_EXECUTION = {
 
 /** Reconciler and outbox dispatcher pacing. */
 export const RECONCILER = {
+  /**
+   * REQ-DCIM-010 — sample labels: collectors name a power sample's rack (`rack`); the dispatcher adds the rack's CI id
+   * (`rack_id`, which power_by_rack_hourly keys on) when the name is unique among the tenant's current racks.
+   */
+  rackLabel: 'rack',
+  rackIdLabel: 'rack_id',
   /** Outbox rows claimed per dispatcher tick; every target receives the batch in one round trip. */
   outboxBatchSize: 1_000,
   /** Idle wait between dispatcher ticks when the outbox is empty. */
