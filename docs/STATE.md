@@ -2,6 +2,31 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Side session · 2026-12-02 (impact panel on the What-if engine, ADR-083; REQ-DEP-001, REQ-PERF-002)
+
+- **What changed** (commit d9241e3):
+  - The Dependencies impact panel (`GraphQueryService.impact`) predicts through the What-if engine: the focus CI fails as an
+    unsaved scenario and every node and service takes `ImpactService.predictStates`' state
+    (`simulateWithStates.predictedOf`). The panel counts and lists only what the failure changes and counts the spared
+    services. `BsmFactsService.predictServices` is gone.
+  - The engine is cheaper: grouped dependency reads in parallel id chunks that carry the targets' health
+    (`dependencyEdgeGroupsQueries`, `dependencyEdges`), the read overlapped with the service facts, and a fixpoint that
+    skips unchanged components.
+  - The full engine on the widest scale-1 closure (31,355 CIs) still takes about 1.1 s, and 3.1 s p95 with it inline. So
+    the impact query predicts inline up to `GRAPH.impactPanelInlineMaxNodes` (5,000) and returns a wider closure
+    `deferred`; the console asks again with `predictWide`. GraphQL 1.53.0.
+- **REQ-PERF-002 re-measured:** p95 663 ms on tenant 570b1953 (same-day baseline with the old model: 492 ms).
+  - The widest root's `predictWide` follow-up takes 0.98-1.24 s alone and 1.9-4.4 s four at a time; it is not held to
+    the 1 s budget.
+  - Host-side perf env is in `.local/host-perf-env.sh` (gitignored).
+- **Tests:**
+  - T-690 (api `impact-panel.test.ts`), T-009 (engine), T-032 (API integration: the panel matches a saved What-if),
+    T-152 (console unit and the e2e `aml_aml` in en and ar) all pass; T-122 still passes.
+  - Three api.integration tests failed host-side only because the host env has no OpenBao credentials.
+- **Not done here:** the knowledge graph was not refreshed (another session has uncommitted work in this folder).
+  `openmap/api:dev` and `openmap/console:dev` were built from HEAD plus this change only, in a clean worktree at
+  `E:/OpenMap-impact-build`; rebuild them with any newer work.
+
 ## Last session · 2026-12-02 (checkpoint 51: what-if and assistant defects, ADR-082)
 
 Syed reported that what-if scenarios gave wrong results and that the assistant's suggestions were flawed. Both were
