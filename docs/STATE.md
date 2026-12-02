@@ -2,7 +2,7 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006 and QA-006 Done)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021, UI-022, UI-023, DCIM-010, INT-013, PERF-006, QA-006, SEC-014 Done)
 
 ### What changed
 
@@ -94,6 +94,14 @@ Read this first in every session (CLAUDE.md §2). If this file and the tracker d
   - **Tools.** OpenTofu and Pulumi live under `.local/tools`, both checksum-verified.
     - Pulumi's `package add` runs pnpm in the nearest workspace, so a Pulumi project must live outside the repository.
       It wrote to the root `package.json` once; that was reverted.
+- **REQ-SEC-014 (Done, new row): the console's fonts ship with it.**
+  - `next/font/local` reads Sora, Manrope, Inter, JetBrains Mono and IBM Plex Sans Arabic from Fontsource packages
+    (OFL-1.1). Plex Arabic is two families, its Arabic and its Latin subset.
+  - The console image builds with no access to Google's font hosts. T-685 checks in en and ar that every font comes
+    from the console's origin.
+  - Console image builds now need only the npm registry (and deb/prisma hosts for the API) while Docker's DNS is down.
+  - **Not re-measured:** Lighthouse, since the variable fonts differ slightly in size from Google's subsets. CI's
+    Lighthouse job will report it.
 - **REQ-QA-006 (Done, new row): every Go suite runs in CI.** Collectors, node, simulators and the provider are vetted and
   tested; setup-go reads its version from go.work.
   - The simulator harness generated synth-small at 0.01, too small for OneView to page past 500 servers. A
@@ -164,12 +172,12 @@ Start Port    End Port
 
 ### Next three
 
-1. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell); needs vendor
-   instances, so likely Blocked like the other vendor rows.
-2. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
-   time, and it is why this build needed two more host entries).
-3. REQ-INT-015 (finance and procurement: SAP, Oracle, Coupa, QuickBooks) needs vendor systems too; check what can be
+1. REQ-INT-010: ITSM (ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell). It needs
+   vendor instances, so it is likely Blocked like the other vendor rows.
+2. REQ-INT-015 (finance and procurement: SAP, Oracle, Coupa, QuickBooks) needs vendor systems too; check what can be
    built on open formats first.
+3. A Lighthouse sweep (stop the kind cluster first; nothing else on the CPU) to confirm the bundled fonts keep every
+   screen at its floor.
 
 ### Questions for Syed
 

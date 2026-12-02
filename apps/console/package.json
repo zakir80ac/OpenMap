@@ -17,6 +17,11 @@
     "postbuild": "tsx scripts/stamp-next-env.ts"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/sora": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@openmap/config": "workspace:*",
     "@openmap/constants": "workspace:*",
     "@openmap/contracts": "workspace:*",

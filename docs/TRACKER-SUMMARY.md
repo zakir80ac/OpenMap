@@ -1,6 +1,6 @@
 # OpenMap tracker summary
 
-Generated 2026-12-02T12:32:39.430Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
+Generated 2026-12-02T12:46:37.944Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
 
 | Status | Count |
 | --- | ---: |
@@ -8,8 +8,8 @@ Generated 2026-12-02T12:32:39.430Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | In progress | 0 |
 | Blocked | 31 |
 | In review | 2 |
-| Done | 179 |
-| **Total** | **214** |
+| Done | 180 |
+| **Total** | **215** |
 
 ## By workstream
 
@@ -27,7 +27,7 @@ Generated 2026-12-02T12:32:39.430Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | INT | 19 | 14 | 0 | 2 | 74% |
 | QA | 6 | 5 | 0 | 1 | 83% |
 | PERF | 7 | 7 | 0 | 0 | 100% |
-| SEC | 13 | 12 | 0 | 0 | 92% |
+| SEC | 14 | 13 | 0 | 0 | 93% |
 
 ## In progress
 
