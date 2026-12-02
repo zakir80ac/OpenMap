@@ -762,6 +762,39 @@ describe('OpenMap API (integration)', () => {
     expect(svc?.slaBudgetRemainingMinutes).toBeCloseTo(21.6, 1);
   });
 
+  // T-032 REQ-DEP-001 (ADR-083) — the Dependencies panel asks the What-if engine: for the same root it predicts the
+  // services and the applications the What-if run predicts, with the same SLA arithmetic.
+  it('predicts on the impact panel what the What-if predicts for the same root (ADR-083)', async () => {
+    type Service = { service: { name: string }; predicted: string; usersAffected: number | null; slaBudgetRemainingMinutes: number | null };
+    const panel = await gql<{ impact: { nodes: Array<{ ci: { id: string; type: string }; predicted: string }>; services: Service[] } }>(
+      'query Impact($id: UUID!) { impact(ciId: $id) { nodes { ci { id type } predicted } services { service { name } predicted usersAffected slaBudgetRemainingMinutes } } }',
+      { id: ids.pdu },
+    );
+    expect(panel.errors).toBeUndefined();
+    const saved = await gql<{ saveScenario: { id: string } }>(
+      'mutation S($input: ScenarioInput!) { saveScenario(input: $input) { id } }',
+      { input: { name: 'PDU-R12-B fails', kind: 'failed', failedCiIds: [ids.pdu] } },
+    );
+    expect(saved.errors).toBeUndefined();
+    const run = await gql<{ runSimulation: { affectedApplications: Array<{ id: string }>; services: Service[] } }>(
+      'mutation R($id: UUID!) { runSimulation(scenarioId: $id) { affectedApplications { id } services { service { name } predicted usersAffected slaBudgetRemainingMinutes } } }',
+      { id: saved.data?.saveScenario.id },
+    );
+    expect(run.errors).toBeUndefined();
+    // The SLA budget is read at each call's instant, so it is compared to within a second.
+    const byName = (list: Service[]) => [...list].sort((x, y) => x.service.name.localeCompare(y.service.name));
+    const panelServices = byName(panel.data?.impact.services ?? []);
+    const runServices = byName(run.data?.runSimulation.services ?? []);
+    expect(panelServices.map(({ slaBudgetRemainingMinutes: _, ...rest }) => rest)).toEqual(runServices.map(({ slaBudgetRemainingMinutes: _, ...rest }) => rest));
+    panelServices.forEach((s, i) => expect(s.slaBudgetRemainingMinutes ?? 0).toBeCloseTo(runServices[i]?.slaBudgetRemainingMinutes ?? 0, 1));
+    const failedApps = (panel.data?.impact.nodes ?? [])
+      .filter((n) => n.ci.type === 'application' && (n.predicted === 'down' || n.predicted === 'degraded'))
+      .map((n) => n.ci.id)
+      .sort();
+    expect(failedApps).toEqual((run.data?.runSimulation.affectedApplications ?? []).map((c) => c.id).sort());
+    expect(failedApps).toContain(ids.app);
+  });
+
   it('finds the shortest path between two CIs', async () => {
     const res = await gql<{ path: Array<{ type: string; from: { name: string }; to: { name: string } }> }>(
       'query P($a: UUID!, $b: UUID!) { path(fromCiId: $a, toCiId: $b) { type from { name } to { name } } }',

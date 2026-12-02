@@ -1,6 +1,8 @@
 'use client';
-// REQ-UI-007 REQ-DEP-003 — side panel beside the dependency map: the focus CI, its blast radius, the affected services
-// with predicted state, money and SLA budget, and the relationships of the focus CI grouped by family.
+// REQ-UI-007 REQ-DEP-003 REQ-DEP-001 — side panel beside the dependency map: the focus CI, its blast radius, the affected
+// services with predicted state, money and SLA budget, and the relationships of the focus CI grouped by family.
+// The states are the What-if engine's (ADR-083): the blast radius counts and lists only what the failure changes, and
+// the services whose redundancy covers the loss are counted apart, as on the What-if screen.
 import Link from 'next/link';
 import { BSM, CONSOLE_ALPHA } from '@openmap/constants';
 import type { Locale } from '@openmap/i18n';
@@ -19,6 +21,8 @@ export interface ImpactPanelProps {
   result: ImpactResult;
   graph: ImpactGraph;
   relationships: RelationshipRow[];
+  /** ADR-083: the states of a wide closure are still being predicted, or could not be. */
+  prediction?: 'pending' | 'failed' | undefined;
   className?: string;
 }
 
@@ -29,15 +33,17 @@ function ciHref(locale: Locale, ci: CiSummary): string {
   return localizedHref(locale, '/cmdb/' + encodeURIComponent(ci.id));
 }
 
-export function ImpactPanel({ locale, result, graph, relationships, className }: ImpactPanelProps): ReactNode {
+export function ImpactPanel({ locale, result, graph, relationships, prediction, className }: ImpactPanelProps): ReactNode {
   // REQ-DEP-002: the edges the reconciler derived from flows, with their evidence.
   const traffic = observedTraffic(relationships, result.root.id);
   const t = useT();
   const format = useFormatters();
   const root = result.root;
-  const applications = graph.nodes.filter((n) => n.layer === 'applications' && n.id !== root.id).length;
-  const hosts = graph.nodes.filter((n) => (n.layer === 'hardware' || n.layer === 'virtualization') && n.id !== root.id).length;
-  const services = [...result.services].sort((a, b) => predictedRank(a.predicted) - predictedRank(b.predicted) || a.tier - b.tier);
+  const affected = graph.nodes.filter((n) => n.id !== root.id && n.predicted !== 'unaffected');
+  const applications = affected.filter((n) => n.layer === 'applications').length;
+  const hosts = affected.filter((n) => n.layer === 'hardware' || n.layer === 'virtualization').length;
+  const services = result.services.filter((s) => s.predicted !== 'unaffected').sort((a, b) => predictedRank(a.predicted) - predictedRank(b.predicted) || a.tier - b.tier);
+  const spared = result.services.length - services.length;
   const worst = services[0]?.predicted ?? 'unaffected';
   const radiusAccent = predictedColor(worst === 'unaffected' ? 'at_risk' : worst);
 
@@ -65,6 +71,11 @@ export function ImpactPanel({ locale, result, graph, relationships, className }:
         <p className="mb-om-10 text-om-xs font-semibold" style={{ color: radiusAccent }}>
           {t('dependencies.panel.blastRadius')}
         </p>
+        {prediction === undefined ? null : (
+          <p className="mb-om-10 text-om-2xs text-om-secondary" data-testid="impact-prediction" role="status">
+            {t(prediction === 'pending' ? 'dependencies.panel.predicting' : 'dependencies.panel.predictFailed', { count: format.integer(result.nodes.length) })}
+          </p>
+        )}
         <dl className="grid grid-cols-3 gap-om-8 text-center">
           <div>
             <dd className="font-om-display text-om-2xl font-extrabold" style={{ color: predictedColor('down') }}>
@@ -89,8 +100,13 @@ export function ImpactPanel({ locale, result, graph, relationships, className }:
         <SectionTitle as="h3" size="sm">
           {t('dependencies.panel.affected')}
         </SectionTitle>
+        {spared === 0 ? null : (
+          <p className="text-om-sm text-om-secondary" data-testid="impact-spared">
+            {t('dependencies.panel.spared', { count: format.integer(spared) })}
+          </p>
+        )}
         {services.length === 0 ? (
-          <p className="text-om-sm text-om-secondary">{t('dependencies.panel.noServices')}</p>
+          spared === 0 ? <p className="text-om-sm text-om-secondary">{t('dependencies.panel.noServices')}</p> : null
         ) : (
           <ul className="flex flex-col gap-om-8">
             {services.map((item) => (

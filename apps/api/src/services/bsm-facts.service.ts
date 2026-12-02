@@ -6,13 +6,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import { BSM, ITSM } from '@openmap/constants';
 import type { RelationshipType } from '@openmap/contracts';
 import { propagate, type ServiceFacts, type ServiceModel, type SlaStatus } from '@openmap/bsm-engine';
-import type { ImpactNode } from '@openmap/graph';
 import { CI_REPOSITORY, type CiRepository } from '../ci/ci.repository.js';
 import type { CiRecord, HealthState } from '../ci/ci.types.js';
 import { nowIso } from '../common/time.js';
 import { numberAttribute, stringAttribute } from '../common/validation.js';
 import { GraphService } from '../db/graph.service.js';
-import type { AffectedServiceView, PredictedState } from '../graph/graph.types.js';
 import { AvailabilityService } from './availability.service.js';
 import { SLA_REPOSITORY, type SlaRepository } from './sla.repository.js';
 
@@ -198,57 +196,6 @@ export class BsmFactsService {
     return out;
   }
 
-  /**
-   * Predicted state of the business services an impact walk reached, assuming `failedIds` take the
-   * condition: live health plus the failed components, propagated through each service's groups.
-   */
-  async predictServices(
-    tenantId: string,
-    reached: readonly ImpactNode[],
-    cis: ReadonlyMap<string, CiRecord>,
-    failedIds: readonly string[],
-    severity: ConditionSeverity,
-  ): Promise<AffectedServiceView[]> {
-    const services = reached.map((n) => cis.get(n.ci.id)).filter((c): c is CiRecord => c !== undefined);
-    if (services.length === 0) return [];
-    const models = await this.modelsFor(
-      tenantId,
-      services.map((s) => s.id),
-    );
-    const memberIds = [...models.values()].flatMap((m) => m.groups.flatMap((g) => g.memberCiIds));
-    // Live health of the group members and the services only: every failed id takes the condition below, so reading
-    // its live state (tens of thousands on a large closure, REQ-PERF-002) would be thrown away.
-    const health = await this.healthMap(tenantId, [...new Set([...memberIds, ...services.map((s) => s.id)])]);
-    const facts = await this.factsFor(tenantId, services, health);
-    const hypothetical = new Map(health);
-    if (severity !== 'at_risk') for (const id of failedIds) hypothetical.set(id, severity);
-    const out: AffectedServiceView[] = [];
-    for (const node of reached) {
-      const service = cis.get(node.ci.id);
-      const f = facts.get(node.ci.id);
-      if (!service || !f) continue;
-      const model = models.get(service.id);
-      const state: HealthState =
-        model && model.groups.length > 0
-          ? propagate(model, hypothetical).state
-          : severity === 'at_risk'
-            ? 'healthy'
-            : severity;
-      const predicted = toPredicted(state, severity);
-      out.push({
-        service,
-        tier: f.tier,
-        predicted,
-        path: node.path,
-        usersAffected: predicted === 'unaffected' ? 0 : f.usersAffected,
-        revenueAtRiskPerHour: f.revenuePerHour,
-        slaBudgetRemainingMinutes: f.sla ? f.sla.remainingMinutes : null,
-        recovery: f.recovery,
-      });
-    }
-    return out;
-  }
-
   /** Current state, root causes and SLA budget of one business service from stored states. */
   async healthOf(
     tenantId: string,
@@ -269,11 +216,4 @@ export class BsmFactsService {
       slaTarget: AvailabilityService.targetOf(service, slas.get(service.id) ?? null) ?? 0,
     };
   }
-}
-
-export function toPredicted(state: HealthState, severity: ConditionSeverity): PredictedState {
-  if (severity === 'at_risk') return 'at_risk';
-  if (state === 'down') return 'down';
-  if (state === 'degraded' || state === 'unknown') return 'degraded';
-  return 'unaffected';
 }

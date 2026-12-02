@@ -1,4 +1,4 @@
-# REQ-CORE-006 — OpenMap GraphQL contract, version 1.52.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
+# REQ-CORE-006 — OpenMap GraphQL contract, version 1.53.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
 # Served by apps/api (Mercurius). Breaking changes require an ADR and a tracker row.
 
 scalar DateTime
@@ -221,6 +221,11 @@ type ImpactResult {
   nodes: [ImpactNode!]!
   services: [AffectedService!]!
   durationMs: Int!
+  """
+  True when the closure was too wide to predict within the query budget (REQ-PERF-002, ADR-083): every node and service
+  but the root reads at_risk; ask again with predictWide for the What-if engine's states.
+  """
+  deferred: Boolean!
 }
 type AffectedService {
   service: Ci!
@@ -3243,7 +3248,8 @@ type Query {
   ci(id: UUID!, asOf: DateTime): Ci
   cis(filter: CiFilter, first: Int = 50, after: String): CiConnection!
   search(text: String!, layers: [CiLayer!], first: Int = 20): [SearchHit!]!
-  impact(ciId: UUID!, direction: Direction = upstream, maxDepth: Int = 0, asOf: DateTime): ImpactResult!
+  "The focus CI fails as a What-if would (ADR-083); predictWide predicts a closure of any size."
+  impact(ciId: UUID!, direction: Direction = upstream, maxDepth: Int = 0, asOf: DateTime, predictWide: Boolean = false): ImpactResult!
   path(fromCiId: UUID!, toCiId: UUID!): [Relationship!]!
   impactScenarios: [ImpactScenario!]!
   impactSimulation(id: UUID!): ImpactSimulation

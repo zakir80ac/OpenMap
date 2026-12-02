@@ -4,7 +4,7 @@ import type { ImpactScenario } from '@openmap/contracts';
 import type { GraphRepository, ImpactNode, ImpactResult } from '@openmap/graph';
 import type { Health, ServiceModel } from './propagate.js';
 import { outsideState, scenarioStates, type DependencyEdge } from './scenario-states.js';
-import { simulate, type ServiceFacts } from './simulate.js';
+import { dependencyEdges, simulate, simulateWithStates, type ServiceFacts } from './simulate.js';
 
 const h = (entries: Array<[string, Health]>) => new Map<string, Health>(entries);
 const e = (from: string, to: string, type: string, toType = 'application'): DependencyEdge => ({
@@ -130,6 +130,13 @@ describe('simulate over the dependency edges', () => {
       },
     ],
   ]);
+  /** The dependency read's rows (dependencyEdgeGroupsQueries): one per dependant among `ids`, carrying no health. */
+  const groupedEdges = (edges: DependencyEdge[], ids: readonly string[]) => {
+    const wanted = new Set(ids);
+    const rows = new Map<string, Array<[string, string, string, null]>>();
+    for (const e of edges) if (wanted.has(e.from)) rows.set(e.from, [...(rows.get(e.from) ?? []), [e.to, e.type, e.toType, null]]);
+    return [...rows].map(([from, deps]) => ({ from, deps }));
+  };
   /** A repository whose impact walks and read-only queries answer from the given tables. */
   const repoOf = (
     walks: Record<string, ImpactResult>,
@@ -139,7 +146,8 @@ describe('simulate over the dependency edges', () => {
     ({
       impact: async (_t: string, rootId: string) =>
         walks[rootId] ?? { rootId, nodes: [], services: [], durationMs: 0 },
-      readOnly: async (text: string) => (text.includes('AS groupId') ? groups : edges),
+      readOnly: async (text: string, params: { ids?: string[] }) =>
+        text.includes('AS groupId') ? groups : groupedEdges(edges, params.ids ?? []),
     }) as unknown as GraphRepository;
 
   // database db1 -member_of-> cluster; app -depends_on-> cluster; aml -part_of_service-> app
@@ -282,5 +290,80 @@ describe('simulate over the dependency edges', () => {
       outageMinutes: 30,
     });
     expect(sim.services[0]?.predicted).toBe('degraded');
+  });
+  // ADR-083: the Dependencies panel colours every node of the closure with the engine's states.
+  it('gives every component of the closure its predicted state, and leaves the rest unaffected', async () => {
+    const walk: ImpactResult = {
+      rootId: 'host1',
+      nodes: [
+        node('cluster', 'database_cluster', 1, ['host1', 'cluster']),
+        node('app', 'application', 2, ['host1', 'cluster', 'app']),
+        node('aml', 'business_service', 3, ['host1', 'cluster', 'app', 'aml']),
+      ],
+      services: [node('aml', 'business_service', 3, ['host1', 'cluster', 'app', 'aml'])],
+      durationMs: 0,
+    };
+    const edges = [
+      e('cluster', 'host1', 'hosted_on'),
+      e('cluster', 'host2', 'hosted_on'),
+      e('app', 'cluster', 'depends_on'),
+      e('aml', 'app', 'part_of_service'),
+    ];
+    const input = { severity: 'down' as const, health: h([]), models: new Map(), facts, outageMinutes: 30 };
+    const one = await simulateWithStates(repoOf({ host1: walk }, [], edges), { ...input, scenario: scenario(['host1']) });
+    expect(['host1', 'cluster', 'app', 'aml', 'host2'].map(one.predictedOf)).toEqual(['down', 'degraded', 'degraded', 'degraded', 'unaffected']);
+    expect(one.predictedOf('aml')).toBe(one.simulation.services[0]?.predicted);
+    const both = await simulateWithStates(repoOf({ host1: walk }, [], edges), { ...input, scenario: scenario(['host1', 'host2']) });
+    expect(['cluster', 'app', 'aml'].map(both.predictedOf)).toEqual(['down', 'down', 'down']);
+  });
+  it('takes the live state of a dependency outside the closure from the edge read when it carries it', async () => {
+    const walk: ImpactResult = {
+      rootId: 'host1',
+      nodes: [node('cluster', 'database_cluster', 1, ['host1', 'cluster'])],
+      services: [],
+      durationMs: 0,
+    };
+    const carried = [
+      { ...e('cluster', 'host1', 'hosted_on'), toHealth: null },
+      { ...e('cluster', 'host2', 'hosted_on'), toHealth: 'down' as const },
+    ];
+    const r = await simulateWithStates(repoOf({ host1: walk }, [], []), {
+      scenario: scenario(['host1']),
+      severity: 'down',
+      health: h([]),
+      models: new Map(),
+      facts,
+      outageMinutes: 30,
+      edges: carried,
+    });
+    expect(r.predictedOf('cluster')).toBe('down');
+  });
+});
+
+describe('dependencyEdges', () => {
+  it('reads each kind of dependency from the CIs it applies to, in chunks, with the health of each target', async () => {
+    const calls: Array<{ text: string; ids: string[] }> = [];
+    const repo = {
+      readOnly: async (text: string, params: { ids: string[] }) => {
+        calls.push({ text, ids: params.ids });
+        return params.ids.map((id) => ({ from: id, deps: [['t-' + id, 'depends_on', 'listening_service', 'degraded']] }));
+      },
+    } as unknown as GraphRepository;
+    const tenant = 'a3f7c3a4-0d55-4a8c-9a3d-1c1f2f7d6e01';
+    const many = Array.from({ length: 5_000 }, (_, i) => 'h' + String(i));
+    const closure = new Map<string, ImpactNode>([
+      ...many.map((id): [string, ImpactNode] => [id, { ci: { id, tenantId: tenant, type: 'host', tier: null }, depth: 1, path: [id] }]),
+      ['svc', { ci: { id: 'svc', tenantId: tenant, type: 'business_service', tier: 1 }, depth: 2, path: ['svc'] }],
+      ['grp', { ci: { id: 'grp', tenantId: tenant, type: 'database_cluster', tier: null }, depth: 2, path: ['grp'] }],
+    ]);
+    const edges = await dependencyEdges(repo, tenant, closure, null);
+    const services = calls.filter((c) => c.text.includes('PART_OF_SERVICE'));
+    const groups = calls.filter((c) => c.text.includes('MEMBER_OF'));
+    expect(services.flatMap((c) => c.ids)).toEqual(['svc']);
+    expect(groups.flatMap((c) => c.ids)).toEqual(['grp']);
+    const impact = calls.filter((c) => !services.includes(c) && !groups.includes(c));
+    expect(impact.length).toBeGreaterThan(1);
+    expect(impact.flatMap((c) => c.ids)).toHaveLength(closure.size);
+    expect(edges.find((x) => x.from === 'h7')).toEqual({ from: 'h7', to: 't-h7', type: 'depends_on', toType: 'listening_service', toHealth: 'degraded' });
   });
 });

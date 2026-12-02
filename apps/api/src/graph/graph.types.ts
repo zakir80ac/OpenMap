@@ -32,6 +32,11 @@ export interface ImpactResultView {
   nodes: ImpactNodeView[];
   services: AffectedServiceView[];
   durationMs: number;
+  /**
+   * REQ-PERF-002 (ADR-083): true when the closure was wider than GRAPH.impactPanelInlineMaxNodes and the states were
+   * not predicted: every node and service but the root reads at_risk until the caller asks again with predictWide.
+   */
+  deferred: boolean;
 }
 
 export interface LayerSummaryView {

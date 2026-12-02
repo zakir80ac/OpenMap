@@ -19,6 +19,8 @@ export type DependencyEdge = {
   type: string;
   /** The target's CI type. */
   toType: string;
+  /** The target's live health when the read carried it (ADR-083); a target outside the closure is judged by it. */
+  toHealth?: Health | null;
 };
 
 const ALTERNATIVES = new Set<string>(GRAPH.impactRedundantEdgeTypes);
@@ -58,11 +60,11 @@ interface Target {
 function dependencies(edges: readonly DependencyEdge[]): Map<string, Map<string, Target[]>> {
   const deps = new Map<string, Map<string, Target[]>>();
   const add = (from: string, type: string, target: Target): void => {
-    const byType = deps.get(from) ?? new Map<string, Target[]>();
-    const targets = byType.get(type) ?? [];
-    if (!targets.some((t) => t.id === target.id)) targets.push(target);
-    byType.set(type, targets);
-    deps.set(from, byType);
+    let byType = deps.get(from);
+    if (byType === undefined) deps.set(from, (byType = new Map<string, Target[]>()));
+    const targets = byType.get(type);
+    if (targets === undefined) byType.set(type, [target]);
+    else if (!targets.some((t) => t.id === target.id)) targets.push(target);
   };
   for (const e of edges) add(e.from, e.type, { id: e.to, observed: OBSERVED.has(e.toType) });
   for (const e of edges) {
@@ -80,8 +82,10 @@ function dependencies(edges: readonly DependencyEdge[]): Map<string, Map<string,
 
 /**
  * Every affected component's state under the scenario: `roots` hold the condition; `ids` are the components it may
- * reach (the impact closure); the others keep `outsideState`. Repeated until nothing changes, since a component's
- * dependencies are not always nearer the roots than it is.
+ * reach (the impact closure); the others keep `outsideState`. Repeated in the closure's order until nothing changes,
+ * since a component's dependencies are not always nearer the roots than it is. A pass skips a component none of whose
+ * dependencies changed since it was last worked out (ADR-083): it would come out the same, so the result is the
+ * full passes' result, at a fraction of the work on a wide closure.
  */
 export function scenarioStates(
   roots: ReadonlyMap<string, Health>,
@@ -93,9 +97,19 @@ export function scenarioStates(
   const state = new Map<string, Health>(roots);
   const pending = [...new Set(ids)].filter((id) => !roots.has(id));
   const stateOf = (id: string): Health => state.get(id) ?? outsideState(live.get(id));
-  for (let pass = 0, changed = true; changed && pass <= pending.length; pass++) {
-    changed = false;
+  // Who to look at again when a component changes: its dependants among the pending.
+  const dependants = new Map<string, string[]>();
+  for (const id of pending)
+    for (const targets of (deps.get(id) ?? new Map<string, Target[]>()).values())
+      for (const t of targets) {
+        const list = dependants.get(t.id);
+        if (list === undefined) dependants.set(t.id, [id]);
+        else list.push(id);
+      }
+  const dirty = new Set<string>(pending);
+  for (let pass = 0; dirty.size > 0 && pass <= pending.length; pass++) {
     for (const id of pending) {
+      if (!dirty.delete(id)) continue;
       let next: Health = 'healthy';
       for (const [type, targets] of deps.get(id) ?? []) {
         if (ALTERNATIVES.has(type))
@@ -104,7 +118,7 @@ export function scenarioStates(
       }
       if (state.get(id) !== next) {
         state.set(id, next);
-        changed = true;
+        for (const d of dependants.get(id) ?? []) dirty.add(d);
       }
     }
   }

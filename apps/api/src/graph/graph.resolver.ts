@@ -20,6 +20,7 @@ const impactArgs = z.object({
   direction: directionSchema.nullish(),
   maxDepth: z.number().int().min(0).nullish(),
   asOf: z.iso.datetime({ offset: true }).nullish(),
+  predictWide: z.boolean().nullish(),
 });
 const pathArgs = z.object({ fromCiId: z.uuid(), toCiId: z.uuid() });
 const visibilityArgs = z.object({ layer: ciLayerSchema, visible: z.boolean() });
@@ -46,9 +47,10 @@ export class GraphResolver {
   }
 
   @Query('impact')
-  impact(@Args('ciId') ciId: unknown, @Args('direction') direction: unknown, @Args('maxDepth') maxDepth: unknown, @Args('asOf') asOf: unknown): Promise<ImpactResultView> {
-    const a = parseInput(impactArgs, { ciId, direction, maxDepth, asOf }, 'impact arguments');
-    return this.service.impact(this.tenant.tenantId, a.ciId, a.direction ?? 'upstream', a.maxDepth ?? 0, a.asOf ?? null);
+  impact(@Args('ciId') ciId: unknown, @Args('direction') direction: unknown, @Args('maxDepth') maxDepth: unknown, @Args('asOf') asOf: unknown, @Args('predictWide') predictWide: unknown): Promise<ImpactResultView> {
+    const a = parseInput(impactArgs, { ciId, direction, maxDepth, asOf, predictWide }, 'impact arguments');
+    // REQ-PERF-002 (ADR-083): a closure wider than the inline bound is predicted only when the client asks for it.
+    return this.service.impact(this.tenant.tenantId, a.ciId, a.direction ?? 'upstream', a.maxDepth ?? 0, a.asOf ?? null, a.predictWide ?? false);
   }
 
   @Query('path')

@@ -65,10 +65,18 @@ export function DependenciesView({
   const [isolatedId, setIsolatedId] = useState<string | undefined>(undefined);
   const requestCounter = useRef(0);
 
-  const impact = useQuery({
+  const walked = useQuery({
     ...impactQuery({ ciId: ciId ?? '', direction, maxDepth: depth, asOf: asOf ?? null }),
     enabled: ciId !== undefined,
   });
+  // ADR-083: a closure too wide to predict within the query budget comes back deferred (drawn, states at risk); the
+  // What-if engine's states follow in a second request and replace it.
+  const wide = useQuery({
+    ...impactQuery({ ciId: ciId ?? '', direction, maxDepth: depth, asOf: asOf ?? null, predictWide: true }),
+    enabled: ciId !== undefined && walked.data?.deferred === true,
+  });
+  const impact = wide.data === undefined ? walked : wide;
+  const prediction = walked.data?.deferred !== true || wide.data !== undefined ? undefined : wide.isError ? 'failed' : 'pending';
   const focusDetail = useQuery({ ...ciDetailQuery(ciId ?? '', asOf ?? null), enabled: ciId !== undefined });
 
   const graph = useMemo(
@@ -465,7 +473,7 @@ export function DependenciesView({
               </>
             )}
           </div>
-          <ImpactPanel locale={locale} result={impact.data} graph={graph} relationships={relationships} />
+          <ImpactPanel locale={locale} result={impact.data} graph={graph} relationships={relationships} prediction={prediction} />
         </div>
       )}
     </div>

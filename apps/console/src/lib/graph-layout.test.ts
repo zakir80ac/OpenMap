@@ -38,6 +38,7 @@ function ci(id: string, layer: (typeof CI_LAYERS)[number], type = 'host') {
 const result: ImpactResult = {
   root: ci('db', 'databases', 'database'),
   durationMs: 184,
+  deferred: false,
   nodes: [
     { ci: ci('app', 'applications', 'application'), depth: 1, predicted: 'degraded', path: ['db', 'app'] },
     { ci: ci('vm', 'virtualization', 'vm'), depth: 1, predicted: 'down', path: ['db', 'vm'] },

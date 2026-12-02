@@ -450,6 +450,8 @@ export interface ImpactResult {
   nodes: ImpactNode[];
   services: AffectedService[];
   durationMs: number;
+  /** ADR-083: the closure was too wide to predict inline; ask again with predictWide for the engine's states. */
+  deferred: boolean;
 }
 
 const AFFECTED_SERVICE_FIELDS = [
@@ -460,12 +462,12 @@ const AFFECTED_SERVICE_FIELDS = [
 ].join(' ');
 
 const IMPACT_QUERY = [
-  'query Impact($ciId: UUID!, $direction: Direction, $maxDepth: Int, $asOf: DateTime) {',
-  '  impact(ciId: $ciId, direction: $direction, maxDepth: $maxDepth, asOf: $asOf) {',
+  'query Impact($ciId: UUID!, $direction: Direction, $maxDepth: Int, $asOf: DateTime, $predictWide: Boolean) {',
+  '  impact(ciId: $ciId, direction: $direction, maxDepth: $maxDepth, asOf: $asOf, predictWide: $predictWide) {',
   '    root { ' + CI_SUMMARY_METRIC_FIELDS + ' }',
   '    nodes { ci { ' + CI_SUMMARY_FIELDS + ' } depth predicted path }',
   '    services { ' + AFFECTED_SERVICE_FIELDS + ' }',
-  '    durationMs',
+    '    durationMs deferred',
   '  }',
   '}',
 ].join('\n');
@@ -476,6 +478,8 @@ export interface ImpactInput {
   maxDepth: number;
   /** ISO timestamp for time travel; null means now. */
   asOf: string | null;
+  /** ADR-083: predict a closure of any size (the follow-up to a deferred result). */
+  predictWide?: boolean;
 }
 
 export function impactQuery(input: ImpactInput) {

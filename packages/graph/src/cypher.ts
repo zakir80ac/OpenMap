@@ -176,30 +176,63 @@ export type DependencyEdge = {
  * tenant from the other end, and a hint cannot follow a UNION), since a closure holds thousands of CIs.
  */
 export function dependencyEdgesQueries(tenantId: string, ids: readonly string[], asOf: string | null): Query[] {
+  return dependencyQueries(tenantId, { dependants: ids, services: ids, groups: ids }, asOf, (from, to, rel) => 'RETURN ' + from + '.id AS from, ' + to + '.id AS to, toLower(type(' + rel + ')) AS type, ' + to + '.type AS toType');
+}
+
+/**
+ * The CIs each of the three dependency reads starts from: every dependant for the impact edges, the business services for
+ * their parts (`part_of_service` points at a service), the content groups for their members.
+ */
+export interface DependencyReadIds {
+  dependants: readonly string[];
+  services: readonly string[];
+  groups: readonly string[];
+}
+
+/**
+ * REQ-DEP-001 REQ-PERF-002 (ADR-083) — the same three reads as `dependencyEdgesQueries`, one row per dependant:
+ * `{ from, deps }` where each dep is `[to, type, toType, toHealth]`, the target's live health riding along so a what-if
+ * needs no second read for the dependencies outside its closure. A wide closure (31k CIs, 171k edges on the scale
+ * estate) returns six times fewer records, and a caller reads it in id chunks side by side (`GRAPH.dependencyReadChunk`),
+ * each read starting only from the CIs it applies to.
+ */
+export function dependencyEdgeGroupsQueries(tenantId: string, ids: DependencyReadIds, asOf: string | null): Query[] {
+  return dependencyQueries(tenantId, ids, asOf, (from, to, rel) => 'RETURN ' + from + '.id AS from, collect([' + to + '.id, toLower(type(' + rel + ')), ' + to + '.type, ' + to + '.health]) AS deps');
+}
+
+/** One dependency of a `dependencyEdgeGroupsQueries` row: target id, relationship type (lower case), target type and health. */
+export type DependencyGroupEntry = [to: string, type: string, toType: string, toHealth: string | null];
+
+function dependencyQueries(
+  tenantId: string,
+  ids: DependencyReadIds,
+  asOf: string | null,
+  ret: (from: string, to: string, rel: string) => string,
+): Query[] {
   const impact = GRAPH.impactEdgeTypes.filter((t) => t !== SERVICE_EDGE).map((t) => relLabel(t)).join('|');
-  const params = { tenantId, ids: [...ids], asOf };
+  const base = { tenantId, asOf };
   return [
     {
       text:
         'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (x:Ci {id: cid})-[r:' + impact + ']->(y:Ci)\n' +
         'WHERE x.tenantId = $tenantId AND y.tenantId = $tenantId AND ' + temporal('r') + ' AND ' + temporal('y') +
         " AND (type(r) <> '" + relLabel(CONTAINS_EDGE) + "' OR x.type IN $containerTypes)\n" +
-        'RETURN x.id AS from, y.id AS to, toLower(type(r)) AS type, y.type AS toType',
-      params: { ...params, containerTypes: [...GRAPH.impactContainerTypes] },
+        ret('x', 'y', 'r'),
+      params: { ...base, ids: [...ids.dependants], containerTypes: [...GRAPH.impactContainerTypes] },
     },
     {
       text:
         'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (s:Ci {id: cid})<-[r:' + relLabel(SERVICE_EDGE) + ']-(y:Ci)\n' +
         'WHERE s.tenantId = $tenantId AND y.tenantId = $tenantId AND ' + temporal('r') + ' AND ' + temporal('y') + '\n' +
-        'RETURN s.id AS from, y.id AS to, toLower(type(r)) AS type, y.type AS toType',
-      params,
+        ret('s', 'y', 'r'),
+      params: { ...base, ids: [...ids.services] },
     },
     {
       text:
         'USING INDEX :Ci(id) UNWIND $ids AS cid MATCH (g:Ci {id: cid})<-[r:' + relLabel(MEMBER_EDGE) + ']-(m:Ci)\n' +
         'WHERE g.tenantId = $tenantId AND m.tenantId = $tenantId AND m.type IN $memberTypes AND g.type IN $groupTypes AND ' + temporal('r') + ' AND ' + temporal('m') + '\n' +
-        'RETURN g.id AS from, m.id AS to, toLower(type(r)) AS type, m.type AS toType',
-      params: { ...params, memberTypes: [...GRAPH.impactContentMemberTypes], groupTypes: [...GRAPH.impactContentGroupTypes] },
+        ret('g', 'm', 'r'),
+      params: { ...base, ids: [...ids.groups], memberTypes: [...GRAPH.impactContentMemberTypes], groupTypes: [...GRAPH.impactContentGroupTypes] },
     },
   ];
 }

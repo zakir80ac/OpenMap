@@ -1,7 +1,7 @@
 // REQ-BSM-003 — impact modelling use cases: save scenarios and run them through the BSM engine's
 // simulate() with service models, facts and live health loaded from the CMDB and the graph.
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { scenarioClosure, simulate, type ConditionSeverity } from '@openmap/bsm-engine';
+import { dependencyEdges, scenarioClosure, simulateWithStates, type ConditionSeverity, type ScenarioClosure, type SimulationWithStates } from '@openmap/bsm-engine';
 import { runbookMinutes, SCENARIO_KIND_SEVERITY } from '@openmap/contracts';
 import type { ImpactScenario, ImpactSimulation } from '@openmap/contracts';
 import { CI_REPOSITORY, type CiRepository } from '../ci/ci.repository.js';
@@ -66,23 +66,40 @@ export class ImpactService {
 
   /** The prediction and how many components the scenario reaches (its closure). */
   async predictWithReach(scenario: ImpactScenario): Promise<{ simulation: ImpactSimulation; reached: number }> {
+    const { simulation, closure } = await this.predictStates(scenario);
+    return { simulation, reached: closure.nodes.size };
+  }
+
+  /**
+   * The prediction, the closure it was computed over and every component's predicted state (ADR-083): the Dependencies
+   * screen draws the closure with these states, so it shows what the What-if and the assistant predict.
+   */
+  async predictStates(scenario: ImpactScenario, walked?: ScenarioClosure): Promise<SimulationWithStates & { closure: ScenarioClosure }> {
     const tenantId = scenario.tenantId;
     const severity = severityFor(scenario.kind);
     // The closure is walked once: it says which services and components the simulation touches, and simulate reuses it.
-    const closure = await scenarioClosure(this.graph.repo, scenario);
-    const closureIds = new Set<string>([...scenario.failedCiIds, ...closure.nodes.keys()]);
+    const closure = walked ?? (await this.closure(scenario));
+    // The closure's dependencies are read while the services' facts load (REQ-PERF-002, ADR-083): on a wide closure the
+    // read is the longest step.
+    const edgeRead = severity === 'at_risk' ? Promise.resolve([]) : dependencyEdges(this.graph.repo, tenantId, closure.nodes, scenario.options.at);
+    // Awaited below; a failure before then must not surface as an unhandled rejection.
+    edgeRead.catch(() => undefined);
     const services = (await this.cis.findByIds(tenantId, [...closure.serviceIds])).filter((c) => c.type === 'business_service');
     const models = await this.facts.modelsFor(tenantId, services.map((s) => s.id));
     const memberIds = [...models.values()].flatMap((m) => m.groups.flatMap((g) => g.memberCiIds));
-    const health = await this.facts.healthMap(tenantId, [...new Set([...closureIds, ...memberIds, ...services.map((s) => s.id)])]);
+    // Live health of the services and their model members only (REQ-PERF-002, ADR-083): every closure component takes
+    // the state the scenario gives it, so its live state would be read and thrown away (tens of thousands of ids on a
+    // wide closure); the dependencies outside the closure are read through loadHealth.
+    const health = await this.facts.healthMap(tenantId, [...new Set([...memberIds, ...services.map((s) => s.id)])]);
     const facts = await this.facts.factsFor(tenantId, services, health);
     // A scenario with a runbook recovers in the runbook's time (ADR-048); otherwise the slowest service recovery.
     const runbookEstimate = scenario.runbook === null ? null : runbookMinutes(scenario.runbook);
     const outageMinutes = runbookEstimate ?? Math.max(0, ...[...facts.values()].map((f) => f.recovery?.estimatedMinutes ?? 0));
     const loadHealth = (ids: readonly string[]) => this.facts.healthMap(tenantId, ids);
-    const result = await simulate(this.graph.repo, { scenario, severity, health, models, facts, outageMinutes, closure, loadHealth });
-    result.recommendations = recommendationsFor(result, models, scenario.runbook);
-    return { simulation: result, reached: closure.nodes.size };
+    const edges = await edgeRead;
+    const result = await simulateWithStates(this.graph.repo, { scenario, severity, health, models, facts, outageMinutes, closure, loadHealth, edges });
+    result.simulation.recommendations = recommendationsFor(result.simulation, models, scenario.runbook);
+    return { ...result, closure };
   }
 
   async runSimulation(tenantId: string, actor: string, scenarioId: string): Promise<ImpactSimulationView> {
@@ -101,7 +118,13 @@ export class ImpactService {
     return this.toView(tenantId, saved);
   }
 
-  private async toView(tenantId: string, sim: ImpactSimulation): Promise<ImpactSimulationView> {
+  /** What the scenario reaches: the upstream closure of its failed components, through a failed database's cluster. */
+  closure(scenario: ImpactScenario): Promise<ScenarioClosure> {
+    return scenarioClosure(this.graph.repo, scenario);
+  }
+
+  /** The simulation's services with their CIs, in the simulation's order (worst first). */
+  async serviceViews(tenantId: string, sim: ImpactSimulation): Promise<AffectedServiceView[]> {
     const cis = new Map((await this.cis.findByIds(tenantId, sim.services.map((s) => s.serviceCiId))).map((c) => [c.id, c]));
     const services: AffectedServiceView[] = [];
     for (const s of sim.services) {
@@ -109,6 +132,11 @@ export class ImpactService {
       if (!service) continue;
       services.push({ service, tier: s.tier, predicted: s.predicted, path: s.path, usersAffected: s.usersAffected, revenueAtRiskPerHour: s.revenueAtRiskPerHour, slaBudgetRemainingMinutes: s.slaBudgetRemainingMinutes, recovery: s.recovery });
     }
+    return services;
+  }
+
+  private async toView(tenantId: string, sim: ImpactSimulation): Promise<ImpactSimulationView> {
+    const services = await this.serviceViews(tenantId, sim);
     return {
       id: sim.id,
       scenarioId: sim.scenarioId,

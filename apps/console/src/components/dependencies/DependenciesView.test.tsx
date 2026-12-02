@@ -86,6 +86,7 @@ function ci(id: string, layer: (typeof CI_LAYERS)[number], type: string, display
 const impact = {
   root: { ...ci('db-1', 'databases', 'database', 'pg-core-01'), health: 'down' },
   durationMs: 184,
+  deferred: false,
   nodes: [
     {
       ci: ci('app-1', 'applications', 'application', 'app-ledger-02'),
@@ -116,6 +117,17 @@ const impact = {
       revenueAtRiskPerHour: { amount: 1400000, currency: 'SAR' },
       slaBudgetRemainingMinutes: 4.8,
       recovery: { description: 'promote replica', estimatedMinutes: 1 },
+    },
+    // ADR-083: a service the What-if engine predicts keeps running (its redundancy covers the loss) is counted apart.
+    {
+      service: ci('svc-2', 'applications', 'business_service', 'Card payments'),
+      tier: 2,
+      predicted: 'unaffected',
+      path: ['db-1', 'app-1', 'svc-2'],
+      usersAffected: 0,
+      revenueAtRiskPerHour: null,
+      slaBudgetRemainingMinutes: null,
+      recovery: null,
     },
   ],
 };
@@ -164,8 +176,15 @@ const detail = {
   },
 };
 
-function respond(body: { query: string }): unknown {
-  if (body.query.includes('query Impact(')) return { data: { impact } };
+/** ADR-083: when set, the walk comes back deferred (states at risk) and only predictWide returns the engine's states. */
+let deferWide = false;
+
+function respond(body: { query: string; variables?: { predictWide?: boolean } }): unknown {
+  if (body.query.includes('query Impact(')) {
+    if (!deferWide || body.variables?.predictWide === true) return { data: { impact } };
+    const atRisk = { ...impact, deferred: true, nodes: impact.nodes.map((n) => ({ ...n, predicted: 'at_risk' })), services: impact.services.map((s) => ({ ...s, predicted: 'at_risk' })) };
+    return { data: { impact: atRisk } };
+  }
   if (body.query.includes('query CiDetail(')) return { data: { ci: detail } };
   if (body.query.includes('query Search(')) return { data: { search: [] } };
   return { errors: [{ message: 'unexpected operation' }] };
@@ -179,7 +198,7 @@ beforeEach(() => {
     'fetch',
     vi.fn((_url: string, init?: RequestInit) => {
       const raw = typeof init?.body === 'string' ? init.body : '{}';
-      const body = JSON.parse(raw) as { query: string };
+      const body = JSON.parse(raw) as { query: string; variables?: { predictWide?: boolean } };
       return Promise.resolve(
         new Response(JSON.stringify(respond(body)), {
           status: 200,
@@ -196,6 +215,7 @@ afterEach(() => {
   router.push.mockReset();
   router.replace.mockReset();
   window.localStorage.clear();
+  deferWide = false;
 });
 
 describe('query-string helpers', () => {
@@ -267,6 +287,9 @@ describe.each(LOCALES)('DependenciesView in %s', (locale) => {
     expect(screen.getByText(translate(locale, 'dependencies.focusOn', { name: 'pg-core-01' }))).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Online banking' })).toBeTruthy();
     expect(screen.getByText(translate(locale, 'dependencies.panel.blastRadius'))).toBeTruthy();
+    // T-152 REQ-DEP-001 (ADR-083): only what the failure changes is listed; the spared service is counted apart.
+    expect(screen.queryByRole('link', { name: 'Card payments' })).toBeNull();
+    expect(screen.getByTestId('impact-spared').textContent).toContain(translate(locale, 'dependencies.panel.spared', { count: '' }).split(' ').slice(1, 3).join(' '));
     await waitFor(() => {
       expect(screen.getByText(translate(locale, 'relationship.runs_on'))).toBeTruthy();
     });
@@ -283,6 +306,27 @@ describe.each(LOCALES)('DependenciesView in %s', (locale) => {
     });
     expect(depth.options).toHaveLength(GRAPH.maxImpactDepth);
     expect(depth.value).toBe('4');
+  });
+
+  // T-152 REQ-DEP-001 REQ-PERF-002 (ADR-083): a closure too wide for the query budget is drawn first, then the What-if
+  // engine's states replace the at-risk ones.
+  it('asks again with predictWide when the walk comes back deferred, and shows the predicted states', async () => {
+    deferWide = true;
+    render(
+      <Providers locale={locale}>
+        <DependenciesView locale={locale} ciId="db-1" direction="upstream" depth={4} asOf={undefined} layout="lane" />
+      </Providers>,
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('link', { name: 'Online banking' })).toBeTruthy();
+    });
+    const row = screen.getByRole('link', { name: 'Online banking' }).closest('li');
+    await waitFor(() => {
+      expect(row?.textContent).toContain(translate(locale, 'impact.predicted.down'));
+    });
+    expect(screen.queryByTestId('impact-prediction')).toBeNull();
+    const calls = vi.mocked(fetch).mock.calls.map(([, init]) => JSON.parse(typeof init?.body === 'string' ? init.body : '{}') as { query: string; variables?: { predictWide?: boolean } });
+    expect(calls.filter((c) => c.query.includes('query Impact(')).map((c) => c.variables?.predictWide === true)).toEqual([false, true]);
   });
 
   it('hides a lane and bridges its nodes out of the layout when its chip is toggled', async () => {

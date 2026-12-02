@@ -7,11 +7,12 @@
 //   application whose only database cluster fails is down, not merely "unknown".
 // - A service with a redundancy model takes its groups' state over those component states, together with every
 //   dependency the model leaves out; a service without one takes the state its dependencies give it like any other.
-import { BSM } from '@openmap/constants';
+import { BSM, GRAPH } from '@openmap/constants';
 import type { ImpactScenario, ImpactSimulation } from '@openmap/contracts';
 import {
   contentGroupsQuery,
-  dependencyEdgesQueries,
+  dependencyEdgeGroupsQueries,
+  type DependencyGroupEntry,
   type GraphRepository,
   type ImpactNode,
 } from '@openmap/graph';
@@ -46,6 +47,8 @@ export interface SimulationInputs {
   closure?: ScenarioClosure;
   /** Reads the live health of dependencies outside the closure; without it they count as serving. */
   loadHealth?: (ids: readonly string[]) => Promise<ReadonlyMap<string, Health>>;
+  /** The closure's dependencies when the caller has already read them (dependencyEdges, ADR-083); read here otherwise. */
+  edges?: readonly DependencyEdge[];
 }
 
 /** What a scenario reaches: every component upstream of its failed ones, and the business services among them. */
@@ -113,6 +116,25 @@ export async function simulate(
   inputs: SimulationInputs,
   now: () => string = () => new Date().toISOString(),
 ): Promise<ImpactSimulation> {
+  return (await simulateWithStates(repo, inputs, now)).simulation;
+}
+
+/**
+ * The simulation and the state it gives every component (REQ-DEP-001, ADR-083): the Dependencies screen colours each
+ * node of the closure with it, so the map, the What-if and the assistant predict alike. A component outside the
+ * scenario's closure does not depend on a failed one, so the scenario leaves it unaffected.
+ */
+export interface SimulationWithStates {
+  simulation: ImpactSimulation;
+  /** The predicted state of a component under the scenario, in the vocabulary of the simulation's services. */
+  predictedOf: (ciId: string) => ImpactSimulation['services'][number]['predicted'];
+}
+
+export async function simulateWithStates(
+  repo: GraphRepository,
+  inputs: SimulationInputs,
+  now: () => string = () => new Date().toISOString(),
+): Promise<SimulationWithStates> {
   const started = Date.now();
   const { scenario, severity } = inputs;
   // Every dependency of a reached business service (its parts, and anything else it depends on).
@@ -127,18 +149,12 @@ export async function simulate(
     const roots = new Map<string, Health>(scenario.failedCiIds.map((id) => [id, severity]));
     if (!scenario.options.honourRedundancy) for (const id of closure.keys()) roots.set(id, severity);
     const ids = [...closure.keys()];
-    const edges =
-      ids.length === 0
-        ? []
-        : (
-            await Promise.all(
-              dependencyEdgesQueries(scenario.tenantId, ids, scenario.options.at).map((q) =>
-                readRows<DependencyEdge>(repo, q),
-              ),
-            )
-          ).flat();
-    // Live state of the dependencies the scenario does not reach (a cluster's other host), when the caller can read it.
-    let live: ReadonlyMap<string, Health> = inputs.health;
+    const edges = inputs.edges ?? (await dependencyEdges(repo, scenario.tenantId, closure, scenario.options.at));
+    // Live state of the dependencies the scenario does not reach (a cluster's other host): carried by the edge read, and
+    // read through the caller for any target it did not carry.
+    const carried = new Map<string, Health>();
+    for (const e of edges) if (e.toHealth !== undefined && e.toHealth !== null) carried.set(e.to, e.toHealth);
+    let live: ReadonlyMap<string, Health> = carried.size === 0 ? inputs.health : new Map([...carried, ...inputs.health]);
     const outside = [...new Set(edges.map((e) => e.to))].filter((id) => !live.has(id) && !closure.has(id));
     if (inputs.loadHealth && outside.length > 0)
       live = new Map([...live, ...(await inputs.loadHealth(outside))]);
@@ -199,7 +215,7 @@ export async function simulate(
     s.revenueAtRiskPerHour?.currency === currency ? s.revenueAtRiskPerHour.amount : 0;
   const revenue =
     down.reduce((a, s) => a + at(s), 0) + degraded.reduce((a, s) => a + at(s) * BSM.degradedRevenueFactor, 0);
-  return {
+  const simulation: ImpactSimulation = {
     id: cryptoId(),
     scenarioId: scenario.id,
     tenantId: scenario.tenantId,
@@ -225,6 +241,15 @@ export async function simulate(
     },
     recommendations: [],
   };
+  const failed = new Set(scenario.failedCiIds);
+  const byService = new Map(services.map((s) => [s.serviceCiId, s.predicted]));
+  const predictedOf = (ciId: string): ImpactSimulation['services'][number]['predicted'] => {
+    if (failed.has(ciId)) return predicted(direct, severity);
+    if (severity === 'at_risk') return closure.has(ciId) ? 'at_risk' : 'unaffected';
+    if (!scenario.options.honourRedundancy) return closure.has(ciId) ? predicted(severity, severity) : 'unaffected';
+    return byService.get(ciId) ?? (closure.has(ciId) ? predicted(stateOf(ciId), severity) : 'unaffected');
+  };
+  return { simulation, predictedOf };
 }
 
 function rank(p: ImpactSimulation['services'][number]['predicted']): number {
@@ -242,6 +267,57 @@ function partsOf(parts: Map<string, Set<string>>, serviceId: string): Set<string
     parts.set(serviceId, set);
   }
   return set;
+}
+
+/**
+ * Every dependency of the closure (dependencyEdgeGroupsQueries), read in id chunks side by side (ADR-083): a wide
+ * closure's single statement was the slowest step of a what-if.
+ */
+export async function dependencyEdges(
+  repo: GraphRepository,
+  tenantId: string,
+  closure: ReadonlyMap<string, ImpactNode>,
+  asOf: string | null,
+): Promise<DependencyEdge[]> {
+  if (closure.size === 0) return [];
+  const groupTypes = new Set<string>(GRAPH.impactContentGroupTypes);
+  const nodes = [...closure.values()];
+  const reads = dependencyEdgeGroupsQueries(
+    tenantId,
+    {
+      dependants: nodes.map((n) => n.ci.id),
+      services: nodes.filter((n) => n.ci.type === SERVICE_TYPE).map((n) => n.ci.id),
+      groups: nodes.filter((n) => groupTypes.has(n.ci.type)).map((n) => n.ci.id),
+    },
+    asOf,
+  );
+  const rows = await Promise.all(
+    reads.flatMap((q) =>
+      chunked(q.params['ids'] as string[]).map((ids) =>
+        readRows<{ from: string; deps: DependencyGroupEntry[] }>(repo, { text: q.text, params: { ...q.params, ids } }),
+      ),
+    ),
+  );
+  const edges: DependencyEdge[] = [];
+  for (const row of rows.flat())
+    for (const [to, type, toType, toHealth] of row.deps)
+      edges.push({ from: row.from, to, type, toType, toHealth: isHealth(toHealth) ? toHealth : null });
+  return edges;
+}
+
+/** Ids in chunks of at least GRAPH.dependencyReadChunk, at most GRAPH.dependencyReadParallelism of them. */
+function chunked(ids: readonly string[]): string[][] {
+  if (ids.length === 0) return [];
+  const size = Math.max(GRAPH.dependencyReadChunk, Math.ceil(ids.length / GRAPH.dependencyReadParallelism));
+  const chunks: string[][] = [];
+  for (let i = 0; i < ids.length; i += size) chunks.push(ids.slice(i, i + size));
+  return chunks;
+}
+
+const SERVICE_TYPE = 'business_service';
+
+function isHealth(h: string | null): h is Health {
+  return h !== null && (BSM.healthSeverity as readonly string[]).includes(h);
 }
 
 /** Rows of a read-only query; a repository without one (a test double) reads none. */

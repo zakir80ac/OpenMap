@@ -246,6 +246,29 @@ export const GRAPH = {
    * degraded at worst, never down (discovery records thousands of these, a monitoring agent's among them).
    */
   impactObservedTargetTypes: ['listening_service'] as const,
+  /**
+   * REQ-DEP-001 (ADR-083) — the unsaved scenario behind the Dependencies screen's impact panel: the focus CI fails, as a
+   * person's what-if would, so the map predicts what the What-if screen and the assistant predict. Recorded as asked by
+   * the dependency map; never saved.
+   */
+  impactPanelCondition: 'failed',
+  impactPanelOrigin: 'user',
+  impactPanelActor: 'dependencies',
+  /**
+   * REQ-PERF-002 (ADR-083) — the widest closure the impact query predicts inline. A wider one comes back with its walk
+   * and `deferred` set, and the panel asks again with `predictWide`: the engine's full prediction of the scale estate's
+   * widest closure (31,355 CIs, 171k dependency edges) took 1.1-1.4 s on its own and 3-5 s four at a time (measured
+   * 2026-12-02), past the 1 s budget, while closures up to a few thousand CIs predict in a few hundred milliseconds.
+   */
+  impactPanelInlineMaxNodes: 5_000,
+  /**
+   * REQ-PERF-002 (ADR-083) — a what-if reads its closure's dependencies in id chunks side by side: at least this many ids
+   * per chunk, and at most this many chunks. On the scale estate the widest closure (31,355 CIs, 171k edges) read in
+   * one statement took 1.0-1.1 s; eight chunks of grouped rows took 0.25-0.35 s (measured 2026-12-02). Small closures
+   * stay one statement.
+   */
+  dependencyReadChunk: 2_000,
+  dependencyReadParallelism: 8,
 } as const;
 
 /**
@@ -2591,7 +2614,7 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * `AssistantIntent.scenario` and `health`, the optional `askAssistant(simulationId)`, `ImpactSimulation.pathCis`,
    * enum `RecommendationKind` and `Recommendation.kind`/`subject`.
    */
-  graphql: '1.52.0',
+  graphql: '1.53.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.
