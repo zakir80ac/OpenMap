@@ -44,6 +44,8 @@ export const EVENT_TYPES = [
   'openmap.integration.credential.expiring',
   /** REQ-INT-009 (ADR-065): an operator asked for a test message on one notification integration (data.integrationId). */
   'openmap.integration.notification.test',
+  // REQ-UI-021 (ADR-078): a scheduled report export was stored; channels subscribed to it carry the link.
+  'openmap.report.exported',
   'openmap.security.alert.received',
   'openmap.security.response.executed',
   'openmap.asset.stage.changed',

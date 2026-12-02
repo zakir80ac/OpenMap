@@ -2,7 +2,55 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
-## Last session · 2026-11-15 (checkpoint 49: Lighthouse off the edge in CI; the twin renders in a worker)
+## Last session · 2026-12-02 (checkpoint 50: REQ-UI-021 standard reports and scheduled exports Done)
+
+### What changed
+
+- **REQ-UI-021 (Done, ADR-078): standard reports and scheduled exports.**
+  - **Catalogue** (`packages/contracts/src/reports.ts`). Eight reports:
+    - CI inventory, hardware inventory, rack capacity, software installs;
+    - with a window in days: warranties expiring, end of support, stale CIs, incidents.
+    - The column keys are the file header; the console translates the headings.
+  - **API** (`apps/api/src/reports`).
+    - Reports are computed from Postgres and the DCIM racks, in the caller's tenant.
+    - Downloads as CSV (BOM, CRLF) or XLSX: `GET /reports/:id/export`, beside `/export`, not REST v1.
+  - **Schedules.** A cadence (daily, weekly, monthly) at an hour UTC; `nextReportRun` is pure, so no cron library.
+    - The API loop claims due rows with a conditional update, so replicas never double-run.
+    - Each run stores its file under `REPORTS_DIR`, records a `report_runs` row and emits `openmap.report.exported`.
+    - Notification channels carry a link to `/reports`, not an attachment.
+    - Exports are pruned after 90 days.
+  - **Console.** The `/reports` screen in the Insight group: preview of the first 200 rows, CSV and Excel downloads,
+    the schedule form (operators), the schedules (run now, pause, delete) and the recent exports with their files.
+  - **Contracts.** GraphQL 1.49.0, event 0.13.0, migration 0053, the compose `reports` volume, and a Helm
+    `<release>-reports` claim (ReadWriteMany by default; `api.reportsStorage`, `api.reportsAccessMode`).
+  - **Tests.** T-664 contracts unit, T-665 integration, T-666 view (en, ar), T-667 e2e (en, ar).
+- **Dev host.**
+  - **Docker Desktop's DNS proxy is down.** Containers get `EAI_AGAIN` on every name; egress and `--dns 1.1.1.1`
+    work. The compose build therefore fails at corepack's pnpm download.
+  - The images were built with `docker buildx build --add-host` for registry.npmjs.org, deb.debian.org,
+    binaries.prisma.sh, fonts.googleapis.com and fonts.gstatic.com.
+  - Restarting Docker Desktop should clear it. It also runs the smartcity stack, so it was left for Syed.
+  - **A new event type needs the reconciler and bsm-engine rebuilt before anything emits it.** Both parse every
+    claimed envelope with `eventEnvelopeSchema`, so an old image rejects the new type and its batch stalls. All four
+    app images (api, console, reconciler, bsm-engine) were rebuilt and recreated this session.
+  - The Playwright browsers were missing from `%LOCALAPPDATA%\ms-playwright`; `pnpm exec playwright install chromium`
+    (from apps/console) restored them. Use `pnpm exec`, not `npx`, which resolves a newer Playwright.
+  - The `openmap_reports` volume was first created from an image without the directory (root-owned); it was empty,
+    so it was removed and re-created owned by `node`.
+
+### Next three
+
+1. REQ-UI-022: DOQL-style saved queries over the CMDB.
+2. REQ-UI-023: Insights+ BI.
+3. Sovereignty check (carried over): self-host the console fonts (`next/font/google` is an outbound call at build
+   time, and it is why this build needed two more host entries).
+
+### Questions for Syed
+
+- None open. When convenient, restart Docker Desktop (quit and start it, not "Reset to factory defaults") to bring
+  its DNS back.
+
+## Previous session · 2026-11-15 (checkpoint 49: Lighthouse off the edge in CI; the twin renders in a worker)
 
 Syed chose to render the twin in a worker (2026-11-14). CI is green end to end on run 43731924138 (0b812f7): verify,
 integration, perf, kind and e2e, including Lighthouse on the runner.

@@ -548,6 +548,8 @@ model Tenant {
   slaAssignments          ServiceSlaAssignment[]
   integrationConfigs      IntegrationConfig[]
   integrationDeliveries   IntegrationDelivery[]
+  reportSchedules         ReportSchedule[]
+  reportRuns              ReportRun[]
   securityAlerts          SecurityAlert[]
   monitoringAlerts        MonitoringAlert[]
   monitoringMappings      MonitoringSourceMapping[]
@@ -1763,6 +1765,62 @@ model IntegrationStatus {
   integration IntegrationConfig @relation(fields: [integrationId], references: [id], onDelete: Cascade)
 
   @@map("integration_statuses")
+}
+
+/// REQ-UI-021 (ADR-078) — a standard report run on a cadence (daily, weekly on a weekday, monthly on a day 1–28) at an
+/// hour UTC, its file stored and announced as openmap.report.exported.
+model ReportSchedule {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @db.Uuid
+  reportId   String
+  days       Int?
+  format     String
+  cadence    String
+  hourUtc    Int
+  dayOfWeek  Int?
+  dayOfMonth Int?
+  enabled    Boolean
+  nextRunAt  DateTime  @db.Timestamptz(3)
+  lastRunAt  DateTime? @db.Timestamptz(3)
+  lastStatus String?
+  lastError  String?
+  createdBy  String
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
+
+  tenant Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  runs   ReportRun[]
+
+  @@index([enabled, nextRunAt])
+  @@index([tenantId])
+  @@map("report_schedules")
+}
+
+/// REQ-UI-021 (ADR-078) — one report export: from a schedule or run by hand, its stored file (path under REPORTS_DIR),
+/// rows and bytes, or why it failed. Kept for REPORTS.retentionDays.
+model ReportRun {
+  id         String          @id @default(uuid()) @db.Uuid
+  tenantId   String          @db.Uuid
+  scheduleId String?         @db.Uuid
+  reportId   String
+  days       Int?
+  format     String
+  trigger    String
+  status     String
+  rows       Int?
+  bytes      Int?
+  path       String?
+  error      String?
+  startedAt  DateTime        @db.Timestamptz(3)
+  finishedAt DateTime?       @db.Timestamptz(3)
+  requestedBy String
+
+  tenant   Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  schedule ReportSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, startedAt])
+  @@index([scheduleId])
+  @@map("report_runs")
 }
 
 /// integrationDeliverySchema: every message to or from a remote system, for audit and replay.

@@ -104,7 +104,8 @@ services:
       KEYCLOAK_ADMIN_REALM: ${KEYCLOAK_ADMIN_REALM:-master}
       KEYCLOAK_ADMIN_CLIENT_ID: ${KEYCLOAK_ADMIN_CLIENT_ID:-admin-cli}
       KEYCLOAK_ADMIN_CLIENT_SECRET: ${KEYCLOAK_ADMIN_CLIENT_SECRET:-}
-    volumes: ["backups:/var/lib/openmap/backups:ro", "${PERF_RESULTS_HOST_DIR:-../../tools/perf/results}:/var/lib/openmap/perf-results:ro", "openbao-approle:/run/openmap/openbao:ro", "service-ca:/run/openmap/ca:ro"]
+    # REQ-UI-021 (ADR-078): stored report exports live on their own volume.
+    volumes: ["backups:/var/lib/openmap/backups:ro", "${PERF_RESULTS_HOST_DIR:-../../tools/perf/results}:/var/lib/openmap/perf-results:ro", "openbao-approle:/run/openmap/openbao:ro", "service-ca:/run/openmap/ca:ro", "reports:/var/lib/openmap/reports"]
     ports: ["${API_PORT:-4000}:4000"]
     depends_on: *app-depends
     healthcheck:
@@ -248,6 +249,7 @@ services:
 
 volumes:
   dns-lab-data:
+  reports:
   scheduler-pki:
   evidence:
   node-pki:

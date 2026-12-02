@@ -363,6 +363,7 @@ export const TIME = {
   secondsPerMinute: 60,
   msPerSecond: 1000,
   hoursPerDay: 24,
+  daysPerWeek: 7,
   msPerHour: 3_600_000,
   msPerDay: 86_400_000,
   microsecondsPerMillisecond: 1000,
@@ -508,6 +509,29 @@ export const POWER = {
  * so only the allowable floor is checked below). Inside the recommended range is normal, inside the allowable range a
  * warning, outside it critical.
  */
+/**
+ * REQ-UI-021 (ADR-078) — standard reports and scheduled exports. A preview shows the first rows on screen (the file
+ * carries every row); a day parameter is capped at ten years; monthly schedules run on days 1–28, which every month
+ * has; a stored export is kept for the retention window and then removed with its run.
+ */
+export const REPORTS = {
+  previewRows: 200,
+  maxDays: 3_650,
+  defaultWarrantyDays: 90,
+  defaultEndOfSupportDays: 180,
+  defaultStaleDays: 7,
+  defaultIncidentDays: 30,
+  maxDayOfMonth: 28,
+  retentionDays: 90,
+  runsListLimit: 50,
+  /** Due schedules taken per tick, so one tick never holds the API for long. */
+  schedulesPerTick: 10,
+  exportedEvent: 'openmap.report.exported',
+  xlsxSheetName: 'report',
+  /** Digits a schedule's hour is shown with (06:00 UTC). */
+  hourDigits: 2,
+} as const;
+
 export const ENVIRONMENT = {
   recommendedC: { min: 18, max: 27 },
   allowableC: { min: 15, max: 32 },
@@ -2431,8 +2455,12 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * `testIdentitySource`, `syncIdentitySource`, `removeIdentitySource`.
    * 1.48.0 (REQ-INT-017, ADR-075; allocated as 1.47.0, merged after REQ-INT-016): `ProtectionState`, `BackupCover`, `ProtectionService`, `CiProtection`,
    * `ProtectionGaps`; queries `ciProtection`, `protectionGaps`.
+   * 1.49.0 (REQ-UI-021, ADR-078): `ReportColumnType`, `ReportFormat`, `ReportCadence`, `ReportRunStatus`,
+   * `ReportTrigger`, `ReportColumn`, `ReportDays`, `ReportDefinition`, `ReportResult`, `ReportSchedule`, `ReportRun`,
+   * `ReportScheduleInput`; queries `reportCatalogue`, `runReport`, `reportSchedules`, `reportRuns`; mutations
+   * `upsertReportSchedule`, `deleteReportSchedule`, `runReportSchedule`.
    */
-  graphql: '1.48.0',
+  graphql: '1.49.0',
   /**
    * 0.4.0 (ADR-024): `openmap.bsm.sla.at_risk`. 0.5.0 (ADR-028): `openmap.assistant.query.failed`.
    * 0.6.0 (ADR-029): `openmap.dependency.derived`. 0.7.0 (REQ-CMDB-019, ADR-033): `openmap.asset.stock.low`.
@@ -2440,8 +2468,9 @@ export const CONTRACT_VERSIONS: Record<ContractName, string> = {
    * 0.10.0 (REQ-CMDB-014, ADR-037): `openmap.component.changed`.
    * 0.11.0 (REQ-CORE-021, ADR-059 consequences): `openmap.relationship.updated`.
    * 0.12.0 (REQ-INT-009, ADR-065): `openmap.integration.notification.test`.
+   * 0.13.0 (REQ-UI-021, ADR-078): `openmap.report.exported` (a scheduled report export was stored).
    */
-  event: '0.12.0',
+  event: '0.13.0',
   /** 1.0.0 (REQ-CORE-019, ADR-049): REST v1 from the route table (packages/contracts/src/rest.ts) and its OpenAPI 3.1 document.
    * 1.2.0 (REQ-INT-011, ADR-072): `/inventory/ansible`, `/inventory/salt`, `/inventory/puppet`,
    * `/inventory/puppet/nodes/{certname}`, `/inventory/chef`; a route may produce YAML (`produces`). */

@@ -12,6 +12,7 @@ import { AnomalyModule } from './anomaly/anomaly.module.js';
 import { CloudAdviceModule } from './cloud-advice/cloud-advice.module.js';
 import { DnsSyncModule } from './dns-sync/dns-sync.module.js';
 import { CablingModule } from './cabling/cabling.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 import { ClassificationModule } from './classification/classification.module.js';
 import { TelemetryModule } from './telemetry/telemetry.module.js';
 import { UtilisationModule } from './utilisation/utilisation.module.js';
@@ -101,6 +102,7 @@ import { TenantModule } from './tenant/tenant.module.js';
     CloudAdviceModule,
     DnsSyncModule,
     CablingModule,
+    ReportsModule,
     LifecycleModule,
     SaasModule,
     GraphQLModule.forRootAsync<MercuriusDriverConfig>({

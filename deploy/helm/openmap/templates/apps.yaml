@@ -34,6 +34,19 @@ spec:
           env: {{- include "openmap.appEnv" . | nindent 12 }}
           volumeMounts: {{- include "openmap.caMount" . | nindent 12 }}
       volumes: {{- include "openmap.caVolume" . | nindent 8 }}
+---
+# REQ-UI-021 (ADR-078) — stored report exports, shared by every API replica (ReadWriteMany by default).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "openmap.fullname" . }}-reports
+  labels: {{- include "openmap.componentLabels" (dict "root" . "component" "api") | nindent 4 }}
+spec:
+  accessModes: [{{ .Values.api.reportsAccessMode }}]
+  {{- with .Values.global.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: { requests: { storage: {{ .Values.api.reportsStorage }} } }
 {{- range $app := list
   (dict "component" "api" "replicas" .Values.api.replicas "port" .Values.api.port "resources" .Values.api.resources "extraEnv" (list (dict "name" "API_PORT" "value" (toString .Values.api.port))))
   (dict "component" "reconciler" "replicas" .Values.reconciler.replicas "port" .Values.reconciler.port "resources" .Values.reconciler.resources "extraEnv" list)
@@ -86,9 +99,16 @@ spec:
           volumeMounts:
             {{- include "openmap.caMount" $root | nindent 12 }}
             {{- include "openmap.vaultMount" $root | nindent 12 }}
+            {{- if eq $app.component "api" }}
+            - { name: reports, mountPath: /var/lib/openmap/reports }
+            {{- end }}
       volumes:
         {{- include "openmap.caVolume" $root | nindent 8 }}
         {{- include "openmap.vaultVolume" $root | nindent 8 }}
+        {{- if eq $app.component "api" }}
+        - name: reports
+          persistentVolumeClaim: { claimName: {{ include "openmap.fullname" $root }}-reports }
+        {{- end }}
 {{- if gt (int $app.port) 0 }}
 ---
 apiVersion: v1

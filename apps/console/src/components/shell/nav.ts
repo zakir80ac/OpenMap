@@ -63,6 +63,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { key: 'nav.utilisation', href: '/utilisation', icon: 'analytics' },
       { key: 'nav.lifecycle', href: '/lifecycle', icon: 'clock' },
       { key: 'nav.analytics', href: '/analytics', icon: 'analytics' },
+      // REQ-UI-021: standard reports and scheduled exports.
+      { key: 'nav.reports', href: '/reports', icon: 'contract' },
       { key: 'nav.anomalies', href: '/anomalies', icon: 'shield' },
       { key: 'nav.assistant', href: '/assistant', icon: 'assistant' },
     ],

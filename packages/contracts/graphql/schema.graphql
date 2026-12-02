@@ -1,4 +1,4 @@
-# REQ-CORE-006 — OpenMap GraphQL contract, version 1.48.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
+# REQ-CORE-006 — OpenMap GraphQL contract, version 1.49.0 (see docs/CONTRACTS.md). Checked by `pnpm contracts:check`.
 # Served by apps/api (Mercurius). Breaking changes require an ADR and a tracker row.
 
 scalar DateTime
@@ -2268,6 +2268,110 @@ type IntegrationDelivery {
 }
 # REQ-UI-017 (ADR-012) — what the console needs to embed the tenant's Superset dashboard: a guest token carrying
 # row-level security on tenant_id, the dashboard's embedded id and the Superset origin browsers reach.
+# REQ-UI-021 (ADR-078) — standard reports and scheduled exports.
+enum ReportColumnType {
+  text
+  number
+  date
+  datetime
+}
+
+enum ReportFormat {
+  csv
+  xlsx
+}
+
+enum ReportCadence {
+  daily
+  weekly
+  monthly
+}
+
+enum ReportRunStatus {
+  succeeded
+  failed
+}
+
+enum ReportTrigger {
+  schedule
+  manual
+}
+
+type ReportColumn {
+  key: String!
+  type: ReportColumnType!
+}
+
+"How far back or ahead a report looks, in days."
+type ReportDays {
+  default: Int!
+  min: Int!
+  max: Int!
+}
+
+type ReportDefinition {
+  id: String!
+  columns: [ReportColumn!]!
+  days: ReportDays
+}
+
+"A report computed now: its first rows (the export carries every row) and how many there are."
+type ReportResult {
+  reportId: String!
+  days: Int
+  generatedAt: DateTime!
+  columns: [ReportColumn!]!
+  "Each row is an array of values in column order (text, number, ISO date or instant, or null)."
+  rows: [JSON!]!
+  totalRows: Int!
+}
+
+type ReportSchedule {
+  id: UUID!
+  reportId: String!
+  days: Int
+  format: ReportFormat!
+  cadence: ReportCadence!
+  hourUtc: Int!
+  dayOfWeek: Int
+  dayOfMonth: Int
+  enabled: Boolean!
+  nextRunAt: DateTime!
+  lastRunAt: DateTime
+  lastStatus: ReportRunStatus
+  lastError: String
+  createdBy: String!
+}
+
+type ReportRun {
+  id: UUID!
+  scheduleId: UUID
+  reportId: String!
+  days: Int
+  format: ReportFormat!
+  trigger: ReportTrigger!
+  status: ReportRunStatus!
+  rows: Int
+  bytes: Int
+  error: String
+  startedAt: DateTime!
+  finishedAt: DateTime
+  requestedBy: String!
+  "The console path that downloads the stored file (GET with the bearer token); null when the run failed or its file was pruned."
+  downloadPath: String
+}
+
+input ReportScheduleInput {
+  reportId: String!
+  days: Int
+  format: ReportFormat!
+  cadence: ReportCadence!
+  hourUtc: Int!
+  dayOfWeek: Int
+  dayOfMonth: Int
+  enabled: Boolean!
+}
+
 type AnalyticsEmbed {
   supersetUrl: String!
   dashboardId: String!
@@ -3198,6 +3302,14 @@ type Query {
   "REQ-INT-012: alerts received from monitoring integrations; unresolvedOnly lists those no CI was found for."
   monitoringAlerts(status: MonitoringAlertStatus, unresolvedOnly: Boolean, first: Int = 100): MonitoringAlerts!
   analyticsEmbed: AnalyticsEmbed!
+  "REQ-UI-021: the standard reports, their columns and day parameter."
+  reportCatalogue: [ReportDefinition!]!
+  "REQ-UI-021: a standard report computed now (its first rows and total)."
+  runReport(reportId: String!, days: Int): ReportResult!
+  "REQ-UI-021: the tenant's scheduled exports."
+  reportSchedules: [ReportSchedule!]!
+  "REQ-UI-021: recent exports, newest first (of one schedule when given)."
+  reportRuns(scheduleId: UUID, limit: Int): [ReportRun!]!
   "REQ-PERF-005: the platform's own health over one of PLATFORM_HEALTH.windowsMinutes (administrators)."
   platformHealth(windowMinutes: Int): PlatformHealth!
   discoveryNodes: [DiscoveryNode!]!
@@ -3495,6 +3607,12 @@ input RcaInput {
 }
 
 type Mutation {
+  "REQ-UI-021: creates or updates a scheduled export (operators)."
+  upsertReportSchedule(id: UUID, input: ReportScheduleInput!): ReportSchedule!
+  "REQ-UI-021: deletes a scheduled export; its stored runs stay until they age out."
+  deleteReportSchedule(id: UUID!): Boolean!
+  "REQ-UI-021: runs a scheduled export now and stores its file."
+  runReportSchedule(id: UUID!): ReportRun!
   "REQ-CMDB-023 (ADR-039): refreshes the lifecycle catalogue; admin only, refused unless outbound calls are allowed."
   syncLifecycleCatalogue: LifecycleSyncResult!
   createDashboard(input: DashboardInput!): Dashboard!

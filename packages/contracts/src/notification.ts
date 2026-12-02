@@ -129,6 +129,7 @@ const PATHS: ReadonlyArray<readonly [string, (subject: string) => string]> = [
   ['openmap.dcim.', () => '/dcim'],
   ['openmap.impact.', () => '/impact'],
   ['openmap.dependency.', () => '/dependencies'],
+  ['openmap.report.', () => '/reports'],
 ];
 
 /** The console path (without locale) where the event's subject is seen. */

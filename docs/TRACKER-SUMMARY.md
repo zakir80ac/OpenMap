@@ -1,14 +1,14 @@
 # OpenMap tracker summary
 
-Generated 2026-11-15T16:31:36.821Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
+Generated 2026-12-02T09:10:05.936Z from `tracker/OpenMap-Tracker.xlsx`. Do not edit; run `pnpm tracker report`.
 
 | Status | Count |
 | --- | ---: |
-| Not started | 7 |
+| Not started | 6 |
 | In progress | 0 |
 | Blocked | 31 |
 | In review | 2 |
-| Done | 172 |
+| Done | 173 |
 | **Total** | **212** |
 
 ## By workstream
@@ -22,7 +22,7 @@ Generated 2026-11-15T16:31:36.821Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 | IPAM | 7 | 7 | 0 | 0 | 100% |
 | DCIM | 9 | 9 | 0 | 0 | 100% |
 | BSM | 8 | 8 | 0 | 0 | 100% |
-| UI | 37 | 34 | 0 | 0 | 92% |
+| UI | 37 | 35 | 0 | 0 | 95% |
 | AI | 8 | 8 | 0 | 0 | 100% |
 | INT | 19 | 13 | 0 | 2 | 68% |
 | QA | 5 | 4 | 0 | 1 | 80% |
@@ -68,7 +68,6 @@ Generated 2026-11-15T16:31:36.821Z from `tracker/OpenMap-Tracker.xlsx`. Do not e
 
 ## Next up
 
-- REQ-UI-021 [P1] Standard reports and scheduled exports
 - REQ-UI-022 [P1] DOQL (SQL over the data)
 - REQ-UI-023 [P1] Insights+ BI
 - REQ-INT-010 [P2] ITSM: ServiceNow, Jira Service Management, Freshservice, Zendesk, BMC Remedy, Cherwell

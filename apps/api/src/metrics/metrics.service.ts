@@ -147,6 +147,8 @@ export class MetricsService {
   readonly restRequests: Counter<'route' | 'status'>;
   readonly restDuration: Histogram<'route'>;
   readonly importRows: Counter<'outcome'>;
+  /** REQ-UI-021 (ADR-078): report exports stored, by report, trigger (schedule, manual, download) and status. */
+  readonly reportRuns: Counter<'report' | 'trigger' | 'status'>;
   readonly exportRows: Counter<'format'>;
   readonly inventoryExports: Counter<'tool'>;
   readonly inventoryNodes: Counter<'tool'>;
@@ -209,6 +211,7 @@ export class MetricsService {
       labelNames: ['outcome'],
       registers: [this.registry],
     });
+    this.reportRuns = new Counter({ name: 'openmap_report_runs_total', help: 'Report exports by report, trigger and status (REQ-UI-021)', labelNames: ['report', 'trigger', 'status'], registers: [this.registry] });
     this.exportRows = new Counter({
       name: EXPORT_ROWS_METRIC,
       help: 'CIs exported, by format',

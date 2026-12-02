@@ -201,6 +201,10 @@ export const envSchema = z.object({
   DNS_SYNC_INTERVAL_MS: z.coerce.number().int().min(0).default(30_000),
   /** REQ-IPAM-003: how often a zone kept in sync is transferred when no change is waiting. */
   DNS_PULL_INTERVAL_MS: z.coerce.number().int().positive().default(900_000),
+  /** REQ-UI-021 (ADR-078): where the API stores scheduled and manual report exports (kept REPORTS.retentionDays). */
+  REPORTS_DIR: z.string().min(1).default('/var/lib/openmap/reports'),
+  /** REQ-UI-021: how often the API looks for due report schedules; 0 turns scheduled exports off. */
+  REPORTS_SCHEDULE_INTERVAL_MS: z.coerce.number().int().min(0).default(60_000),
 });
 
 export type Env = z.infer<typeof envSchema>;
