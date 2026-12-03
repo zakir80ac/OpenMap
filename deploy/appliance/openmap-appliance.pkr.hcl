@@ -91,11 +91,13 @@ source "qemu" "openmap" {
     EOT
     "user-data" = templatefile(abspath("${path.root}/cloud-init.pkrtpl"), { user = var.build_user, password = var.build_password })
   }
-  cd_label         = "cidata"
-  ssh_username     = var.build_user
-  ssh_password     = var.build_password
-  ssh_timeout      = "30m"
-  shutdown_command = "sudo shutdown -P now"
+  cd_label     = "cidata"
+  ssh_username = var.build_user
+  ssh_password = var.build_password
+  ssh_timeout  = "30m"
+  # The build user is sealed here, not in install.sh: Packer still needs its sudo to power the VM off. sudo checks the
+  # user once, then one root shell locks and expires it, drops its sudoers entry and halts.
+  shutdown_command = "sudo sh -c 'usermod -L -e 1 ${var.build_user} && rm -f /etc/sudoers.d/90-cloud-init-users && shutdown -P now'"
 }
 
 build {
@@ -118,7 +120,7 @@ build {
 
   provisioner "shell" {
     execute_command  = "sudo -E sh -c '{{ .Vars }} {{ .Path }}'"
-    environment_vars = ["OPENMAP_VERSION=${var.openmap_version}", "OPENMAP_BUNDLE_DIR=/tmp/openmap-bundle", "OPENMAP_BUILD_USER=${var.build_user}"]
+    environment_vars = ["OPENMAP_VERSION=${var.openmap_version}", "OPENMAP_BUNDLE_DIR=/tmp/openmap-bundle"]
     script           = "${path.root}/install.sh"
   }
 

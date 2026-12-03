@@ -43,11 +43,8 @@ systemctl daemon-reload
 systemctl enable openmap-firstboot.service openmap.service
 
 log "clearing the build machine's identity"
-# The build user is locked and expired; the operator's own access comes from the hypervisor's cloud-init or console.
-if [ -n "${OPENMAP_BUILD_USER:-}" ]; then
-  usermod -L -e 1 "$OPENMAP_BUILD_USER" || true
-  rm -f "/etc/sudoers.d/90-cloud-init-users"
-fi
+# The build user is locked and expired by Packer's shutdown command, which still needs its sudo; the operator's own
+# access comes from the hypervisor's cloud-init or console.
 rm -f /etc/ssh/ssh_host_* /var/lib/openmap/firstboot.done
 truncate -s 0 /etc/machine-id
 cloud-init clean --logs || true
