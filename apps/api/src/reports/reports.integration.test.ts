@@ -14,6 +14,7 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import { REPORTS, TIME } from '@openmap/constants';
 import { createPrismaClient } from '@openmap/db';
 import { loadEnv } from '@openmap/config';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 const reportsDir = mkdtempSync(join(tmpdir(), 'openmap-reports-'));
 process.env['REPORTS_DIR'] = reportsDir;
@@ -73,7 +74,7 @@ describe('standard reports and scheduled exports (integration)', () => {
   }, TIMEOUT_MS);
 
   afterAll(async () => {
-    await prisma.outboxEvent.deleteMany({ where: { tenantId: { in: [tenantId, otherTenantId] } } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId: { in: [tenantId, otherTenantId] } } }));
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     if (app !== undefined) await app.close();
     await prisma.$disconnect();

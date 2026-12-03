@@ -5,6 +5,7 @@
 import { randomUUID } from 'node:crypto';
 import type { CiLayer, CiType, RelationshipType } from '@openmap/contracts';
 import type { Prisma, PrismaClient } from '@openmap/db';
+import { retryOnDeadlock } from '../../__tests__/deadlock.js';
 
 export const ESTATE = {
   site: 'RYD',
@@ -81,7 +82,7 @@ export async function createEstate(prisma: PrismaClient): Promise<Estate> {
 
 export async function dropEstate(prisma: PrismaClient, estate: Estate | undefined): Promise<void> {
   if (estate === undefined) return;
-  await prisma.outboxEvent.deleteMany({ where: { tenantId: estate.tenantId } });
+  await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId: estate.tenantId } }));
   await prisma.tenant.deleteMany({ where: { id: estate.tenantId } });
   await prisma.organization.deleteMany({ where: { id: estate.organizationId } });
 }

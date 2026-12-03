@@ -25,6 +25,7 @@ import { AppModule } from '../app.module.js';
 import { JWKS, realmUrl } from '../auth/jwks.provider.js';
 import { SIGNING_ALGORITHM } from '../auth/auth.service.js';
 import { SecretsService } from '../integrations/secrets.service.js';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 const stamp = Date.now().toString(36) + randomUUID().slice(0, 4);
 const FED_REALM = 'om-itest-fed-' + stamp;
@@ -336,7 +337,7 @@ describe('identity federation (integration)', () => {
       // The container was never started, or is already gone (--rm).
     }
     for (const ref of ['ldap', 'ldap-wrong', 'oidc']) await deleteSecret(SECRET_BASE + '/' + ref);
-    await prisma.outboxEvent.deleteMany({ where: { tenantId } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId } }));
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     if (app !== undefined) await app.close();
     await prisma.$disconnect();

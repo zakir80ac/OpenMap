@@ -10,6 +10,7 @@ import { loadEnv } from '@openmap/config';
 import { createPrismaClient } from '@openmap/db';
 import { AppModule } from '../app.module.js';
 import { DnsSyncService } from './dns-sync.service.js';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 process.env['IMPACT_VALIDATION_INTERVAL_MS'] = '0';
 process.env['ANOMALY_INTERVAL_MS'] = '0';
@@ -37,7 +38,7 @@ describe('dns sync settings and change requests (integration)', () => {
   }, TIMEOUT_MS);
 
   afterAll(async () => {
-    await prisma.outboxEvent.deleteMany({ where: { tenantId } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId } }));
     await prisma.organization.deleteMany({ where: { id: { in: [organizationId, otherOrganizationId] } } });
     if (app !== undefined) await app.close();
     await prisma.$disconnect();

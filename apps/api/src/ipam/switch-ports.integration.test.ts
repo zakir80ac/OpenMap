@@ -15,6 +15,7 @@ import { createPrismaClient } from '@openmap/db';
 import { AppModule } from '../app.module.js';
 import { ClickHouseService, clickhouseTime } from '../db/clickhouse.service.js';
 import { SwitchPortsService } from './switch-ports.service.js';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 process.env['IMPACT_VALIDATION_INTERVAL_MS'] = '0';
 process.env['ANOMALY_INTERVAL_MS'] = '0';
@@ -199,7 +200,7 @@ describe('switch ports (integration)', () => {
   }, TIMEOUT_MS);
 
   afterAll(async () => {
-    await prisma.outboxEvent.deleteMany({ where: { tenantId } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId } }));
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     if (app !== undefined) await app.close();
     await prisma.$disconnect();

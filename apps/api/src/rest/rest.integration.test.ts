@@ -19,6 +19,7 @@ import { JWKS, realmUrl } from '../auth/jwks.provider.js';
 import { SIGNING_ALGORITHM } from '../auth/auth.service.js';
 import { ROLES } from '../auth/roles.js';
 import { MetricsService } from '../metrics/metrics.service.js';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 process.env['IMPACT_VALIDATION_INTERVAL_MS'] = '0';
 const env = loadEnv();
@@ -73,7 +74,7 @@ describe('REST v1 and the SDK (integration)', () => {
   }, TIMEOUT_MS);
 
   afterAll(async () => {
-    await prisma.outboxEvent.deleteMany({ where: { tenantId: ownTenant } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId: ownTenant } }));
     await prisma.tenant.deleteMany({ where: { id: ownTenant } });
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     if (app !== undefined) await app.close();

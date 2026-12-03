@@ -13,6 +13,7 @@ import { DOQL } from '@openmap/constants';
 import { DOQL_VIEW_NAMES, DOQL_VIEWS, doqlIdentifier } from '@openmap/contracts';
 import { createPrismaClient } from '@openmap/db';
 import { loadEnv } from '@openmap/config';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 process.env['REPORTS_SCHEDULE_INTERVAL_MS'] = '0';
 process.env['IMPACT_VALIDATION_INTERVAL_MS'] = '0';
@@ -69,7 +70,7 @@ describe('DOQL (integration)', () => {
       await ch.command('doql.itest.cleanup', 'DROP DATABASE IF EXISTS ' + doqlIdentifier(t));
     }
     await ch.command('doql.itest.cleanup', "DELETE FROM " + ch.database + ".ci_history WHERE tenant_id IN ('" + tenantA + "', '" + tenantB + "')");
-    await prisma.outboxEvent.deleteMany({ where: { tenantId: { in: [tenantA, tenantB] } } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId: { in: [tenantA, tenantB] } } }));
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     if (app !== undefined) await app.close();
     await prisma.$disconnect();

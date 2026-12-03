@@ -22,6 +22,7 @@ import { SIGNING_ALGORITHM } from '../auth/auth.service.js';
 import { ROLES } from '../auth/roles.js';
 import { MetricsService, PROTECTION_METRIC } from '../metrics/metrics.service.js';
 import { ProtectionService } from './protection.service.js';
+import { retryOnDeadlock } from '../__tests__/deadlock.js';
 
 process.env['IMPACT_VALIDATION_INTERVAL_MS'] = '0';
 process.env['ANOMALY_INTERVAL_MS'] = '0';
@@ -177,7 +178,7 @@ describe('backup protection (integration)', () => {
   afterAll(async () => {
     await graph.purgeTenant(tenantId);
     await graph.close();
-    await prisma.outboxEvent.deleteMany({ where: { tenantId } });
+    await retryOnDeadlock(() => prisma.outboxEvent.deleteMany({ where: { tenantId } }));
     await prisma.relationship.deleteMany({ where: { tenantId } });
     await prisma.ci.deleteMany({ where: { tenantId } });
     await prisma.organization.deleteMany({ where: { id: organizationId } });
