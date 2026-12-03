@@ -104,10 +104,12 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           mkdir -p "$RUNNER_TEMP/appliance-report"
-          cp "$WORK"/boot/report.txt "$WORK"/boot/services.txt "$WORK"/boot/diagnostics.txt "$RUNNER_TEMP/appliance-report/" 2>/dev/null || true
+          cp "$WORK"/boot/report.txt "$WORK"/boot/services.txt "$WORK"/boot/diagnostics.txt "$WORK"/boot/serial.txt "$RUNNER_TEMP/appliance-report/" 2>/dev/null || true
           [ -f "$WORK/boot/diagnostics.txt" ] && cp "$WORK/boot/diagnostics.txt" "$RUNNER_TEMP/reported/diagnostics.log" || true
+          [ -s "$WORK/boot/serial.txt" ] && cp "$WORK/boot/serial.txt" "$RUNNER_TEMP/reported/serial.log" || true
       - uses: ./.github/actions/report-failure
         if: failure()
+        with: { tail-lines: "60" }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: appliance-report, path: "${{ runner.temp }}/appliance-report", if-no-files-found: ignore }

@@ -74,21 +74,29 @@ qemu-system-x86_64 -enable-kvm -cpu host -m "$memory" -smp "$cpus" \
   -display none -serial "file:$work/serial.log" -daemonize -pidfile "$work/qemu.pid"
 trap 'kill "$(cat "$work/qemu.pid")" 2>/dev/null || true' EXIT
 
-vm() {
-  ssh -q -i "$work/operator" -p "$ssh_port" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-    -o ConnectTimeout="$probe_s" -o BatchMode=yes operator@"$loopback" "$@"
+# ssh to the operator account; extra client options (-q, -v) come first.
+operator_ssh() {
+  ssh -i "$work/operator" -p "$ssh_port" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+    -o ConnectTimeout="$probe_s" -o BatchMode=yes "$@"
 }
+vm() { operator_ssh -q operator@"$loopback" "$@"; }
 compose() { vm "sudo sh -c 'cd /opt/openmap && set -a && . ./appliance.env && set +a && docker compose $compose_files $*'"; }
 
 diagnose() {
   log "diagnostics"
+  # Each probe may fail (that is often why we are here): none of them may end the script before the rest are written.
+  set +e
   {
+    echo "== serial console"; tail -n 80 "$work/serial.log" 2>/dev/null
+    echo "== ssh"; operator_ssh -v operator@"$loopback" true 2>&1 | tail -n 15
     echo "== units"; vm 'sudo systemctl --no-pager status openmap-firstboot.service openmap.service' 2>&1 | tail -n 40
     echo "== journal"; vm 'sudo journalctl --no-pager -u openmap-firstboot.service -u openmap.service' 2>&1 | tail -n 60
     echo "== compose ps"; compose "ps -a --format $ps_format" 2>&1
     echo "== compose logs"; compose "logs --no-color --tail 20" 2>&1 | tail -n 200
-    echo "== serial console"; tail -n 60 "$work/serial.log" 2>/dev/null
-  } | tee "$work/diagnostics.txt"
+  } > "$work/diagnostics.txt"
+  # The boot's own story, for when SSH is what failed: cloud-init, sshd and the units, as the serial console told it.
+  grep -aiE 'cloud-init|ci-info|ssh|openmap|failed|error' "$work/serial.log" 2>/dev/null | tail -n 60 > "$work/serial.txt"
+  set -e
 }
 
 log "waiting for the API to be ready"
@@ -102,6 +110,19 @@ until curl -sf -m "$probe_s" -o /dev/null "http://$loopback:$api_port/readyz"; d
   sleep "$poll_s"
 done
 record PASS "API ready (GET /readyz)"
+
+log "waiting for SSH to the operator account (the hypervisor's cloud-init key)"
+until vm true; do
+  if [ "$(date +%s)" -gt "$deadline" ]; then
+    reason=$(operator_ssh operator@"$loopback" true 2>&1 | tail -n 1 || true)
+    keys=$(ssh-keyscan -T "$probe_s" -p "$ssh_port" "$loopback" 2>/dev/null | awk '{print $2}' | sort -u | tr '\n' ' ' || true)
+    record FAIL "SSH to the operator account: ${reason:-no answer}; host keys offered: ${keys:-none}"
+    diagnose
+    exit 1
+  fi
+  sleep "$poll_s"
+done
+record PASS "SSH to the operator account set by the hypervisor's cloud-init"
 
 log "waiting for every service to settle"
 states=""
@@ -143,8 +164,13 @@ done
 mode=$(vm 'sudo stat -c %a /opt/openmap/.env' || true)
 [ "$mode" = 600 ] && record PASS ".env mode 600" || record FAIL ".env mode $mode"
 
-if vm "curl -s -m $probe_s -o /dev/null https://download.docker.com"; then record FAIL "the VM reached the internet (it should have no route)"
-else record PASS "no outside network from the VM: every image came from the appliance"; fi
+# curl's own exit code, from inside the VM: 0 is a reached internet; ssh failing (255) proves nothing either way.
+reach=$(vm "curl -s -m $probe_s -o /dev/null https://download.docker.com; echo \$?" || true)
+case "$reach" in
+  0) record FAIL "the VM reached the internet (it should have no route)" ;;
+  ''|*[!0-9]*) record FAIL "outside network probe did not run in the VM" ;;
+  *) record PASS "no outside network from the VM (curl exit $reach): every image came from the appliance" ;;
+esac
 
 if [ "$failed" -ne 0 ]; then diagnose; exit 1; fi
 log "appliance boot check passed"
