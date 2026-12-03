@@ -5,7 +5,7 @@
 // (docs/evidence/assistant-conversations.md).
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { isLocale, translate, type Locale } from '@openmap/i18n';
+import { isLocale, translate, type Locale, type MessageKey } from '@openmap/i18n';
 import { signIn } from './auth';
 
 const ANSWER_TIMEOUT_MS = 120_000;
@@ -123,7 +123,7 @@ test('Assistant: health is read from the live state and dependants walk upstream
 // the model: end of support from the lifecycle catalogue, vulnerabilities as the Vulnerabilities screen counts them,
 // warranties from the asset register, a CI's record from the CMDB and a rack's power as the sum of its PDUs. Each is
 // asked in one conversation; the understood intent and the evidence name what was read.
-const ESTATE_QUESTIONS: ReadonlyArray<{ intent: string; evidence: string; question: Record<Locale, string> }> = [
+const ESTATE_QUESTIONS: ReadonlyArray<{ intent: MessageKey; evidence: string; question: Record<Locale, string> }> = [
   {
     intent: 'assistant.intent.end_of_life',
     evidence: 'LifecycleService',
