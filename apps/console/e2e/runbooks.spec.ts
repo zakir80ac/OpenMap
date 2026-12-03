@@ -51,7 +51,9 @@ test('a runbook is written, attached to a scenario and leads its recommendations
   await scenario.getByRole('button', { name: translate(locale, 'impact.saved.run') }).click();
   const result = page.getByRole('region', { name: translate(locale, 'impact.step.result') });
   await expect(result).toBeVisible({ timeout: MODEL_TIMEOUT_MS });
-  await expect(page.getByText('Follow runbook ' + code, { exact: false }).first()).toBeVisible({ timeout: MODEL_TIMEOUT_MS });
+  // Worded in the reader's language from its kind and subject (ADR-082).
+  const leads = translate(locale, 'impact.recommendation.runbook.title', { subject: code + ': Database failover' });
+  await expect(page.getByText(leads, { exact: false }).first()).toBeVisible({ timeout: MODEL_TIMEOUT_MS });
   await expect(page.getByRole('alert').filter({ hasText: translate(locale, 'common.error') })).toHaveCount(0);
   await panel.scrollIntoViewIfNeeded();
   await page.screenshot({ path: screenshotsDir + 'runbooks-' + locale + '.png', fullPage: true });

@@ -7,6 +7,9 @@ image:
 
 api:
   replicas: 1
+  # One replica on one node: the local-path provisioner of kind and minikube offers ReadWriteOnce only.
+  reportsStorage: 1Gi
+  reportsAccessMode: ReadWriteOnce
   resources:
     requests: { cpu: 100m, memory: 256Mi }
     limits: { cpu: "2", memory: 1Gi }
