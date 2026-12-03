@@ -2,6 +2,21 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Side session · 2026-12-03 (Analytics charts fail cross-site, ADR-086; REQ-UI-017, REQ-UI-023)
+
+- **What was broken** (Syed, screenshot on `127.0.0.1:3000/en/analytics`): every chart showed "Unexpected error".
+  The console embeds Superset from `localhost:8088`, a different site, so the frame gets no Superset session cookie
+  (`SameSite=Lax`). Flask-WTF then rejected each `POST /api/v1/chart/data` with "The CSRF session token is missing".
+  It worked from `localhost:3000` (same site), which is where ADR-085 was checked.
+- **What changed** (d2b7cf3): `superset_config.py` wraps Flask-WTF's `csrf_protect` through `FLASK_APP_MUTATOR`, so a
+  request carrying the guest-token header skips the cookie-bound check. Cookie sessions are still checked. Superset
+  refuses to start if the hook is missing.
+- **Test:** T-675 walks every dashboard from `PUBLIC_CONSOLE_URL` and from `PUBLIC_CONSOLE_ALIAS_URL`. It fails on
+  Superset's own chart alerts (`role="alert"`) and on failed chart queries; the old Ant Design alert selector missed
+  them. Without the fix it fails (five charts); with it, en and ar pass. `PUBLIC_CONSOLE_ALIAS_URL` is in
+  `.env.example`; add it to an existing `deploy/compose/.env`.
+- **Deploy:** restart `superset`.
+
 ## Side session · 2026-12-03 (Analytics dashboards show real figures, ADR-085; REQ-UI-017, REQ-UI-023, REQ-UI-031)
 
 - **What was broken** (Syed: "superset dashboards are broken"). They loaded and T-675 passed, but:
