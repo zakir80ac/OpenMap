@@ -60,16 +60,25 @@ jobs:
           df -h "$WORK"
 
       - name: Build the appliance image
+        env:
+          PACKER_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
           password=$(openssl rand -hex 16)
           echo "::add-mask::$password"
-          packer init deploy/appliance
+          # packer init fetches the QEMU plugin through GitHub's API: with the job's token it is not rate-limited as
+          # an anonymous caller; retried, and logged so a failure is reported.
+          for attempt in 1 2 3; do
+            packer init deploy/appliance > "$RUNNER_TEMP/reported/packer.log" 2>&1 && break
+            cat "$RUNNER_TEMP/reported/packer.log"
+            [ "$attempt" = 3 ] && exit 1
+            sleep 20
+          done
           # The VMDK and VHDX conversions are skipped (convert_images=false): the qcow2 is what boots here.
           packer build -color=false \
             -var "openmap_version=$OPENMAP_VERSION" -var "bundle_dir=$WORK/bundle" -var "build_password=$password" \
             -var "output_dir=$WORK/image" -var convert_images=false -var "memory_mb=$VM_MEMORY_MB" -var "cpus=$(nproc)" \
-            deploy/appliance 2>&1 | tee "$RUNNER_TEMP/reported/packer.log"
+            deploy/appliance 2>&1 | tee -a "$RUNNER_TEMP/reported/packer.log"
           rm -rf "$WORK/bundle"
           ls -lh "$WORK/image"
 
