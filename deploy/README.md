@@ -228,15 +228,29 @@ Values written before field encryption stay readable. Encrypt them once with
 2. Build the image:
    `packer init deploy/appliance && packer build -var openmap_version=<version> -var bundle_dir=<dir> -var build_password=<random> deploy/appliance`.
    This produces `openmap-<version>.qcow2`, plus `.vmdk` (VMware, for an OVA) and `.vhdx` (Hyper-V).
+   `-except=convert` skips the two conversions when only the qcow2 is needed.
+3. Check it boots: `deploy/appliance/boot-check.sh <output>/openmap-<version>.qcow2`.
+   - It boots the image on a throwaway overlay with no outside network; only the forwarded ports reach it.
+   - It checks the API is ready, every service is up and the console answers.
+   - It checks Keycloak's issuer is the public address, first boot regenerated every secret and `.env` is mode 600.
+   - It checks the VM cannot reach the internet.
+
+   The `appliance` workflow does all three on a GitHub runner with KVM whenever the appliance or the bundle changes,
+   and weekly.
 
 The image carries Docker, every image already loaded, and two units:
 
-- **`openmap-firstboot.service`** runs once, before the first start. It gives this VM its own random passwords and keys
-  in `/opt/openmap/.env` (mode 0600) and sets the public URLs to the VM's address (or `OPENMAP_PUBLIC_HOST`). It writes
-  the generated administrator credentials to `/root/openmap-credentials.txt`: store them and delete the file.
+- **`openmap-firstboot.service`** runs once, before the first start.
+  - It gives this VM its own random passwords and keys in `/opt/openmap/.env` (mode 0600).
+  - It sets the public URLs to the VM's first address. To use another name or address, write
+    `OPENMAP_PUBLIC_HOST=<name>` to `/etc/openmap/firstboot.env` from the hypervisor's cloud-init user-data before
+    the first boot: for example the DNS name operators use, or the address of a NAT in front of the VM.
+  - It writes the generated administrator credentials to `/root/openmap-credentials.txt`: store them and delete the
+    file.
 - **`openmap.service`** starts the air-gapped compose stack on every boot.
 
-The build user is locked before the image is sealed.
+The build user is locked before the image is sealed. Operator access comes from the hypervisor: a cloud-init seed
+with an SSH key (as `boot-check.sh` does), or the VM console.
 
 ## Backup and restore (REQ-INT-019, ADR-066)
 

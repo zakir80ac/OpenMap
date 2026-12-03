@@ -1,13 +1,17 @@
 # REQ-INT-018 — generates the appliance's own secrets and public address once, before the stack's first start.
 [Unit]
 Description=OpenMap appliance first boot (secrets and public address)
-After=network-online.target
+# After cloud-init's configuration stage, so a firstboot.env written from the hypervisor's user-data is in place.
+After=network-online.target cloud-config.target
 Wants=network-online.target
 Before=openmap.service
 ConditionPathExists=!/var/lib/openmap/firstboot.done
 
 [Service]
 Type=oneshot
+# Optional: OPENMAP_PUBLIC_HOST (the DNS name or address operators reach the appliance by, when it is not the VM's
+# first address, e.g. behind NAT) and the port variables the script reads.
+EnvironmentFile=-/etc/openmap/firstboot.env
 ExecStart=/opt/openmap/openmap-firstboot.sh
 RemainAfterExit=yes
 

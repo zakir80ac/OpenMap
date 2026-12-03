@@ -111,7 +111,9 @@ build {
     script           = "${path.root}/install.sh"
   }
 
+  # Named so a build that needs only the qcow2 can skip the conversions: packer build -except=convert ...
   post-processor "shell-local" {
+    name = "convert"
     inline = [
       "qemu-img convert -O vmdk -o subformat=streamOptimized ${var.output_dir}/openmap-${var.openmap_version}.qcow2 ${var.output_dir}/openmap-${var.openmap_version}.vmdk",
       "qemu-img convert -O vhdx ${var.output_dir}/openmap-${var.openmap_version}.qcow2 ${var.output_dir}/openmap-${var.openmap_version}.vhdx",
