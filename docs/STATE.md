@@ -2,6 +2,31 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Side session · 2026-12-03 (Analytics dashboards show real figures, ADR-085; REQ-UI-017, REQ-UI-023, REQ-UI-031)
+
+- **What was broken** (Syed: "superset dashboards are broken"). They loaded and T-675 passed, but:
+  - discovery runs said "No results": nothing wrote ClickHouse `discovery_runs`;
+  - the SLA budget read N/A and the score 0 for every service;
+  - the CI and health charts drew spikes;
+  - the audit pie had 78 slices;
+  - labels and table text were invisible: the Superset theme's `grayscale.dark1/dark2` were near-black.
+- **What changed:**
+  - The reconciler copies the run that a job completion or failure names from Postgres `collector_runs` into
+    `discovery_runs` (`apps/reconciler/src/worker/discovery-runs.ts`).
+    `pnpm --filter @openmap/reconciler backfill-discovery-runs` copied the 2,715 runs already recorded on the dev stack.
+  - `openmap_service_health` now holds time in each state per UTC day. The service dashboard ranks availability and
+    hours down; the SLA budget stays on the SLA screen, and no tenant has an SLA assigned.
+  - `openmap_layer_counts` is the estate's size per day by layer (90 days).
+  - Events are daily and top 10; audit actions are a top-10 table; pies have outside labels and no legend. Superset 4.1
+    draws ECharts legend text in a fixed `#333` the theme cannot reach, so the time charts' legends stay dim.
+  - Theme greys inverted for dark surfaces; table stripes and cell bars are restyled.
+  - Provisioning now updates an existing dataset's SQL and refreshes its columns, and detaches charts a spec no
+    longer names.
+- **Tests:** T-691 (reconciler unit), T-674 (datasets integration), T-673 (specs). The dashboards were checked in the
+  console against the dev stack.
+- **Deploy notes:** rebuild `openmap/api:dev` and `openmap/reconciler:dev`, restart `superset` for the theme, and run the
+  backfill once per existing install.
+
 ## Side session · 2026-12-02 (ADR-084: assistant skills for end of support, CVEs, warranties, records; rack power)
 
 Closes the assistant gaps ADR-082 §7 left open (REQ-AI-007).
