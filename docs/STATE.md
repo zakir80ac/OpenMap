@@ -2,6 +2,19 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Side session · 2026-12-03 (DOQL screen removed, ADR-087; REQ-UI-022)
+
+- Syed: "dont see a need for DOQL to be there in the webUI". The console's `/doql` screen and its navigation entry,
+  components, query hooks, CSV helper, `doql.*` messages and UI-only `DOQL` constants are gone (9213941).
+  `/<locale>/doql` is a 404.
+- DOQL itself stays (ADR-079): per-tenant ClickHouse views, saved queries, GraphQL operations and REST
+  `POST /api/v1/doql`; Settings › API still lists the route. Ad hoc SQL in a browser is Superset SQL Lab.
+- T-671 is now an API e2e (en, ar pass); the screen's unit test T-670 is retired. `pnpm tracker set REQ-xxx
+  --remove-tests T-n` takes a retired test off a requirement.
+- Deploy: rebuild `openmap/console:dev` (done on the dev stack).
+- Pre-existing, not from this change: `apps/console/e2e/assistant.spec.ts:168` fails `tsc` (a `string` passed where an
+  i18n key is expected), since 31c64a6.
+
 ## Side session · 2026-12-03 (Analytics charts fail cross-site, ADR-086; REQ-UI-017, REQ-UI-023)
 
 - **What was broken** (Syed, screenshot on `127.0.0.1:3000/en/analytics`): every chart showed "Unexpected error".
