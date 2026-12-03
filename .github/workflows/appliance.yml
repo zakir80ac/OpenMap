@@ -65,10 +65,10 @@ jobs:
           password=$(openssl rand -hex 16)
           echo "::add-mask::$password"
           packer init deploy/appliance
-          # The VMDK and VHDX conversions are skipped: the qcow2 is what boots here.
-          packer build -color=false -except=convert \
+          # The VMDK and VHDX conversions are skipped (convert_images=false): the qcow2 is what boots here.
+          packer build -color=false \
             -var "openmap_version=$OPENMAP_VERSION" -var "bundle_dir=$WORK/bundle" -var "build_password=$password" \
-            -var "output_dir=$WORK/image" -var "memory_mb=$VM_MEMORY_MB" -var "cpus=$(nproc)" \
+            -var "output_dir=$WORK/image" -var convert_images=false -var "memory_mb=$VM_MEMORY_MB" -var "cpus=$(nproc)" \
             deploy/appliance 2>&1 | tee "$RUNNER_TEMP/reported/packer.log"
           rm -rf "$WORK/bundle"
           ls -lh "$WORK/image"

@@ -228,7 +228,7 @@ Values written before field encryption stay readable. Encrypt them once with
 2. Build the image:
    `packer init deploy/appliance && packer build -var openmap_version=<version> -var bundle_dir=<dir> -var build_password=<random> deploy/appliance`.
    This produces `openmap-<version>.qcow2`, plus `.vmdk` (VMware, for an OVA) and `.vhdx` (Hyper-V).
-   `-except=convert` skips the two conversions when only the qcow2 is needed.
+   `-var convert_images=false` skips the two conversions when only the qcow2 is needed.
 3. Check it boots: `deploy/appliance/boot-check.sh <output>/openmap-<version>.qcow2`.
    - It boots the image on a throwaway overlay with no outside network; only the forwarded ports reach it.
    - It checks the API is ready, every service is up and the console answers.

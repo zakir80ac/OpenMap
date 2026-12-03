@@ -49,6 +49,12 @@ variable "cpus" {
   default = 8
 }
 
+variable "convert_images" {
+  type        = bool
+  description = "Also write the VMDK (VMware, for an OVA) and VHDX (Hyper-V) copies; false keeps the qcow2 only."
+  default     = true
+}
+
 variable "output_dir" {
   type    = string
   default = "dist/appliance"
@@ -83,7 +89,7 @@ source "qemu" "openmap" {
       instance-id: openmap-build
       local-hostname: openmap
     EOT
-    "user-data" = templatefile("${path.root}/cloud-init.pkrtpl", { user = var.build_user, password = var.build_password })
+    "user-data" = templatefile(abspath("${path.root}/cloud-init.pkrtpl"), { user = var.build_user, password = var.build_password })
   }
   cd_label         = "cidata"
   ssh_username     = var.build_user
@@ -111,12 +117,10 @@ build {
     script           = "${path.root}/install.sh"
   }
 
-  # Named so a build that needs only the qcow2 can skip the conversions: packer build -except=convert ...
   post-processor "shell-local" {
-    name = "convert"
-    inline = [
+    inline = var.convert_images ? [
       "qemu-img convert -O vmdk -o subformat=streamOptimized ${var.output_dir}/openmap-${var.openmap_version}.qcow2 ${var.output_dir}/openmap-${var.openmap_version}.vmdk",
       "qemu-img convert -O vhdx ${var.output_dir}/openmap-${var.openmap_version}.qcow2 ${var.output_dir}/openmap-${var.openmap_version}.vhdx",
-    ]
+    ] : ["echo qcow2 only: conversions skipped"]
   }
 }
