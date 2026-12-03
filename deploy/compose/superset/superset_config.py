@@ -29,6 +29,30 @@ TALISMAN_ENABLED = False
 WTF_CSRF_ENABLED = True
 WTF_CSRF_EXEMPT_LIST = ["superset.views.core.log", "superset.security.api.guest_token"]
 ENABLE_PROXY_FIX = True
+
+
+# ADR-086: the embedded dashboard is a cross-site frame whenever the console and Superset are different sites (a console
+# opened on 127.0.0.1 embedding localhost, or two registrable domains). The browser then withholds Superset's session
+# cookie inside the frame, so Flask-WTF finds no CSRF session token and rejects every chart query ("Unexpected error").
+# A guest request authenticates with the guest-token header, which a cross-site form cannot set without a CORS preflight
+# Superset does not grant, so the header itself is the CSRF defence for those requests. Cookie sessions keep the check.
+def FLASK_APP_MUTATOR(app):
+    from flask import request
+
+    header = app.config["GUEST_TOKEN_HEADER_NAME"]
+    hooks = app.before_request_funcs.setdefault(None, [])
+    for index, hook in enumerate(hooks):
+        if getattr(hook, "__name__", "") == "csrf_protect":
+
+            def csrf_protect_unless_guest(check=hook):
+                if request.headers.get(header):
+                    return None
+                return check()
+
+            hooks[index] = csrf_protect_unless_guest
+            return
+    raise RuntimeError("ADR-086: Flask-WTF csrf_protect hook not found; the embedded dashboard would fail cross-site")
+
 LANGUAGES = {"en": {"flag": "us", "name": "English"}, "ar": {"flag": "sa", "name": "Arabic"}}
 BABEL_DEFAULT_LOCALE = "en"
 
