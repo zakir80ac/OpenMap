@@ -3,7 +3,7 @@
 // by ADR number and contract name, so a later record replaces an earlier one instead of adding a second row.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { componentSchema, decisionSchema, contractRowSchema, type Component, type ContractRow, type Decision } from './model.js';
+import { componentSchema, decisionSchema, contractRowSchema, type Component, type ContractRow, type Decision, type TrackerData } from './model.js';
 
 /** How many header lines of an ADR carry its title, status and date (a long status wraps onto the next line). */
 const ADR_HEADER_LINES = 6;
@@ -129,4 +129,17 @@ export function upsertComponent(rows: Component[], row: Component): Component[] 
 export function readAdrHeader(repoRoot: string, link: string, adr: string): ReturnType<typeof parseAdrHeader> | undefined {
   const path = join(repoRoot, link);
   return existsSync(path) ? parseAdrHeader(adr, readFileSync(path, 'utf8')) : undefined;
+}
+
+/**
+ * Takes retired tests off a requirement (`tracker set REQ-xxx --remove-tests T-1,T-2`, ADR-087): each id leaves the row's
+ * test IDs and the Tests row's covered requirements, and a Tests row that then covers nothing is dropped.
+ */
+export function removeTests(data: Pick<TrackerData, 'requirements' | 'tests'>, reqId: string, ids: string[]): void {
+  const row = data.requirements.find((r) => r.id === reqId);
+  if (row === undefined) throw new Error('unknown requirement ' + reqId);
+  const gone = new Set(ids);
+  row.testIds = row.testIds.filter((t) => !gone.has(t));
+  for (const test of data.tests) if (gone.has(test.id)) test.covers = test.covers.filter((r) => r !== reqId);
+  data.tests = data.tests.filter((t) => !gone.has(t.id) || t.covers.length > 0);
 }

@@ -128,7 +128,7 @@ Legend for **Parity**: `=` same capability, `+` OpenMap goes further, `~` same o
 | Device42 feature | OpenMap | Parity | WS |
 | --- | --- | --- | --- |
 | Standard reports and scheduled exports | Superset dashboards and schedules | = | UI |
-| DOQL (SQL over the data) | Superset SQL Lab over ClickHouse views; GraphQL | ~ | UI |
+| DOQL (SQL over the data) | GraphQL and REST over per-tenant ClickHouse views (no console screen, ADR-087); Superset SQL Lab | ~ | UI |
 | Insights+ BI | embedded Superset, row-level filters per tenant | = | UI |
 | Webhooks and notifications (email, Slack, Teams, PagerDuty) | event schema, outbox subscribers, tenant-enabled sinks | = | INT |
 | AI assistant over the graph (NL to Cypher, explain impact, anomaly rules) | `apps/assistant` with local LLM | + | AI |

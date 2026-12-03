@@ -6,7 +6,7 @@ import { PRIORITIES, REQ_STATUSES, REPO_PATHS, WORKSTREAMS, GUARD_HEADER_LINES, 
 import { readWorkbook, writeWorkbook, workbookExists } from './workbook.js';
 import { loadSeeds, materialise, nextId, seedComponents, seedContracts, seedDecisions, seedRisks } from './seed.js';
 import { today, type Requirement, type TrackerData } from './model.js';
-import { adrFile, componentRow, contractRow, decisionRow, readAdrHeader, upsertComponent, upsertContract, upsertDecision } from './records.js';
+import { adrFile, componentRow, contractRow, decisionRow, readAdrHeader, removeTests, upsertComponent, upsertContract, upsertDecision } from './records.js';
 
 const repoRoot = resolve(process.cwd(), '..', '..');
 const trackerPath = join(repoRoot, REPO_PATHS.tracker);
@@ -142,7 +142,7 @@ async function cmdAdd(flags: Flags): Promise<void> {
 
 async function cmdSet(positional: string[], flags: Flags): Promise<void> {
   const id = positional[0];
-  if (!id) fail('usage: tracker set REQ-xxx --status ... [--owner] [--tests] [--evidence] [--notes]');
+  if (!id) fail('usage: tracker set REQ-xxx --status ... [--owner] [--tests] [--remove-tests] [--evidence] [--notes]');
   const data = await load();
   const row = data.requirements.find((r) => r.id === id);
   if (!row) fail('unknown requirement ' + id);
@@ -155,6 +155,8 @@ async function cmdSet(positional: string[], flags: Flags): Promise<void> {
   if (owner !== undefined) row.owner = owner;
   const tests = str(flags, 'tests');
   if (tests !== undefined) row.testIds = [...new Set([...row.testIds, ...tests.split(',').map((s) => s.trim()).filter(Boolean)])];
+  const retired = str(flags, 'remove-tests');
+  if (retired !== undefined) removeTests(data, id, retired.split(',').map((s) => s.trim()).filter(Boolean));
   const evidence = str(flags, 'evidence');
   if (evidence !== undefined) row.evidence = row.evidence ? row.evidence + '; ' + evidence : evidence;
   const notes = str(flags, 'notes');

@@ -610,13 +610,6 @@ export const DOQL = {
   /** Message the HMAC deriving a tenant's DOQL password signs, before the tenant id. */
   passwordContext: 'openmap-doql:',
   savedQueriesLimit: 200,
-  /** The query the DOQL editor opens with: the tenant's CIs counted by layer and type. */
-  starterQuery: 'SELECT layer, type, count() AS cis\nFROM cis\nGROUP BY layer, type\nORDER BY cis DESC',
-  /** The CSV a DOQL result downloads as. */
-  csvMediaType: 'text/csv;charset=utf-8',
-  csvFileName: 'doql.csv',
-  /** Text rows the DOQL editor shows before it scrolls. */
-  editorRows: 10,
 } as const;
 
 export const ENVIRONMENT = {

@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { REPO_PATHS } from '@openmap/constants';
 import { describe, expect, it } from 'vitest';
-import { adrFile, componentRow, contractRow, decisionRow, parseAdrHeader, upsertComponent, upsertContract, upsertDecision } from './records.js';
-import type { ContractRow, Decision } from './model.js';
+import { adrFile, componentRow, contractRow, decisionRow, parseAdrHeader, removeTests, upsertComponent, upsertContract, upsertDecision } from './records.js';
+import type { ContractRow, Decision, Requirement, TestRow } from './model.js';
 
 const repoRoot = resolve(process.cwd(), '..', '..');
 const adrDir = join(repoRoot, REPO_PATHS.adrDir);
@@ -69,5 +69,24 @@ describe('components (T-583)', () => {
     expect(() => componentRow({ name: 'x', layer: 'l', version: '1', licence: 'MIT', runsAs: 'daemon', airGap: 'Y' }, undefined)).toThrow(/runsAs/u);
     const lib = componentRow({ name: '@peculiar/x509', layer: 'Node PKI', version: '1.12.3', licence: 'MIT', runsAs: 'library', airGap: 'Y' }, undefined);
     expect(upsertComponent([pg], lib).map((r) => r.name)).toEqual(['PostgreSQL', '@peculiar/x509']);
+  });
+});
+
+describe('tracker retired tests', () => {
+  const requirement = (id: string, testIds: string[]): Requirement =>
+    ({ id, testIds }) as Pick<Requirement, 'id' | 'testIds'> as Requirement;
+  const test = (id: string, covers: string[]): TestRow => ({ id, type: 'unit', covers, lastRun: today, result: 'Pass', durationMs: 0 });
+
+  it('takes a retired test off the requirement and drops its Tests row once it covers nothing', () => {
+    const data = {
+      requirements: [requirement('REQ-UI-022', ['T-669', 'T-670', 'T-671']), requirement('REQ-UI-023', ['T-670'])],
+      tests: [test('T-669', ['REQ-UI-022']), test('T-670', ['REQ-UI-022', 'REQ-UI-023']), test('T-671', ['REQ-UI-022'])],
+    };
+    removeTests(data, 'REQ-UI-022', ['T-670']);
+    expect(data.requirements[0]?.testIds).toEqual(['T-669', 'T-671']);
+    expect(data.tests.find((t) => t.id === 'T-670')?.covers).toEqual(['REQ-UI-023']);
+    removeTests(data, 'REQ-UI-023', ['T-670']);
+    expect(data.tests.map((t) => t.id)).toEqual(['T-669', 'T-671']);
+    expect(() => { removeTests(data, 'REQ-UI-999', ['T-1']); }).toThrow('unknown requirement REQ-UI-999');
   });
 });
