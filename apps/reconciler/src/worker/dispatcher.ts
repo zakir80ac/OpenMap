@@ -27,6 +27,7 @@ import type {
   GraphRelationshipRetirement,
   GraphRepository,
 } from '@openmap/graph';
+import { runIdsFromEvents, runLookupFromPostgres, type RunLookup } from './discovery-runs.js';
 import { labelRacks, rackLookupFromPostgres, type RackLookup } from './rack-labels.js';
 
 export type OutboxTarget = 'memgraph' | 'clickhouse' | 'meilisearch' | 'websocket' | 'bsm';
@@ -153,6 +154,7 @@ async function deliverClickHouse(
   events: readonly EventEnvelope[],
   sequences: ReadonlyMap<string, bigint>,
   racks: RackLookup,
+  runs: RunLookup,
 ): Promise<void> {
   const insert = (table: string, values: readonly object[]): Promise<unknown> =>
     ch.insert({
@@ -227,6 +229,12 @@ async function deliverClickHouse(
   if (metricRows.length) inserts.push(insert(database + '.metrics', metricRows));
   const healthRows = events.map(healthRowFromEvent).filter((r): r is HealthRow => r !== null);
   if (healthRows.length) inserts.push(insert(database + '.service_health_history', healthRows));
+  // ADR-085: a finished discovery job's run, recorded in Postgres by the scheduler, becomes a discovery_runs row.
+  const runIds = runIdsFromEvents(events);
+  if (runIds.length) {
+    const runRows = await runs(runIds);
+    if (runRows.length) inserts.push(insert(database + '.discovery_runs', runRows));
+  }
   // REQ-CORE-020: the tables are written side by side; a large batch goes in synchronously instead of waiting for an
   // async-insert flush (ClickHouse was the slowest target once the graph writes were pipelined).
   await Promise.all(inserts);
@@ -472,6 +480,16 @@ async function claim(prisma: PrismaClient, options: DispatchOptions): Promise<Cl
 const processDispatcherId = createDispatcherId();
 /** One rack lookup (and its cache) per Prisma client, so a dispatcher's ticks share it. */
 const rackLookups = new WeakMap<PrismaClient, RackLookup>();
+const runLookups = new WeakMap<PrismaClient, RunLookup>();
+
+function runsOf(prisma: PrismaClient): RunLookup {
+  let lookup = runLookups.get(prisma);
+  if (lookup === undefined) {
+    lookup = runLookupFromPostgres(prisma);
+    runLookups.set(prisma, lookup);
+  }
+  return lookup;
+}
 
 function racksOf(prisma: PrismaClient): RackLookup {
   let lookup = rackLookups.get(prisma);
@@ -532,7 +550,7 @@ export async function dispatchOnce(
   await Promise.all([
     attempt('memgraph', () => deliverMemgraph(sinks.graph, pendingFor('memgraph'), sequences)),
     attempt('clickhouse', () =>
-      deliverClickHouse(sinks.clickhouse, database, pendingFor('clickhouse'), sequences, racksOf(prisma)),
+      deliverClickHouse(sinks.clickhouse, database, pendingFor('clickhouse'), sequences, racksOf(prisma), runsOf(prisma)),
     ),
     attempt('meilisearch', async () => {
       for (const [tenantId, cis] of byTenant) await sinks.search.indexCis(tenantId, cis);

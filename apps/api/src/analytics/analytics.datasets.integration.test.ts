@@ -21,6 +21,7 @@ const HOST_CPU = 40;
 const RACK_WATTS = 1200;
 const SUBNET_PEAK = 70;
 const SLA_LEFT = 12;
+const DOWN_SECONDS = 3_600;
 let app: NestFastifyApplication;
 
 function ci(tenantId: string, type: string, layer: string, name: string): Record<string, unknown> & { ci_id: string } {
@@ -53,8 +54,11 @@ describe('Insights+ datasets (integration)', () => {
       sample(tenantA, subnet.ci_id, 'ipam.subnet.utilisation_percent', SUBNET_PEAK, { cidr: '10.9.0.0/24', vrf: 'global' }),
       sample(tenantB, hostB.ci_id, 'host.cpu.utilisation_percent', HOST_CPU),
     ]);
+    // ADR-085: an hour down, then degraded until now; each change carries how long the service stayed in it.
+    const degradedAt = new Date();
     await ch.insert('service_health_history', [
-      { tenant_id: tenantA, service_ci_id: service.ci_id, health: 'degraded', score: 0.5, cause_ci_id: null, sla_budget_remaining_minutes: SLA_LEFT, ts: clickhouseTime(new Date()) },
+      { tenant_id: tenantA, service_ci_id: service.ci_id, health: 'down', score: 0, cause_ci_id: null, sla_budget_remaining_minutes: null, ts: clickhouseTime(new Date(degradedAt.getTime() - DOWN_SECONDS * 1000)) },
+      { tenant_id: tenantA, service_ci_id: service.ci_id, health: 'degraded', score: 0.5, cause_ci_id: null, sla_budget_remaining_minutes: SLA_LEFT, ts: clickhouseTime(degradedAt) },
     ]);
   }, TIMEOUT_MS);
 
@@ -87,7 +91,22 @@ describe('Insights+ datasets (integration)', () => {
     expect(await rows('openmap_host_cpu', tenantA)).toEqual([expect.objectContaining({ host: 'bi-host-a', utilisation: HOST_CPU })]);
     expect(await rows('openmap_rack_power', tenantA)).toEqual([expect.objectContaining({ rack: 'BI-RACK-A', pdu: 'BI-PDU-1', watts: RACK_WATTS })]);
     expect(await rows('openmap_subnet_utilisation', tenantA)).toEqual([expect.objectContaining({ cidr: '10.9.0.0/24', utilisation_max: SUBNET_PEAK })]);
-    expect(await rows('openmap_service_health', tenantA)).toEqual([expect.objectContaining({ service: 'BI Payments', health: 'degraded', sla_budget_remaining_minutes: SLA_LEFT })]);
+    const health = await rows('openmap_service_health', tenantA);
+    // The hour down is one row, or two when it straddles midnight; Int64 comes back from ClickHouse's JSON as a string.
+    const down = health.filter((r) => r['health'] === 'down');
+    expect(down.every((r) => r['service'] === 'BI Payments')).toBe(true);
+    expect(down.reduce((sum, r) => sum + Number(r['seconds']), 0)).toBe(DOWN_SECONDS);
+    expect(health.find((r) => r['health'] === 'degraded')).toEqual(expect.objectContaining({ service: 'BI Payments', sla_budget_remaining_minutes: SLA_LEFT }));
     expect(await rows('openmap_service_health', tenantB)).toEqual([]);
+  }, TIMEOUT_MS);
+
+  it('counts the estate alive each day by layer (ADR-085)', async () => {
+    const today = (await rows('openmap_layer_counts', tenantA)).map((r) => ({ layer: r['layer'], cis: Number(r['cis']) }));
+    expect(today.sort((a, b) => String(a.layer).localeCompare(String(b.layer)))).toEqual([
+      { layer: 'dc', cis: 1 },
+      { layer: 'hardware', cis: 1 },
+      { layer: 'network_security', cis: 1 },
+      { layer: 'services', cis: 1 },
+    ]);
   }, TIMEOUT_MS);
 });

@@ -1213,6 +1213,17 @@ export const ANALYTICS = {
   /** Series a ranked time chart shows (the busiest subnets, racks), and rows a ranked table shows. */
   topSeries: 10,
   topRows: 25,
+  /**
+   * ADR-085: days back the estate-size chart counts the CIs alive at the end of each day (CIs by layer over time). Each
+   * CI contributes one row per day it was alive, so the window bounds the query: 90 days of the 550k-CI scale estate.
+   */
+  estateHistoryDays: 90,
+  /** ADR-085: seconds per hour, for the service charts that sum the time spent in each health state into hours. */
+  secondsPerHour: 3_600,
+  /** ADR-085: availability is the share of time a service was not down, on a percent scale. */
+  percentScale: 100,
+  /** ADR-085: collector runs per page when the reconciler copies runs recorded before it wrote discovery_runs. */
+  discoveryRunBackfillPage: 5_000,
   /** Superset role the guest token assumes; the provisioner grants it Gamma's permissions once. */
   guestRole: 'OpenMapEmbedded',
   templateRole: 'Gamma',
@@ -1259,6 +1270,9 @@ export const ANALYTICS = {
     cardShadow: '0 24px 48px -12px rgba(0,0,0,0.55)',
     hoverBorder: 'rgba(34,211,238,0.35)',
     fontFamily: "'Sora', 'Inter', system-ui, sans-serif",
+    /** ADR-085: every other table row, and the bars behind table figures (the cyan accent, faint). */
+    stripe: 'rgba(255,255,255,0.03)',
+    cellBar: 'rgba(34,211,238,0.18)',
   },
 } as const;
 

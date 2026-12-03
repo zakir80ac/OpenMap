@@ -48,7 +48,10 @@ THEME_OVERRIDES = {
     "colors": {
         "primary": {"base": "#22D3EE", "dark1": "#06B6D4", "dark2": "#0E7490", "light1": "#67E8F9", "light2": "#A5F3FC", "light3": "#CFFAFE", "light4": "#ECFEFF", "light5": "#F0FDFF"},
         "secondary": {"base": "#8B5CF6", "dark1": "#7C3AED", "dark2": "#6D28D9", "light1": "#A78BFA", "light2": "#C4B5FD", "light3": "#DDD6FE", "light4": "#EDE9FE", "light5": "#F5F3FF"},
-        "grayscale": {"base": "#9AA4B8", "dark1": "#5B6578", "dark2": "#070A12", "light1": "#C3CAD9", "light2": "#1A2235", "light3": "#121828", "light4": "#0D1322", "light5": "#0A0F1C"},
+        # ADR-085: Superset draws text in dark1 (axis labels, secondary) and dark2 (pie labels, table text, primary) and fills
+        # surfaces with light1..light5. On the dark Horizon surfaces the "dark" greys are the light text colours (the
+        # console's text and secondary tokens) and the "light" ones the dark surfaces; the reverse left labels invisible.
+        "grayscale": {"base": "#9AA4B8", "dark1": "#C3CAD9", "dark2": "#E6EAF2", "light1": "#2A3346", "light2": "#1A2235", "light3": "#121828", "light4": "#0D1322", "light5": "#0A0F1C"},
         "error": {"base": "#FB5B7A", "dark1": "#E11D48", "dark2": "#BE123C", "light1": "#FDA4AF", "light2": "#FECDD3"},
         "warning": {"base": "#F5B82E", "dark1": "#D97706", "dark2": "#B45309", "light1": "#FCD34D", "light2": "#FDE68A"},
         "success": {"base": "#2DD4A0", "dark1": "#059669", "dark2": "#047857", "light1": "#6EE7B7", "light2": "#A7F3D0"},

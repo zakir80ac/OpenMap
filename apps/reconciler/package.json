@@ -23,6 +23,7 @@
     "replay-history": "tsx src/replay-history.ts",
     "adm": "tsx src/adm.ts",
     "reproject": "tsx src/reproject.ts",
+    "backfill-discovery-runs": "tsx src/backfill-discovery-runs.ts",
     "encrypt-fields": "tsx src/encrypt-fields.ts"
   },
   "dependencies": {

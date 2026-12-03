@@ -52,12 +52,30 @@ export interface DashboardSpec {
 }
 
 const sqlMetric = (expression: string, label: string): Record<string, unknown> => ({ expressionType: 'SQL', sqlExpression: expression, label, hasCustomLabel: true, aggregate: null, column: null, optionName: 'metric_' + label.toLowerCase().replace(/\W+/g, '_') });
+/** ADR-085: hours spent in a state (openmap_service_health.seconds), and the share of time a service was not down. */
+const serviceHours = (): Record<string, unknown> => sqlMetric('SUM(seconds) / ' + String(ANALYTICS.secondsPerHour), 'Hours');
+const hoursDown = (): Record<string, unknown> => sqlMetric("sumIf(seconds, health = 'down') / " + String(ANALYTICS.secondsPerHour), 'Hours down');
+const availability = (): Record<string, unknown> =>
+  sqlMetric(String(ANALYTICS.percentScale) + " * sumIf(seconds, health != 'down') / nullIf(sum(seconds), 0)", 'Availability %');
 const timeFilter = (column: string): Record<string, unknown> => ({ clause: 'WHERE', expressionType: 'SIMPLE', subject: column, operator: 'TEMPORAL_RANGE', comparator: UNFILTERED_TIME_RANGE, filterOptionName: 'filter_' + column });
 
 /** Datasets over the ClickHouse analytics tables (packages/db/clickhouse/0001_init.sql). Every one carries tenant_id. */
 export function datasetSpecs(database: string): DatasetSpec[] {
   return [
-    { name: 'openmap_layer_counts', table: null, sql: 'SELECT tenant_id, day, layer, uniqMerge(cis) AS cis FROM ' + database + '.layer_counts_daily GROUP BY tenant_id, day, layer' },
+    // ADR-085: the estate's size each day, by layer — every CI counted on each day from its first version to its retirement
+    // (today while it is current), over the last ANALYTICS.estateHistoryDays. It used to count the CIs that got a new
+    // version that day, which drew the synthetic estate's load day as one spike and nothing after.
+    {
+      name: 'openmap_layer_counts',
+      table: null,
+      sql:
+        'SELECT tenant_id, day, layer, count() AS cis FROM (' +
+        "SELECT tenant_id, layer, greatest(born, today() - " + String(ANALYTICS.estateHistoryDays) + ') AS first_day, gone FROM (' +
+        'SELECT tenant_id, ci_id, argMax(layer, valid_from) AS layer, toDate(min(valid_from)) AS born, ' +
+        'if(countIf(valid_to IS NULL) > 0, today(), toDate(max(valid_to))) AS gone FROM ' + database + '.ci_history FINAL GROUP BY tenant_id, ci_id)) ' +
+        'ARRAY JOIN arrayMap(i -> addDays(first_day, i), range(toUInt32(greatest(dateDiff(\'day\', first_day, gone) + 1, 0)))) AS day ' +
+        'GROUP BY tenant_id, day, layer',
+    },
     { name: 'discovery_runs', table: 'discovery_runs', sql: null },
     { name: 'service_health_history', table: 'service_health_history', sql: null },
     { name: 'audit_log', table: 'audit_log', sql: null },
@@ -88,12 +106,20 @@ export function datasetSpecs(database: string): DatasetSpec[] {
         'LEFT JOIN (SELECT tenant_id, ci_id, argMax(name, valid_from) AS name FROM ' + database + ".ci_history WHERE type = 'host' GROUP BY tenant_id, ci_id) AS h " +
         "ON h.tenant_id = m.tenant_id AND h.ci_id = m.ci_id WHERE m.metric = 'host.cpu.utilisation_percent'",
     },
+    // ADR-085: the time each service spent in each health state, one row per state and UTC day it covers: a state lasts
+    // until the service's next change (or until now) and is cut at midnight, so `ts` is when that day's piece began and
+    // `seconds` how long it lasted. The charts add up time — hours per day, availability, hours down — not change records.
     {
       name: 'openmap_service_health',
       table: null,
       sql:
-        'SELECT h.tenant_id AS tenant_id, h.ts AS ts, h.health AS health, h.score AS score, h.sla_budget_remaining_minutes AS sla_budget_remaining_minutes, s.name AS service FROM ' +
-        database + '.service_health_history AS h LEFT JOIN (SELECT tenant_id, ci_id, argMax(name, valid_from) AS name FROM ' + database +
+        'SELECT h.tenant_id AS tenant_id, greatest(h.ts, h.day_start) AS ts, h.health AS health, h.score AS score, h.sla_budget_remaining_minutes AS sla_budget_remaining_minutes, ' +
+        "dateDiff('second', greatest(h.ts, h.day_start), least(h.until, h.day_start + toIntervalDay(1))) AS seconds, s.name AS service FROM (" +
+        "SELECT *, toDateTime64(toStartOfDay(ts), 3, 'UTC') + toIntervalDay(i) AS day_start FROM (" +
+        'SELECT tenant_id, service_ci_id, health, score, sla_budget_remaining_minutes, ts, ' +
+        "leadInFrame(ts, 1, now64(3, 'UTC')) OVER (PARTITION BY tenant_id, service_ci_id ORDER BY ts ASC ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING) AS until FROM " +
+        database + ".service_health_history) ARRAY JOIN range(toUInt32(dateDiff('day', toDate(ts), toDate(until)) + 1)) AS i) AS h " +
+        'LEFT JOIN (SELECT tenant_id, ci_id, argMax(name, valid_from) AS name FROM ' + database +
         ".ci_history WHERE type = 'business_service' GROUP BY tenant_id, ci_id) AS s ON s.tenant_id = h.tenant_id AND s.ci_id = h.service_ci_id",
     },
   ];
@@ -104,11 +130,12 @@ export function chartSpecs(): ChartSpec[] {
   const half = ANALYTICS.gridColumns / ANALYTICS.chartsPerWideRow;
   const third = ANALYTICS.gridColumns / ANALYTICS.chartsPerNarrowRow;
   return [
-    { name: 'CIs by layer over time', dataset: 'openmap_layer_counts', vizType: 'echarts_timeseries_bar', width: half, params: { x_axis: 'day', time_grain_sqla: 'P1D', metrics: [sqlMetric('SUM(cis)', 'CIs')], groupby: ['layer'], adhoc_filters: [timeFilter('day')], stack: 'Stack', show_legend: true, legendOrientation: 'top', x_axis_time_format: 'smart_date', y_axis_format: 'SMART_NUMBER', color_scheme: ANALYTICS.colorScheme, row_limit: ANALYTICS.chartRowLimit } },
-    { name: 'Discovery runs by outcome', dataset: 'discovery_runs', vizType: 'echarts_timeseries_bar', width: half, params: { x_axis: 'started_at', time_grain_sqla: 'P1D', metrics: [sqlMetric('COUNT(*)', 'Runs')], groupby: ['status'], adhoc_filters: [timeFilter('started_at')], stack: 'Stack', show_legend: true, legendOrientation: 'top', x_axis_time_format: 'smart_date', color_scheme: ANALYTICS.colorScheme, row_limit: ANALYTICS.chartRowLimit } },
-    { name: 'Service health states', dataset: 'service_health_history', vizType: 'echarts_timeseries_line', width: third, params: { x_axis: 'ts', time_grain_sqla: 'PT1H', metrics: [sqlMetric('COUNT(*)', 'Services')], groupby: ['health'], adhoc_filters: [timeFilter('ts')], show_legend: true, legendOrientation: 'top', x_axis_time_format: 'smart_date', color_scheme: ANALYTICS.colorScheme, row_limit: ANALYTICS.chartRowLimit } },
-    { name: 'Audit actions', dataset: 'audit_log', vizType: 'pie', width: third, params: { metric: sqlMetric('COUNT(*)', 'Entries'), groupby: ['action'], adhoc_filters: [timeFilter('at')], show_labels: true, label_type: 'key_value', donut: true, color_scheme: ANALYTICS.colorScheme, row_limit: ANALYTICS.chartRowLimit } },
-    { name: 'Events by type', dataset: 'events', vizType: 'echarts_timeseries_bar', width: third, params: { x_axis: 'time', time_grain_sqla: 'PT1H', metrics: [sqlMetric('COUNT(*)', 'Events')], groupby: ['type'], adhoc_filters: [timeFilter('time')], stack: 'Stack', show_legend: false, x_axis_time_format: 'smart_date', color_scheme: ANALYTICS.colorScheme, row_limit: ANALYTICS.chartRowLimit } },
+    { name: 'CIs by layer over time', dataset: 'openmap_layer_counts', vizType: 'echarts_area', width: half, params: { ...lineParams('day', 'P1D', sqlMetric('SUM(cis)', 'CIs'), ['layer']), limit: null, stack: 'Stack' } },
+    // ADR-085: the runs reach ClickHouse from the reconciler (apps/reconciler/src/worker/discovery-runs.ts).
+    { name: 'Discovery runs by outcome', dataset: 'discovery_runs', vizType: 'echarts_timeseries_bar', width: half, params: { ...lineParams('started_at', 'P1D', sqlMetric('COUNT(*)', 'Runs'), ['status']), limit: null, stack: 'Stack' } },
+    { name: 'Service health states', dataset: 'openmap_service_health', vizType: 'echarts_timeseries_bar', width: third, params: { ...lineParams('ts', 'P1D', serviceHours(), ['health']), limit: null, stack: 'Stack' } },
+    { name: 'Top audit actions', dataset: 'audit_log', vizType: 'table', width: third, params: { ...tableParams(['action'], sqlMetric('COUNT(*)', 'Entries'), 'at'), row_limit: ANALYTICS.topSeries } },
+    { name: 'Events by type', dataset: 'events', vizType: 'echarts_timeseries_bar', width: third, params: { ...lineParams('time', 'P1D', sqlMetric('COUNT(*)', 'Events'), ['type']), stack: 'Stack' } },
   ];
 }
 
@@ -131,9 +158,11 @@ const pieParams = (groupby: string, metric: Record<string, unknown>): Record<str
   adhoc_filters: [],
   show_labels: true,
   label_type: 'key_percent',
+  labels_outside: true,
+  label_line: true,
   donut: true,
-  show_legend: true,
-  legendOrientation: 'top',
+  // ADR-085: the labels name the slices; Superset 4.1 draws ECharts legend text in a fixed dark grey the theme cannot reach.
+  show_legend: false,
   color_scheme: ANALYTICS.colorScheme,
   row_limit: ANALYTICS.chartRowLimit,
 });
@@ -189,10 +218,12 @@ export function dashboardSpecs(): DashboardSpec[] {
       id: 'services',
       ...ANALYTICS.dashboards.services,
       charts: [
-        { name: 'Service health over time', dataset: 'openmap_service_health', vizType: 'echarts_timeseries_bar', width: half, params: { ...lineParams('ts', 'PT1H', sqlMetric('COUNT(*)', 'Samples'), ['health']), limit: null, stack: 'Stack' } },
-        { name: 'Services by lowest SLA budget', dataset: 'openmap_service_health', vizType: 'table', width: half, params: tableParams(['service'], sqlMetric('MIN(sla_budget_remaining_minutes)', 'Budget left (min)'), 'ts', true) },
-        { name: 'Health states now and past', dataset: 'openmap_service_health', vizType: 'pie', width: half, params: pieParams('health', sqlMetric('COUNT(*)', 'Samples')) },
-        { name: 'Services by lowest score', dataset: 'openmap_service_health', vizType: 'table', width: half, params: tableParams(['service'], sqlMetric('MIN(score)', 'Lowest score'), 'ts', true) },
+        // ADR-085: time in each state, not change records. The SLA budget left is the SLA screen's (an SLA is assigned per
+        // service and the health history carries no budget), so the ranking here is availability and hours down.
+        { name: 'Service health over time', dataset: 'openmap_service_health', vizType: 'echarts_timeseries_bar', width: half, params: { ...lineParams('ts', 'P1D', serviceHours(), ['health']), limit: null, stack: 'Stack' } },
+        { name: 'Services by availability', dataset: 'openmap_service_health', vizType: 'table', width: half, params: tableParams(['service'], availability(), 'ts', true) },
+        { name: 'Time in each health state', dataset: 'openmap_service_health', vizType: 'pie', width: half, params: pieParams('health', serviceHours()) },
+        { name: 'Services by hours down', dataset: 'openmap_service_health', vizType: 'table', width: half, params: tableParams(['service'], hoursDown(), 'ts') },
       ],
     },
   };
@@ -249,6 +280,10 @@ export function dashboardCss(): string {
     '.dashboard-component-chart-holder:hover { border-color: ' + ANALYTICS.theme.hoverBorder + ' !important; }',
     'a, .ant-btn-link { color: ' + accent + ' !important; }',
     '.ant-table, .ant-table-thead > tr > th, .ant-table-tbody > tr > td, .table > thead > tr > th, .table > tbody > tr > td { background: transparent !important; color: ' + text + ' !important; border-color: ' + border + ' !important; }',
+    // ADR-085: the table plugin's light row stripe and grey cell bars, on the dark card.
+    '.superset-chart-table tbody tr, .superset-chart-table table.table-striped > tbody > tr:nth-of-type(odd) { background: transparent !important; }',
+    '.superset-chart-table table.table-striped > tbody > tr:nth-of-type(odd) > td { background: ' + ANALYTICS.theme.stripe + ' !important; }',
+    '.superset-chart-table .cell-bar { background: ' + ANALYTICS.theme.cellBar + ' !important; }',
     '.grid-row.background--white, .dashboard-component.dashboard-component-row, .dashboard-component-row { background: transparent !important; }',
     '.resize-drag-handle, .dragdroppable { border-color: ' + border + ' !important; }',
   ].join('\n');
@@ -328,6 +363,7 @@ export class AnalyticsService {
         if (datasetId === undefined) throw new Error('chart ' + spec.name + ' references unknown dataset ' + spec.dataset);
         charts.push({ id: await this.ensureChart(session, dashboard.id, datasetId, spec), name: spec.name, width: spec.width });
       }
+      await this.detachOthers(session, dashboard.id, new Set(charts.map((c) => c.id)));
       await this.call(session, 'PUT', '/api/v1/dashboard/' + String(dashboard.id), { position_json: JSON.stringify(positionJson(charts)), published: true, css: dashboardCss(), json_metadata: JSON.stringify({ color_scheme: ANALYTICS.colorScheme, refresh_frequency: 0, expanded_slices: {}, label_colors: {} }) });
       embedded.set(board.id, await this.ensureEmbedded(session, dashboard.id));
     }
@@ -383,7 +419,15 @@ export class AnalyticsService {
 
   private async ensureDataset(session: Session, databaseId: number, spec: DatasetSpec): Promise<number> {
     const existing = await this.findOne(session, '/api/v1/dataset/', 'table_name', spec.name);
-    if (existing) return existing.id;
+    if (existing) {
+      // ADR-085: a virtual dataset follows its spec's SQL, and its columns are re-read from it, so a changed query reaches
+      // an installation provisioned before the change.
+      if (spec.sql !== null) {
+        await this.call(session, 'PUT', '/api/v1/dataset/' + String(existing.id), { sql: spec.sql });
+        await this.call(session, 'PUT', '/api/v1/dataset/' + String(existing.id) + '/refresh');
+      }
+      return existing.id;
+    }
     const body: Record<string, unknown> = { database: databaseId, schema: this.env.CLICKHOUSE_DB, table_name: spec.name };
     if (spec.sql !== null) body['sql'] = spec.sql;
     const created = await this.call<{ id: number }>(session, 'POST', '/api/v1/dataset/', body);
@@ -406,6 +450,17 @@ export class AnalyticsService {
     }
     const created = await this.call<{ id: number }>(session, 'POST', '/api/v1/chart/', { slice_name: spec.name, viz_type: spec.vizType, datasource_id: datasetId, datasource_type: 'table', params, dashboards: [dashboardId] });
     return created.id;
+  }
+
+  /**
+   * ADR-085: a chart on the dashboard that its spec no longer names (renamed or dropped) is taken off it; Superset would
+   * otherwise append it below the layout.
+   */
+  private async detachOthers(session: Session, dashboardId: number, keep: ReadonlySet<number>): Promise<void> {
+    const onBoard = await this.call<{ result: Array<{ id: number }> }>(session, 'GET', '/api/v1/dashboard/' + String(dashboardId) + '/charts');
+    for (const chart of onBoard.result) {
+      if (!keep.has(chart.id)) await this.call(session, 'PUT', '/api/v1/chart/' + String(chart.id), { dashboards: [] });
+    }
   }
 
   /** The guest role Superset assigns embedded viewers (GUEST_ROLE_NAME) exists and carries the template role's permissions. */
