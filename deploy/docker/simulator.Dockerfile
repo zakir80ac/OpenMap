@@ -11,6 +11,8 @@ COPY go.work go.work.sum ./
 COPY apps/collectors ./apps/collectors
 COPY apps/node ./apps/node
 COPY tools/simulator ./tools/simulator
+# go.work lists the Terraform provider module too (REQ-INT-013); copied for the same reason, not built here.
+COPY apps/terraform-provider ./apps/terraform-provider
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
     cd tools/simulator && go build -trimpath -ldflags="-s -w" -o /out/simulator ./cmd/simulator
 RUN mkdir -p /out/plan
