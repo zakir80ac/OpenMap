@@ -101,6 +101,11 @@ source "qemu" "openmap" {
 build {
   sources = ["source.qemu.openmap"]
 
+  # A source ending in / uploads its contents into the destination, which must exist already.
+  provisioner "shell" {
+    inline = ["mkdir -p /tmp/openmap-bundle/appliance"]
+  }
+
   provisioner "file" {
     source      = "${var.bundle_dir}/"
     destination = "/tmp/openmap-bundle"
