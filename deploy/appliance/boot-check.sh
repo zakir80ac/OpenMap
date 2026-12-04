@@ -13,6 +13,7 @@
 #   OPENMAP_BOOT_CPUS        VM CPUs (default: the host's)
 #   OPENMAP_BOOT_TIMEOUT_S   how long the stack may take to become ready (default 2700)
 #   OPENMAP_BOOT_SSH_PORT    host port forwarded to the VM's SSH (default 2222)
+#   OPENMAP_BOOT_USER        the account the seed creates for the check (default appliance-admin)
 #   CONSOLE_PORT API_PORT KEYCLOAK_PORT   the stack's ports, forwarded one to one (defaults 3000 4000 8080)
 set -euo pipefail
 
@@ -26,6 +27,9 @@ ssh_port="${OPENMAP_BOOT_SSH_PORT:-2222}"
 console_port="${CONSOLE_PORT:-3000}"
 api_port="${API_PORT:-4000}"
 keycloak_port="${KEYCLOAK_PORT:-8080}"
+# The account the seed creates. Not "operator": Ubuntu already has a group by that name, and cloud-init then fails
+# to create the user (and the rest of its network stage).
+admin_user="${OPENMAP_BOOT_USER:-appliance-admin}"
 public_host=localhost
 loopback=127.0.0.1
 poll_s=10
@@ -48,7 +52,7 @@ ssh-keygen -q -t ed25519 -N '' -f "$work/operator"
 cat > "$work/user-data" <<EOF
 #cloud-config
 users:
-  - name: operator
+  - name: $admin_user
     sudo: ALL=(ALL) NOPASSWD:ALL
     shell: /bin/bash
     ssh_authorized_keys: ["$(cat "$work/operator.pub")"]
@@ -79,7 +83,7 @@ operator_ssh() {
   ssh -i "$work/operator" -p "$ssh_port" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
     -o ConnectTimeout="$probe_s" -o BatchMode=yes "$@"
 }
-vm() { operator_ssh -q operator@"$loopback" "$@"; }
+vm() { operator_ssh -q "$admin_user@$loopback" "$@"; }
 compose() { vm "sudo sh -c 'cd /opt/openmap && set -a && . ./appliance.env && set +a && docker compose $compose_files $*'"; }
 
 diagnose() {
@@ -88,7 +92,7 @@ diagnose() {
   set +e
   {
     echo "== serial console"; tail -n 80 "$work/serial.log" 2>/dev/null
-    echo "== ssh"; operator_ssh -v operator@"$loopback" true 2>&1 | tail -n 15
+    echo "== ssh"; operator_ssh -v "$admin_user@$loopback" true 2>&1 | tail -n 15
     echo "== units"; vm 'sudo systemctl --no-pager status openmap-firstboot.service openmap.service' 2>&1 | tail -n 40
     echo "== journal"; vm 'sudo journalctl --no-pager -u openmap-firstboot.service -u openmap.service' 2>&1 | tail -n 60
     echo "== compose ps"; compose "ps -a --format $ps_format" 2>&1
@@ -114,7 +118,7 @@ record PASS "API ready (GET /readyz)"
 log "waiting for SSH to the operator account (the hypervisor's cloud-init key)"
 until vm true; do
   if [ "$(date +%s)" -gt "$deadline" ]; then
-    reason=$(operator_ssh operator@"$loopback" true 2>&1 | tail -n 1 || true)
+    reason=$(operator_ssh "$admin_user@$loopback" true 2>&1 | tail -n 1 || true)
     keys=$(ssh-keyscan -T "$probe_s" -p "$ssh_port" "$loopback" 2>/dev/null | awk '{print $2}' | sort -u | tr '\n' ' ' || true)
     record FAIL "SSH to the operator account: ${reason:-no answer}; host keys offered: ${keys:-none}"
     diagnose

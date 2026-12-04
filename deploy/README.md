@@ -250,7 +250,9 @@ The image carries Docker, every image already loaded, and two units:
 - **`openmap.service`** starts the air-gapped compose stack on every boot.
 
 The build user is locked before the image is sealed. Operator access comes from the hypervisor: a cloud-init seed
-with an SSH key (as `boot-check.sh` does), or the VM console.
+with an SSH key (as `boot-check.sh` does), or the VM console. Do not name that account `operator`: Ubuntu has a
+group of that name, cloud-init cannot create the user, and the rest of its network stage fails with it.
+`openmap.service` starts only once the first boot has written the appliance's own secrets.
 
 ## Backup and restore (REQ-INT-019, ADR-066)
 
