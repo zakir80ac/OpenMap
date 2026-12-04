@@ -2,6 +2,44 @@
 
 Read this first in every session (CLAUDE.md §2). If this file and the tracker disagree, the tracker wins.
 
+## Session · 2026-12-04 (REQ-INT-018 appliance Done)
+
+- **REQ-INT-018 is Done.** `.github/workflows/appliance.yml` builds the air-gap bundle from the commit, builds the
+  image from it with Packer on a KVM runner, and boots it with `deploy/appliance/boot-check.sh` (T-692), with no outside
+  network.
+  - Runs 47235591168 (e7e4553) and 47242557458 (2b6e8c7) passed 17 of 17 checks with 24 services up. The checks cover
+    the API, console, Keycloak issuer, first-boot marker and units, the 7 regenerated secrets, `.env` mode 600, and
+    curl from inside the VM failing.
+  - The report and the service list are notice annotations, readable through the public API. The report is in
+    `docs/evidence/int-appliance.md`.
+  - The workflow runs on changes to `deploy/appliance/**` or `deploy/airgap-bundle/**`, weekly (Sunday 03:00), and on
+    demand.
+- **Found on the way and fixed** (details in the evidence doc):
+  - `install.sh` lost the bundle version to `/etc/os-release`'s `VERSION`.
+  - `packer init` was rate-limited, so it now runs with the job's token.
+  - The build user's sudo was removed before Packer's shutdown, so the shutdown command now seals the user.
+  - Ubuntu's `operator` group kept cloud-init from creating an `operator` user; the boot check uses
+    `appliance-admin`.
+  - **Security:** `openmap.service` now `Requires` the first-boot unit and its marker, so a failed first boot can no
+    longer leave the stack to start on the development defaults.
+- **CI:** the integration job failed once on a Postgres deadlock (40P01): an api test's `afterAll` deleted outbox rows
+  while the stack's dispatcher was claiming them. The api's 19 outbox cleanups now go through `retryOnDeadlock`
+  (`apps/api/src/__tests__/deadlock.ts`). ci was green on cc5abf1, f284c54, 69fac96, 5b78df1 and e7e4553.
+- **The tracker adds T-692 as type `unit`** (the CLI's default for a new test id); it is the appliance boot check.
+- **Stale notes below:** the console's fonts are self-hosted (REQ-SEC-014, Done); the "Next three" items about Google
+  Fonts in older sections are closed.
+
+### Next three
+
+1. No unblocked row is left. REQ-SEC-009 (MFA) is In review and parked by Syed; 33 rows are Blocked on vendor access.
+2. Keep the weekly appliance and nightly ci runs green.
+3. Node.js 20 deprecation warnings on `actions/checkout@v4`, `actions/upload-artifact@v4`, `actions/setup-node@v4`
+   and `pnpm/action-setup@v4`: move to their Node 24 majors before GitHub drops Node 20.
+
+### Questions for Syed
+
+- None open.
+
 ## Side session · 2026-12-03 (DOQL screen removed, ADR-087; REQ-UI-022)
 
 - Syed: "dont see a need for DOQL to be there in the webUI". The console's `/doql` screen and its navigation entry,
