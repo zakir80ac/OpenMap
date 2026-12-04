@@ -103,6 +103,12 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+          # The summary and the artifact need a signed-in viewer; an annotation is served by the public API, so the
+          # report is readable as evidence from anywhere (one notice each: a step keeps only its first ten).
+          for f in report services; do
+            [ -s "$WORK/boot/$f.txt" ] || continue
+            echo "::notice title=appliance boot $f::$(sed 's/%/%25/g' "$WORK/boot/$f.txt" | sed ':a;N;$!ba;s/\n/%0A/g')"
+          done
           mkdir -p "$RUNNER_TEMP/appliance-report"
           cp "$WORK"/boot/report.txt "$WORK"/boot/services.txt "$WORK"/boot/diagnostics.txt "$WORK"/boot/serial.txt "$RUNNER_TEMP/appliance-report/" 2>/dev/null || true
           [ -f "$WORK/boot/diagnostics.txt" ] && cp "$WORK/boot/diagnostics.txt" "$RUNNER_TEMP/reported/diagnostics.log" || true
