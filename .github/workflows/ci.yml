@@ -13,12 +13,12 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version-file: go.work }
       - run: pnpm install --frozen-lockfile
       # The build has failed now and then on a runner (the console fetched its fonts until REQ-SEC-014): up to three
@@ -43,15 +43,15 @@ jobs:
       - run: pnpm tracker report
       - uses: ./.github/actions/report-failure
         if: failure()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: tracker, path: "tracker/OpenMap-Tracker.xlsx" }
   integration:
     runs-on: ubuntu-latest
     needs: verify
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: cp deploy/compose/.env.example deploy/compose/.env
@@ -125,9 +125,9 @@ jobs:
     # The suite runs about 120 tests in two locales with one worker (about 50 minutes), after the stack build.
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       # The build has failed now and then on a runner (the console fetched its fonts until REQ-SEC-014): up to three
@@ -221,10 +221,10 @@ jobs:
       - run: pnpm guard --perf-only --require-perf screen-interaction,graph-render,lighthouse
       - uses: ./.github/actions/report-failure
         if: failure()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: e2e-screenshots, path: "apps/console/e2e/screenshots" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: e2e-perf-results, path: "tools/perf/results" }
       - run: docker compose -f deploy/compose/docker-compose.yml -f deploy/compose/docker-compose.apps.yml down -v
@@ -237,9 +237,9 @@ jobs:
     # The impact-validation sweep and link probes off, so the measurement is the query alone.
     env: { IMPACT_VALIDATION_INTERVAL_MS: "0", LINK_PROBE_INTERVAL_MS: "0" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
       - uses: grafana/setup-k6-action@v1
       - run: pnpm install --frozen-lockfile
@@ -276,7 +276,7 @@ jobs:
       - run: pnpm guard --perf-only --require-perf impact-query,telemetry-fleet
       - uses: ./.github/actions/report-failure
         if: failure()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: perf-results, path: "tools/perf/results" }
       - run: docker compose -f deploy/compose/docker-compose.yml -f deploy/compose/docker-compose.apps.yml down -v
@@ -288,9 +288,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       # The build has failed now and then on a runner (the console fetched its fonts until REQ-SEC-014): up to three
@@ -313,7 +313,7 @@ jobs:
       - run: pnpm guard --perf-only --require-perf discovery-sweep
       - uses: ./.github/actions/report-failure
         if: failure()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: sweep-results, path: "tools/perf/results" }
       - run: docker compose -f deploy/compose/docker-compose.yml down -v
@@ -323,7 +323,7 @@ jobs:
     needs: verify
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: helm/kind-action@v1
         with: { cluster_name: openmap, config: deploy/kind/cluster.yaml }
       # Image builds fetch packages from the network, which fails now and then on a runner: up to three
